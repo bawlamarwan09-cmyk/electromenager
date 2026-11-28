@@ -1,0 +1,707 @@
+{
+  "reviewed_on": "2026-11-28",
+  "policy": "Keep exact products. Never reconstruct an unseen body or substitute another model. Originals are retained as identification evidence.",
+  "cleaned": 14,
+  "remaining": 59,
+  "products": [
+    {
+      "product_id": "REAL-188",
+      "name": "Aspirateur filaire Best Mark ASP120",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-188.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence constructeur": "ASP120",
+        "Référence visible": "ASP120"
+      }
+    },
+    {
+      "product_id": "REAL-190",
+      "name": "Broyeur alimentaire KOLN 350K",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-190.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence visible": "350K"
+      }
+    },
+    {
+      "product_id": "REAL-029",
+      "name": "Chauffe-eau gaz électronique Junkers Bosch · 6 L",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-029.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-035",
+      "name": "Chauffe-eau électrique Junkers Bosch Tronic · 30 L",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-035.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "Tronic 30"
+      }
+    },
+    {
+      "product_id": "REAL-042",
+      "name": "Chauffe-eau électrique Junkers Bosch Tronic · 50 L",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-042.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "Tronic 50"
+      }
+    },
+    {
+      "product_id": "REAL-045",
+      "name": "Chauffe-eau électrique Roch RWH-50L-H · 50 L",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-045.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "RWH-50L-H"
+      }
+    },
+    {
+      "product_id": "REAL-191",
+      "name": "Distributeur d’eau Venezia FJ-WD-202RF avec réfrigérateur",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-191.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "FJ-WD-202RF"
+      }
+    },
+    {
+      "product_id": "REAL-059",
+      "name": "Four posable Itimat Double Glass Turbo Fan",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-059.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-074",
+      "name": "Hotte Venezia DK6 · 60 cm",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-074.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "DK6"
+      }
+    },
+    {
+      "product_id": "REAL-018",
+      "name": "Lave-linge General Tecnomatic XPB-9000STA",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-018.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XPB-9000STA"
+      }
+    },
+    {
+      "product_id": "REAL-017",
+      "name": "Lave-linge Goldenstar",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-017.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-016",
+      "name": "Lave-linge Goldenstar XPB105-0690",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-016.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XPB105-0690"
+      }
+    },
+    {
+      "product_id": "REAL-020",
+      "name": "Lave-linge Goldenstar XPB105-0690",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-020.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XPB105-0690"
+      }
+    },
+    {
+      "product_id": "REAL-015",
+      "name": "Lave-linge Goldenstar XPB150-2090",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-015.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XPB150-2090"
+      }
+    },
+    {
+      "product_id": "REAL-022",
+      "name": "Lave-linge KGLG XPB120-KQ120",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-022.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XPB120-KQ120"
+      }
+    },
+    {
+      "product_id": "REAL-021",
+      "name": "Lave-linge KGLG XPB145-KQ145",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-021.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XPB145-KQ145"
+      }
+    },
+    {
+      "product_id": "REAL-014",
+      "name": "Lave-linge National Falcons",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-014.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-013",
+      "name": "Lave-linge Siera",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-013.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-101",
+      "name": "Moulin à épices Venezia HC-100",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-101.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "HC-100"
+      }
+    },
+    {
+      "product_id": "REAL-085",
+      "name": "Plaque de cuisson Active Chef H4-60B1",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-085.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "H4-60B1"
+      }
+    },
+    {
+      "product_id": "REAL-086",
+      "name": "Plaque de cuisson Active Chef H4-60B1",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-086.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "H4-60B1"
+      }
+    },
+    {
+      "product_id": "REAL-081",
+      "name": "Plaque de cuisson Active Chef H4-60ES3",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-081.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "H4-60ES3"
+      }
+    },
+    {
+      "product_id": "REAL-083",
+      "name": "Plaque de cuisson Active Chef H4-60R",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-083.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "H4-60R"
+      }
+    },
+    {
+      "product_id": "REAL-078",
+      "name": "Plaque de cuisson Active Chef H4-70BD3-2T",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-078.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "H4-70BD3-2T"
+      }
+    },
+    {
+      "product_id": "REAL-084",
+      "name": "Plaque de cuisson Active Chef H5-70D2",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-084.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "H5-70D2"
+      }
+    },
+    {
+      "product_id": "REAL-077",
+      "name": "Plaque de cuisson Kenz LG-917",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-077.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "LG-917"
+      }
+    },
+    {
+      "product_id": "REAL-080",
+      "name": "Plaque de cuisson Maclay E-64001 · 4 feux",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-080.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "E-64001"
+      }
+    },
+    {
+      "product_id": "REAL-088",
+      "name": "Plaques de cuisson Active Chef · références multiples",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-088.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "H5-70BD3S / H5-70E2B / H5-70B6S"
+      }
+    },
+    {
+      "product_id": "REAL-030",
+      "name": "Plaques de cuisson Venezia · références multiples",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-030.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "AXM60IX / HAL-46013"
+      }
+    },
+    {
+      "product_id": "REAL-047",
+      "name": "Système de filtration d’eau Eau-Puréa",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-047.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-099",
+      "name": "Système de filtration d’eau Eau-Puréa",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-099.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-108",
+      "name": "Téléviseur Hisense A4 · 32 pouces",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-108.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "A4"
+      }
+    },
+    {
+      "product_id": "REAL-205",
+      "name": "Téléviseur KOLN KH32SM · 32 pouces HD Android 14",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-205.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "KH32SM"
+      }
+    },
+    {
+      "product_id": "REAL-202",
+      "name": "Téléviseur KOLN KH43SM · 43 pouces Full HD Android 14",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-202.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "KH43SM"
+      }
+    },
+    {
+      "product_id": "REAL-103",
+      "name": "Téléviseur LG 43LM63 · 43 pouces",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-103.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "43LM63"
+      }
+    },
+    {
+      "product_id": "REAL-195",
+      "name": "Téléviseur LG 43LM63 · 43 pouces",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-195.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "43LM63"
+      }
+    },
+    {
+      "product_id": "REAL-197",
+      "name": "Téléviseur LG UA73 · 55 pouces UHD AI",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-197.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "UA73"
+      }
+    },
+    {
+      "product_id": "REAL-196",
+      "name": "Téléviseur Recson 0515206 · 50 pouces Google TV",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-196.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "0515206"
+      }
+    },
+    {
+      "product_id": "REAL-203",
+      "name": "Téléviseur Recson 0515209 · 43 pouces QLED Full HD Android 14",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-203.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "0515209"
+      }
+    },
+    {
+      "product_id": "REAL-106",
+      "name": "Téléviseur Star Vision 515043 · 43 pouces Full HD",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-106.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "515043"
+      }
+    },
+    {
+      "product_id": "REAL-109",
+      "name": "Téléviseur Star Vision 515043 · 43 pouces Full HD",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-109.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "515043"
+      }
+    },
+    {
+      "product_id": "REAL-199",
+      "name": "Téléviseur Star Vision 515043 · 43 pouces Full HD Android 14",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-199.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "515043"
+      }
+    },
+    {
+      "product_id": "REAL-204",
+      "name": "Téléviseur Techvision · 32 pouces QLED Full HD Android 15",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-204.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-198",
+      "name": "Téléviseur Techvision · 65 pouces 4K Android 15",
+      "source_kind": "packaging",
+      "source": "/images/catalogue-real/photo-198.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-154",
+      "name": "Broyeurs alimentaires KOLN série A",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-154.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "GRT-400 A / GRT-500 A / GRT-800 A / GRT-1000 A / GRT-2000 A / GRT-3000 A"
+      }
+    },
+    {
+      "product_id": "REAL-153",
+      "name": "Broyeurs alimentaires KOLN série K",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-153.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "GRT-100 K / GRT-200 K / GRT-350 K"
+      }
+    },
+    {
+      "product_id": "REAL-147",
+      "name": "Chauffage électrique portable KGLG rouge et noir",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-147.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-130",
+      "name": "Chauffe-eau électriques Venezia avec thermomètre",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-130.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "CHFELEC-30L-VNZ-2026 / CHFELEC-50L-VNZ-2026 / CHFELEC-80L-VNZ-2026 / CHFELEC-100L-VNZ-2026"
+      }
+    },
+    {
+      "product_id": "REAL-127",
+      "name": "Chauffe-eau électriques digitaux Venezia",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-127.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "CHFELEC100L-VNZ-DIG / CHFELEC-50L-VNZ-DIG / CHFELEC-80L-VNZ-DIG"
+      }
+    },
+    {
+      "product_id": "REAL-167",
+      "name": "Mini-réfrigérateurs deux portes Venezia",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-167.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "MINB2P-BCD-1098A / MINB2P-BCD-1088A"
+      }
+    },
+    {
+      "product_id": "REAL-125",
+      "name": "Plaque gaz vitrée Venezia RCEV-57003G · 70 cm",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-125.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence visible": "RCEV-57003G"
+      }
+    },
+    {
+      "product_id": "REAL-159",
+      "name": "Presse-agrumes KOLN D-8005B",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-159.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence constructeur": "D-8005B",
+        "Référence visible": "D-8005B"
+      }
+    },
+    {
+      "product_id": "REAL-183",
+      "name": "Réchaud gaz Itimat RCPI-I16B ITMAT-INOX · 3 feux",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-183.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence visible": "RCPI-I16B ITMAT-INOX"
+      }
+    },
+    {
+      "product_id": "REAL-185",
+      "name": "Réchaud gaz Venezia RCPI-0-200-BB · 2 feux",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-185.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence visible": "RCPI-0-200-BB"
+      }
+    },
+    {
+      "product_id": "REAL-184",
+      "name": "Réchaud gaz Venezia RCPI-0-200-BS · 2 feux",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-184.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence visible": "RCPI-0-200-BS"
+      }
+    },
+    {
+      "product_id": "REAL-186",
+      "name": "Réchaud gaz Venezia RCPI-0-200-KS · 2 feux",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-186.webp",
+      "status": "cleaned",
+      "reference": {
+        "Référence visible": "RCPI-0-200-KS"
+      }
+    },
+    {
+      "product_id": "REAL-126",
+      "name": "Réchauds électriques doubles KOLN",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-126.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "RCPM-DL-050 / RCPM-DL-010 / RCPM-DL-030"
+      }
+    },
+    {
+      "product_id": "REAL-135",
+      "name": "Réchauds électriques simples KOLN",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-135.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "RCPM-DL-040 / RCPM-DL-020"
+      }
+    },
+    {
+      "product_id": "REAL-173",
+      "name": "Réfrigérateur Venezia M480N No Frost",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-173.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence constructeur": "M480N",
+        "Référence visible": "M480N"
+      }
+    },
+    {
+      "product_id": "REAL-170",
+      "name": "Réfrigérateurs deux portes No Frost Venezia",
+      "source_kind": "poster",
+      "source": "/images/catalogue-real/photo-170.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Références visibles": "RFR2PNF-DS420N / RFR2PNF-DS480N / RFR2PNF-DS520N"
+      }
+    },
+    {
+      "product_id": "REAL-119",
+      "name": "Cuisinière General Tecnomatic large inox et noire",
+      "source_kind": "shop",
+      "source": "/images/catalogue-real/photo-119.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-112",
+      "name": "Cuisinière General Tecnomatic noire · 4 feux",
+      "source_kind": "shop",
+      "source": "/images/catalogue-real/photo-112.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-113",
+      "name": "Cuisinière General Tecnomatic noire · 4 feux",
+      "source_kind": "shop",
+      "source": "/images/catalogue-real/photo-113.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-110",
+      "name": "Cuisinière Venezia inox · 4 feux",
+      "source_kind": "shop",
+      "source": "/images/catalogue-real/photo-110.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-116",
+      "name": "Plaque gaz Venezia inox · 5 feux",
+      "source_kind": "shop",
+      "source": "/images/catalogue-real/photo-116.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-128",
+      "name": "Plaque gaz Venezia inox · 5 feux",
+      "source_kind": "shop",
+      "source": "/images/catalogue-real/photo-128.webp",
+      "status": "cleaned",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-011",
+      "name": "Lave-linge Fresh WM-6800TL",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-011.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "WM-6800TL"
+      }
+    },
+    {
+      "product_id": "REAL-005",
+      "name": "Lave-linge Fresh WM-9000TL",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-005.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "WM-9000TL"
+      }
+    },
+    {
+      "product_id": "REAL-007",
+      "name": "Lave-linge General Tecnomatic XQB100",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-007.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XQB100"
+      }
+    },
+    {
+      "product_id": "REAL-012",
+      "name": "Lave-linge General Tecnomatic XQB80",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-012.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "XQB80"
+      }
+    },
+    {
+      "product_id": "REAL-010",
+      "name": "Lave-linge Goldenstar",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-010.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {}
+    },
+    {
+      "product_id": "REAL-004",
+      "name": "Lave-linge Siera MTL100E04",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-004.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "MTL100E04"
+      }
+    },
+    {
+      "product_id": "REAL-008",
+      "name": "Lave-linge WA-9K04PL-P",
+      "source_kind": "partial",
+      "source": "/images/catalogue-real/photo-008.webp",
+      "status": "needs_exact_full_product_photo",
+      "reference": {
+        "Référence visible": "WA-9K04PL-P"
+      }
+    }
+  ]
+}

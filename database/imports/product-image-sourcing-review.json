@@ -2301,10 +2301,22 @@
       "name": "Cuisinière Venezia inox · 4 feux",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-110-v1.webp",
+          "alt": "Cuisinière Venezia inox · 4 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-110.webp",
+          "source_image": "/images/catalogue-real/photo-110.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "bd84bd2c1b34021358dfe0ae8843746f4c9165152befe5045e97384fed9a3e90"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-110.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-110",
         "brand": "Venezia",
@@ -2351,10 +2363,22 @@
       "name": "Cuisinière General Tecnomatic noire · 4 feux",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-112-v1.webp",
+          "alt": "Cuisinière General Tecnomatic noire · 4 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-112.webp",
+          "source_image": "/images/catalogue-real/photo-112.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "d45cacfd44a14d3f805535d03a00daf02fa07fb3e6777a648debda53de801bd4"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-112.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-112",
         "brand": "General Tecnomatic",
@@ -2386,10 +2410,22 @@
       "name": "Cuisinière General Tecnomatic noire · 4 feux",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-113-v1.webp",
+          "alt": "Cuisinière General Tecnomatic noire · 4 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-113.webp",
+          "source_image": "/images/catalogue-real/photo-113.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "0c85e39fd2c4a6dd0acdf1b938ee851ee4a7b3356920353b32d7679832c9b333"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-113.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-113",
         "brand": "General Tecnomatic",
@@ -2465,10 +2501,22 @@
       "name": "Plaque gaz Venezia inox · 5 feux",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-116-v1.webp",
+          "alt": "Plaque gaz Venezia inox · 5 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-116.webp",
+          "source_image": "/images/catalogue-real/photo-116.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "6c2259a07d849b00eac478266669225fbcef13a18402ac43b8073beef18792d8"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-116.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-116",
         "brand": "Venezia",
@@ -2538,10 +2586,22 @@
       "name": "Cuisinière General Tecnomatic large inox et noire",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-119-v1.webp",
+          "alt": "Cuisinière General Tecnomatic large inox et noire — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-119.webp",
+          "source_image": "/images/catalogue-real/photo-119.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "83bebd41d1984a52d9bb89919e2c4c7e9e078a24b4f63b1d612953bf3ffe21cb"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-119.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-119",
         "brand": "General Tecnomatic",
@@ -2675,10 +2735,22 @@
         "Référence visible": "RCEV-57003G"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-125-v1.webp",
+          "alt": "Plaque gaz vitrée Venezia RCEV-57003G · 70 cm — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-125.webp",
+          "source_image": "/images/catalogue-real/photo-125.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "9cd1075d0dbf9b80a0877abb5285365b06a1e3a55787952e49725a46c33da7a8"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-125.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-125",
         "brand": "Venezia",
@@ -2770,10 +2842,22 @@
       "name": "Plaque gaz Venezia inox · 5 feux",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-128-v1.webp",
+          "alt": "Plaque gaz Venezia inox · 5 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-128.webp",
+          "source_image": "/images/catalogue-real/photo-128.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "8b7529b7dbba08623058f600c721f8634913a20bfa36336e82e768796d089504"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-128.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-128",
         "brand": "Venezia",
@@ -3220,10 +3304,22 @@
       "name": "Chauffage électrique portable KGLG rouge et noir",
       "visible_references": {},
       "target_views": 3,
-      "accepted_images": [],
-      "status": "brand_identified_exact_reference_needed",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-147-v1.webp",
+          "alt": "Chauffage électrique portable KGLG rouge et noir — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-147.webp",
+          "source_image": "/images/catalogue-real/photo-147.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "d58d94b1415e7a2820675fbbe9d3aba1c530b8e86cf9c717d7c96c57ed2bcebc"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-147.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-147",
         "brand": "KGLG",
@@ -3502,10 +3598,22 @@
         "Référence visible": "D-8005B"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-159-v1.webp",
+          "alt": "Presse-agrumes KOLN D-8005B — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-159.webp",
+          "source_image": "/images/catalogue-real/photo-159.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "87d8a0c95b3c8774b02abc1f75560c2db0ff2b3a83ad99d1e993a6103c7f4aa7"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-159.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-159",
         "brand": "Koln",
@@ -4085,10 +4193,22 @@
         "Référence visible": "RCPI-I16B ITMAT-INOX"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-183-v1.webp",
+          "alt": "Réchaud gaz Itimat RCPI-I16B ITMAT-INOX · 3 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-183.webp",
+          "source_image": "/images/catalogue-real/photo-183.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "819f261e933c76e0086c939f607a49d4b130cf7da639e2cc85a51ff8ce9d6173"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-183.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-183",
         "brand": "Itimat",
@@ -4117,10 +4237,22 @@
         "Référence visible": "RCPI-0-200-BS"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-184-v1.webp",
+          "alt": "Réchaud gaz Venezia RCPI-0-200-BS · 2 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-184.webp",
+          "source_image": "/images/catalogue-real/photo-184.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "a5eb74c94593af88f9f8344c1186f214d5f9e73450c5eae390db98aca4072385"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-184.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-184",
         "brand": "Venezia",
@@ -4156,10 +4288,22 @@
         "Référence visible": "RCPI-0-200-BB"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-185-v1.webp",
+          "alt": "Réchaud gaz Venezia RCPI-0-200-BB · 2 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-185.webp",
+          "source_image": "/images/catalogue-real/photo-185.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "ad479c14584802251d189c19a950ca4ae4a392331c8da442f5ff9b12f8558d9a"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-185.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-185",
         "brand": "Venezia",
@@ -4195,10 +4339,22 @@
         "Référence visible": "RCPI-0-200-KS"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-186-v1.webp",
+          "alt": "Réchaud gaz Venezia RCPI-0-200-KS · 2 feux — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-186.webp",
+          "source_image": "/images/catalogue-real/photo-186.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "d46bb6bb7367c1918d6dc95005876f93dc0a1a60c459c54728d17b64a68a9bd3"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-186.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-186",
         "brand": "Venezia",
@@ -4313,10 +4469,22 @@
         "Référence visible": "350K"
       },
       "target_views": 3,
-      "accepted_images": [],
-      "status": "identified_exact_model_photo_search_pending",
+      "accepted_images": [
+        {
+          "url": "/images/catalogue-sourced/clean-real-190-v2.webp",
+          "alt": "Broyeur alimentaire KOLN 350K — appareil entier sur fond transparent",
+          "source_page": "/images/catalogue-real/photo-190.webp",
+          "source_image": "/images/catalogue-real/photo-190.webp",
+          "background": "transparent",
+          "treatment": "faithful_same_view_background_extraction",
+          "tool": "built-in image generation edit",
+          "angle": "same_as_source",
+          "sha256": "db9751ed030d212779862be99775449c87f8b92384392c933d9689e57deac525"
+        }
+      ],
+      "status": "clean_same_view_approved_more_views_needed",
       "identification_photo": "/images/catalogue-real/photo-190.webp",
-      "missing_views": 3,
+      "missing_views": 2,
       "identification_review": {
         "product_id": "REAL-190",
         "brand": "Koln",
