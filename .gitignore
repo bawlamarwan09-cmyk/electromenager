@@ -8,3 +8,5 @@ out/
 .openai/*.tar.gz
 lib/storefront.generated.json
 __pycache__/
+
+public/images/catalogue-uploads/

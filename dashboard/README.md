@@ -39,3 +39,9 @@ python3 dashboard/manage.py refine-photos
 Cette commande applique les faits contrôlés et les photos approuvées. Elle conserve les modifications manuelles des noms, descriptions, marques, catégories et images. Le nombre de vues encore manquantes est indiqué dans le fichier de suivi. Une seule photo trouvée ne devient pas artificiellement trois vues. Les photos d'origine restent disponibles comme justificatifs dans les sources, mais quittent la galerie publique lorsqu'un nouveau visuel est approuvé.
 
 Affichage des photos : le site privilégie les visuels studio approuvés. En l’absence de remplacement, il affiche la photo originale fournie, identifiée comme « Photo du produit en magasin » dans la galerie. Les retouches rejetées restent exclues.
+
+## Ajouter des photos depuis le dashboard
+
+Dans la fiche produit, choisir « Photo principale » et/ou « Photos supplémentaires », puis « Enregistrer le produit ». PNG, JPEG et WebP sont acceptés (8 Mo par image, 7 images et 25 Mo par formulaire). Sans nouveau fichier, les photos existantes sont conservées. Une nouvelle photo principale remplace le visuel principal ; les anciennes vues restent dans la galerie et se gèrent dans « Photos supplémentaires et caractéristiques ».
+
+Les fichiers sont enregistrés dans `public/images/catalogue-uploads/`, avec des noms aléatoires ; aucun module Python supplémentaire n’est nécessaire. Sauvegarder ce dossier avec la base de données et le conserver lors des déploiements (il est ignoré par Git). En mode serveur, les enregistrements synchronisent le catalogue ; un export statique nécessite un nouvel export/déploiement pour inclure les photos.

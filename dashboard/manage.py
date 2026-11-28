@@ -1,6 +1,7 @@
 """Private catalogue manager. Run 'python dashboard/manage.py --help'."""
 from interface import shell, listing
 import catalogue_ui
+import uploads
 from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
@@ -152,11 +153,12 @@ class Dashboard(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
             return
-        if url.path.startswith(('/images/catalogue-real/', '/images/catalogue-sourced/')):
+        if url.path.startswith(('/images/catalogue-real/', '/images/catalogue-sourced/', '/images/catalogue-uploads/')):
             file=ROOT/'public/images'/Path(url.path).parts[2]/Path(url.path).name
-            if file.suffix=='.webp' and file.is_file():
+            if file.suffix in ('.webp','.png','.jpg') and file.is_file():
                 self.send_response(200)
-                self.send_header('Content-Type','image/webp')
+                self.send_header('Content-Type',{'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'}[file.suffix])
+                self.send_header('X-Content-Type-Options','nosniff')
                 self.send_header('Content-Length',str(file.stat().st_size))
                 self.end_headers()
                 self.wfile.write(file.read_bytes())
@@ -227,10 +229,20 @@ class Dashboard(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if self.headers.get('Origin')!=ORIGIN: return self.respond('Origine refusée',403)
-        size=int(self.headers.get('Content-Length','0'))
-        if not 0<size<=200000 and self.path!='/logout': return self.respond('Formulaire invalide',400)
-        form={k:v[0] for k,v in parse_qs(self.rfile.read(max(0,min(size,200000))).decode(),keep_blank_values=True).items()}
+        created_files=[]
+        committed=False
         try:
+            size=int(self.headers.get('Content-Length','0'))
+            content_type=self.headers.get('Content-Type','')
+            multipart=content_type.lower().startswith('multipart/form-data')
+            limit=uploads.MAX_REQUEST if multipart else 200000
+            if size<0 or size>limit or (not size and self.path!='/logout'):
+                return self.respond('Formulaire trop volumineux (25 Mo maximum).',413)
+            body=self.rfile.read(size)
+            if multipart: form,photos=uploads.parse(content_type,body)
+            else:
+                form={k:v[0] for k,v in parse_qs(body.decode(),keep_blank_values=True).items()}
+                photos=[]
             with database() as db:
                 if self.path=='/login':
                     record=query(db,'SELECT id,password_hash FROM dashboard_user WHERE email=? AND active=1',(form.get('email','').strip().lower(),)).fetchone()
@@ -259,6 +271,15 @@ class Dashboard(BaseHTTPRequestHandler):
                 if self.path=='/delete' and ids and form.get('confirm')=='yes':
                     query(db,f'DELETE FROM {table} WHERE '+where,ids)
                 elif self.path=='/save':
+                    photo_rows=[]
+                    if photos:
+                        if table!='product': raise ValueError('Photos réservées aux produits.')
+                        for field,extension,payload in photos:
+                            path,url=uploads.save(ROOT,extension,payload)
+                            created_files.append(path)
+                            photo_rows.append(url)
+                            if field=='main_photo': form['image_key']=url
+                        if not form.get('image_key'): form['image_key']=photo_rows[0]
                     if table=='product' and form.get('simple_product')=='1':
                         price=form.get('price_dh','').strip()
                         if price:
@@ -282,8 +303,13 @@ class Dashboard(BaseHTTPRequestHandler):
                         values.append(val)
                     if ids: query(db,f'UPDATE {table} SET '+','.join(n+'=?' for n in names)+' WHERE '+where,values+ids)
                     else: query(db,f'INSERT INTO {table} ('+','.join(names)+') VALUES ('+','.join('?' for _ in names)+')',values)
+                    if photo_rows:
+                        order=query(db,'SELECT coalesce(max(display_order),-1)+1 FROM product_image WHERE product_id=?',(form['id'],)).fetchone()[0]
+                        for index,url in enumerate(photo_rows):
+                            query(db,'INSERT INTO product_image (id,product_id,image_url,alt_text,display_order) VALUES (?,?,?,?,?)',(secrets.token_hex(12),form['id'],url,form['name'],order+index))
                 else: return self.respond('Action à confirmer',400)
                 db.commit()
+                committed=True
                 try:
                     refresh_storefront(force=True)
                 except Exception:
@@ -297,8 +323,12 @@ class Dashboard(BaseHTTPRequestHandler):
                 self.respond('',303,destination)
         except Exception as error:
             if isinstance(error,(ValueError, KeyError,sqlite3.IntegrityError)) or (getattr(error,'sqlstate','') or '')[:2] in ('22','23'):
-                return self.respond('Vérifiez les champs, les doublons et les fiches liées. <a href="/">Retour</a>',400)
+                message=str(error) if isinstance(error,ValueError) and str(error) else 'Vérifiez les champs, les doublons et les fiches liées.'
+                return self.respond(ESC(message)+' <a href="/">Retour</a>',400)
             raise
+        finally:
+            if not committed:
+                for path in created_files: path.unlink(missing_ok=True)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
