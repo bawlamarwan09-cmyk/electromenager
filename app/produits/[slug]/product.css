@@ -56,3 +56,5 @@
 .pdp-photo-caption{font-size:14px;line-height:1.5;color:#6b7980;margin:12px 0 0}
 
 .pdp .detail-art>.pdp-expand>svg{width:17px;height:17px;min-width:17px;max-width:17px;padding:0;flex-shrink:0}
+
+.pdp-comparison-heading{font-size:18px;margin-bottom:18px}.pdp-comparison-reference{display:block;font-size:13px;font-weight:400;color:#63747c;line-height:1.5;margin-top:8px}

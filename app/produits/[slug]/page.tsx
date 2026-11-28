@@ -1,4 +1,5 @@
-import {productMeta} from '@/lib/seo';
+import {productMeta,productEligible,canonicalProductPath} from '@/lib/seo';
+import {buildComparison,modelReference} from '@/lib/product-comparison';
 import JsonLd from '@/components/JsonLd';
 import {productSchema,breadcrumbs} from '@/lib/structured-data';
 import {families} from '@/lib/families';
@@ -31,9 +32,11 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
   const brandKnown=p.brand!=='marque-a-confirmer';
   const specs=Object.entries(p.specs);
   const highlights=specs.filter(([key])=>!key.toLowerCase().includes('référence')&&!key.toLowerCase().includes('code fabricant')).slice(0,4);
-  const alternatives=products.filter(other=>other.slug!==p.slug&&other.family===p.family).sort((a,b)=>Number(b.brand===p.brand)-Number(a.brand===p.brand)).slice(0,4);
-  const comparison=alternatives.slice(0,2);
-  const comparisonKeys=[...new Set(specs.map(([key])=>key).filter(key=>comparison.some(other=>other.specs[key])))].slice(0,3);
+  const related=products.filter(other=>other.slug!==p.slug&&other.family===p.family).sort((a,b)=>Number(b.brand===p.brand)-Number(a.brand===p.brand));
+  const seen=new Set([canonicalProductPath(`/produits/${p.slug}/`)]);
+  const alternatives=related.filter(other=>{const key=canonicalProductPath(`/produits/${other.slug}/`);if(seen.has(key))return false;seen.add(key);return true}).slice(0,4);
+  const {items:comparison,keys:comparisonKeys}=buildComparison(p,related,productEligible);
+  const canCompare=comparison.length>0;
   const request=`/demande-de-devis/?produit=${encodeURIComponent(p.slug)}`;
   const promotion=p.price!==null&&p.originalPrice!==null&&p.originalPrice>p.price;
   const availability=p.availability||'unconfirmed';
@@ -66,7 +69,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
       </div>
     </div>
 
-    <nav className="pdp-section-nav" aria-label="Dans cette fiche produit"><a href="#description">Description</a><a href="#caracteristiques">Caractéristiques</a><a href="#livraison">Livraison & garantie</a>{alternatives.length>0&&<a href="#alternatives">Comparer & découvrir</a>}</nav>
+    <nav className="pdp-section-nav" aria-label="Dans cette fiche produit"><a href="#description">Description</a><a href="#caracteristiques">Caractéristiques</a><a href="#livraison">Livraison & garantie</a>{alternatives.length>0&&<a href="#alternatives">{canCompare?'Comparer & découvrir':'Découvrez aussi'}</a>}</nav>
     <div className="pdp-content-grid">
       <section id="description" className="pdp-section pdp-description"><span className="pdp-kicker">FAITES CONNAISSANCE AVEC VOTRE ÉQUIPEMENT</span><h2>{p.name}</h2><p>{p.description}</p>
         {highlights.length>0&&<><h3>Les points à retenir</h3><dl className="pdp-feature-lines">{highlights.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></>}
@@ -81,8 +84,8 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
 
     <section id="livraison" className="pdp-section pdp-delivery"><div><span className="pdp-kicker">AVANT VOTRE COMMANDE</span><h2>Un achat bien préparé.</h2><p>Confirmez votre référence, votre ville et la quantité souhaitée pour recevoir une proposition adaptée.</p></div><div className="pdp-delivery-details"><div><Truck size={24}/><div><h3>Votre livraison</h3><p>Le délai, les frais et les conditions d’accès sont précisés selon la destination et la disponibilité.</p><Link href="/livraison-installation/">Les modalités de livraison</Link></div></div><div><ShieldCheck size={24}/><div><h3>Votre garantie</h3><p>La durée et la couverture sont à confirmer pour ce modèle et votre usage, particulier ou professionnel.</p><Link href="/garantie-sav/">Garantie et service après-vente</Link></div></div></div></section>
 
-    {alternatives.length>0&&<section id="alternatives" className="pdp-section pdp-alternatives"><div className="pdp-section-heading"><div><span className="pdp-kicker">PRENEZ LE TEMPS DE COMPARER</span><h2>Le bon modèle pour vous.</h2></div><Link className="pdp-text-link" href={`/${p.family}/`}>Tous les modèles</Link></div>
-      <div className="pdp-compare-scroll" role="region" aria-label="Comparaison des modèles" tabIndex={0}><table className="pdp-compare"><caption className="pdp-sr-only">Comparer {p.name} avec d’autres modèles de la même catégorie</caption><thead><tr><th scope="col">Votre choix</th>{[p,...comparison].map((item,i)=><th scope="col" key={item.slug}>{i===0&&<span className="pdp-current-label">Ce modèle</span>}<Link href={`/produits/${item.slug}/`}>{item.name}</Link></th>)}</tr></thead><tbody><tr><th scope="row">Marque</th>{[p,...comparison].map(item=><td key={item.slug}>{brands[item.brand]}</td>)}</tr>{comparisonKeys.map(key=><tr key={key}><th scope="row">{key}</th>{[p,...comparison].map(item=><td key={item.slug}>{item.specs[key]||'Non renseigné'}</td>)}</tr>)}<tr><th scope="row">Prix</th>{[p,...comparison].map(item=><td key={item.slug}><strong>{money(item.price)}</strong></td>)}</tr></tbody></table></div>
+    {alternatives.length>0&&<section id="alternatives" className="pdp-section pdp-alternatives"><div className="pdp-section-heading"><div><span className="pdp-kicker">DANS LA MÊME CATÉGORIE</span><h2>Découvrez aussi</h2></div><Link className="pdp-text-link" href={`/${p.family}/`}>Tous les modèles</Link></div>
+      {canCompare&&<><h3 className="pdp-comparison-heading">Comparer les caractéristiques renseignées</h3><div className="pdp-compare-scroll" role="region" aria-label="Comparaison des modèles" tabIndex={0}><table className="pdp-compare"><caption className="pdp-sr-only">Comparer {p.name} avec d’autres modèles de la même catégorie</caption><thead><tr><th scope="col">Votre choix</th>{[p,...comparison].map((item,i)=><th scope="col" key={item.slug}>{i===0&&<span className="pdp-current-label">Ce modèle</span>}<Link href={`/produits/${item.slug}/`}>{item.name}</Link><span className="pdp-comparison-reference">Réf. {modelReference(item)}</span></th>)}</tr></thead><tbody><tr><th scope="row">Marque</th>{[p,...comparison].map(item=><td key={item.slug}>{brands[item.brand]}</td>)}</tr>{comparisonKeys.map(key=><tr key={key}><th scope="row">{key}</th>{[p,...comparison].map(item=><td key={item.slug}>{item.specs[key]||'Non renseigné'}</td>)}</tr>)}<tr><th scope="row">Prix</th>{[p,...comparison].map(item=><td key={item.slug}><strong>{money(item.price)}</strong></td>)}</tr></tbody></table></div></>}
       <div className="products-grid">{alternatives.map(other=><ProductCard key={other.slug} product={other}/>)}</div>
     </section>}
     <aside className="pdp-help"><div><span>LE CONSEIL AURA VOLT</span><h2>Une question sur ce produit ?</h2><p>Un équipement pour votre maison ou plusieurs appareils pour votre activité : précisez votre besoin.</p></div><Link className="pdp-primary" href={request}>Parlons de votre projet</Link></aside>
