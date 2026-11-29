@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 const live=Boolean(process.env.DATABASE_URL);
 const env={...process.env,...(live?{LIVE_CATALOGUE:'1',STOREFRONT_PATH:resolve('lib/storefront.generated.json')}:{})};
 const children=[];
-if(!existsSync('lib/storefront.generated.json')){
+if(!live||!existsSync('lib/storefront.generated.json')){
   const p=spawn(process.execPath,['scripts/prepare-storefront.mjs'],{stdio:'inherit',env});
   await new Promise((ok,fail)=>{p.on('exit',code=>code===0?ok():fail(Error('Could not prepare storefront')))});
 }

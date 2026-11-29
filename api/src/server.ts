@@ -116,4 +116,6 @@ app.use((error:unknown,_req:Request,res:Response,_next:NextFunction)=>{
   if(error instanceof Prisma.PrismaClientKnownRequestError){res.status(error.code==='P2025'?404:error.code==='P2002'?409:400).json({error:error.code});return}
   console.error(error);res.status(500).json({error:'Server error'});
 });
-app.listen(Number(process.env.API_PORT||8100),'127.0.0.1',()=>console.log(`Aura Volt API listening on ${process.env.API_PORT||8100}`));
+refreshSnapshot(db).then(()=>{
+  app.listen(Number(process.env.API_PORT||8100),'127.0.0.1',()=>console.log(`Aura Volt API listening on ${process.env.API_PORT||8100}`));
+}).catch(error=>{console.error('Could not load PostgreSQL catalogue',error);process.exitCode=1;void db.$disconnect()});
