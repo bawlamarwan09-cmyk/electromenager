@@ -48,6 +48,7 @@ model Product {
   category Category @relation(fields:[categoryId],references:[id])
   images ProductImage[]
   specifications ProductSpecification[]
+  promotions PromotionProduct[]
   @@map("product")
 }
 model ProductImage {
@@ -83,4 +84,42 @@ model Session {
   expiresAt BigInt @map("expires_at")
   user Admin @relation(fields:[userId],references:[id],onDelete:Cascade)
   @@map("dashboard_session")
+}
+model Promotion {
+  id String @id
+  name String
+  percentOff Int @map("percent_off")
+  startsOn DateTime @db.Date @map("starts_on")
+  endsOn DateTime @db.Date @map("ends_on")
+  active Int @default(0)
+  products PromotionProduct[]
+  @@map("promotion")
+}
+model PromotionProduct {
+  promotionId String @map("promotion_id")
+  productId String @map("product_id")
+  promotion Promotion @relation(fields:[promotionId],references:[id],onDelete:Cascade)
+  product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+  @@id([promotionId,productId])
+  @@map("promotion_product")
+}
+model Article {
+  id String @id
+  slug String @unique
+  title String
+  topic String
+  introduction String @default("")
+  imageKey String? @map("image_key")
+  status String @default("draft")
+  sections ArticleSection[]
+  @@map("article")
+}
+model ArticleSection {
+  articleId String @map("article_id")
+  position Int
+  heading String
+  body String
+  article Article @relation(fields:[articleId],references:[id],onDelete:Cascade)
+  @@id([articleId,position])
+  @@map("article_section")
 }

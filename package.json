@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "prebuild": "python3 scripts/storefront.py",
-    "pretypecheck": "python3 scripts/storefront.py",
+    "prebuild": "node scripts/prepare-storefront.mjs",
+    "pretypecheck": "node scripts/prepare-storefront.mjs",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "build:server": "node scripts/server.mjs --build",
+    "build:server": "cross-env LIVE_CATALOGUE=1 next build",
     "start:server": "node scripts/server.mjs"
   },
   "dependencies": {
@@ -21,6 +21,7 @@
     "typescript": "^5.9.3",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "@types/react-dom": "^19.0.0",
+    "cross-env": "^7.0.3"
   }
 }
