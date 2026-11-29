@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+model Universe {
+  id String @id
+  slug String @unique
+  name String
+  categories Category[]
+  @@map("catalogue_universe")
+}
+model Category {
+  id String @id
+  universeId String @map("universe_id")
+  slug String @unique
+  name String
+  advice String @default("")
+  guideSlug String? @map("guide_slug")
+  universe Universe @relation(fields:[universeId],references:[id])
+  products Product[]
+  @@map("category")
+}
+model Brand {
+  id String @id
+  slug String @unique
+  name String
+  products Product[]
+  @@map("brand")
+}
+model Product {
+  id String @id
+  brandId String @map("brand_id")
+  categoryId String @map("category_id")
+  slug String @unique
+  sku String @unique
+  name String
+  description String @default("")
+  imageKey String? @map("image_key")
+  priceCentimes Int? @map("price_centimes")
+  status String @default("draft")
+  stockActive Int @default(0) @map("stock_active")
+  stockQuantity Int @default(0) @map("stock_quantity")
+  brand Brand @relation(fields:[brandId],references:[id])
+  category Category @relation(fields:[categoryId],references:[id])
+  images ProductImage[]
+  specifications ProductSpecification[]
+  @@map("product")
+}
+model ProductImage {
+  id String @id
+  productId String @map("product_id")
+  imageUrl String @map("image_url")
+  altText String @map("alt_text")
+  displayOrder Int @map("display_order")
+  product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+  @@unique([productId,imageUrl])
+  @@map("product_image")
+}
+model ProductSpecification {
+  productId String @map("product_id")
+  label String
+  value String
+  displayOrder Int @map("display_order")
+  product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+  @@id([productId,label])
+  @@map("product_specification")
+}
+model Admin {
+  id String @id
+  email String @unique
+  passwordHash String @map("password_hash")
+  active Int @default(1)
+  sessions Session[]
+  @@map("dashboard_user")
+}
+model Session {
+  tokenHash String @id @map("token_hash")
+  userId String @map("user_id")
+  expiresAt BigInt @map("expires_at")
+  user Admin @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@map("dashboard_session")
+}
