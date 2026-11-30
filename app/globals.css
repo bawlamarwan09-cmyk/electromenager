@@ -125,3 +125,7 @@ a.brand-wordmark:hover{opacity:1;color:#a36a08}
 .large-appliance-page section>p{max-width:850px;color:#667078}
 @media(max-width:900px){.large-appliance-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(max-width:650px){.large-appliance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.large-appliance-card-image{height:145px;padding:14px}.large-appliance-card-copy{align-items:flex-start;flex-direction:column;gap:6px;padding:13px 11px}.large-appliance-card-copy h3{font-size:.92rem}.large-appliance-card-copy span{font-size:.69rem}}
+
+/* Product photography stays still: navigation and hero animations are unaffected. */
+.product-card .product-image > img,.merch-item .merch-photo > img,.product-gallery-public .detail-art > img,.dash-thumb > img{display:block;object-fit:contain;object-position:center;animation:none!important;transition:none!important;transform:none!important;}
+.product-card .product-image > svg,.merch-item .merch-photo > svg{animation:none;transition:none;transform:none!important;}
