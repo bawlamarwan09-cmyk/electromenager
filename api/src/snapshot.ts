@@ -7,9 +7,9 @@ const seed=JSON.parse(gunzipSync(readFileSync(resolve(import.meta.dirname,'../..
 const originalBySlug=new Map<string,typeof seed.products[number]>(seed.products.map((p:typeof seed.products[number])=>[p.slug,p]));
 export async function storefront(db:PrismaClient){
   const [universes,categories,brands,rows,articleRows]=await Promise.all([
-    db.universe.findMany(),db.category.findMany({include:{universe:true}}),db.brand.findMany(),
-    db.product.findMany({where:{status:'published'},include:{brand:true,category:true,images:{orderBy:{displayOrder:'asc'}},specifications:{orderBy:{displayOrder:'asc'}}},orderBy:{name:'asc'}}),
-    db.article.findMany({where:{status:'published'},include:{sections:{orderBy:{position:'asc'}}},orderBy:{title:'asc'}})
+    db.universe.findMany({orderBy:{slug:'asc'}}),db.category.findMany({include:{universe:true},orderBy:{slug:'asc'}}),db.brand.findMany({orderBy:{slug:'asc'}}),
+    db.product.findMany({where:{status:'published'},include:{brand:true,category:true,images:{orderBy:[{displayOrder:'asc'},{id:'asc'}]},specifications:{orderBy:[{displayOrder:'asc'},{label:'asc'}]}},orderBy:[{name:'asc'},{slug:'asc'}]}),
+    db.article.findMany({where:{status:'published'},include:{sections:{orderBy:{position:'asc'}}},orderBy:[{title:'asc'},{slug:'asc'}]})
   ]);
   const offers=await db.$queryRaw<Array<{product_id:string,availability:string,percent_off:number,final_price_centimes:number|null,price_centimes:number|null}>>`SELECT * FROM catalogue_offer`;
   const offerById=new Map(offers.map(o=>[o.product_id,o]));
