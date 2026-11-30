@@ -1,0 +1,37 @@
+{
+  "method": "Source image alpha masks, original product pixels retained, no synthetic replacement",
+  "assets": [
+    "bosch-junkers-w6-2b31.webp",
+    "itimat-i60ttfl.webp",
+    "venezia-dk6-611x.webp",
+    "goldenstar-xpb105-0690.webp",
+    "hisense-32a4k.webp",
+    "lg-43lm6300.webp",
+    "lg-55ua73.webp",
+    "starvision-43-android14.webp",
+    "techvision-65-qled.webp",
+    "roch-rwh-50l-h.webp"
+  ],
+  "affected_seed_products": [
+    "chauffe-eau-photo-029",
+    "chauffe-eau-photo-045",
+    "fours-posables-photo-059",
+    "hottes-photo-074",
+    "machines-a-laver-photo-016",
+    "machines-a-laver-photo-020",
+    "televiseurs-photo-108",
+    "televiseurs-photo-103",
+    "televiseurs-photo-195",
+    "televiseurs-photo-197",
+    "televiseurs-photo-106",
+    "televiseurs-photo-109",
+    "televiseurs-photo-199",
+    "televiseurs-photo-198"
+  ],
+  "source_notes": {
+    "roch": "Electro Bayti exact reference; cropped original product",
+    "tech65": "Manufacturer product page; actual television with stand",
+    "starvision": "Existing alternate product view replaces ad artwork"
+  },
+  "live_database": "Not applied; SQL migration provided"
+}

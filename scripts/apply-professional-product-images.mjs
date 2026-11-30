@@ -45,7 +45,7 @@ const replacements = {
     },
   },
   "televiseurs-photo-108": {
-    image: "/images/catalogue-professional/hisense-32a4k.jpg",
+    image: "/images/catalogue-professional/hisense-32a4k.webp",
     alt: "Téléviseur Hisense A4 32 pouces",
     source: {
       label: "Hisense — téléviseur A4 32 pouces",
@@ -53,7 +53,7 @@ const replacements = {
     },
   },
   "televiseurs-photo-197": {
-    image: "/images/catalogue-professional/lg-55ua73.jpeg",
+    image: "/images/catalogue-professional/lg-55ua73.webp",
     alt: "Téléviseur LG UA73 55 pouces UHD AI",
     source: {
       label: "LG — téléviseur UA73 55 pouces",
@@ -61,7 +61,7 @@ const replacements = {
     },
   },
   "televiseurs-photo-103": {
-    image: "/images/catalogue-professional/lg-43lm6300.jpg",
+    image: "/images/catalogue-professional/lg-43lm6300.webp",
     alt: "Téléviseur LG 43LM6300 43 pouces",
     source: {
       label: "LG — téléviseur 43LM6300 43 pouces",
@@ -69,7 +69,7 @@ const replacements = {
     },
   },
   "televiseurs-photo-195": {
-    image: "/images/catalogue-professional/lg-43lm6300.jpg",
+    image: "/images/catalogue-professional/lg-43lm6300.webp",
     alt: "Téléviseur LG 43LM6300 43 pouces",
     source: {
       label: "LG — téléviseur 43LM6300 43 pouces",
@@ -115,7 +115,7 @@ const replacements = {
     },
   },
   "machines-a-laver-photo-016": {
-    image: "/images/catalogue-professional/goldenstar-xpb105-0690.jpg",
+    image: "/images/catalogue-professional/goldenstar-xpb105-0690.webp",
     alt: "Machine à laver Goldenstar XPB105-0690",
     source: {
       label: "Jumia Maroc — Goldenstar XPB105-0690",
@@ -123,7 +123,7 @@ const replacements = {
     },
   },
   "machines-a-laver-photo-020": {
-    image: "/images/catalogue-professional/goldenstar-xpb105-0690.jpg",
+    image: "/images/catalogue-professional/goldenstar-xpb105-0690.webp",
     alt: "Machine à laver Goldenstar XPB105-0690",
     source: {
       label: "Jumia Maroc — Goldenstar XPB105-0690",
@@ -147,7 +147,7 @@ const replacements = {
     },
   },
   "fours-posables-photo-059": {
-    image: "/images/catalogue-professional/itimat-i60ttfl.jpg",
+    image: "/images/catalogue-professional/itimat-i60ttfl.webp",
     alt: "Four posable Itimat Double Glass Turbo Fan",
     source: {
       label: "La Gangha — Itimat Double Glass Turbo Fan I-60TTFL",
@@ -338,7 +338,7 @@ const replacements = {
   "chauffe-eau-photo-045": {
     image: "/images/catalogue-professional/roch-rwh-50l-h.webp",
     alt: "Chauffe-eau électrique Roch RWH-50L-H 50 litres",
-    source: { label: "Emballage exact fourni — visuel produit reconstruit", url: "/images/catalogue-real/photo-045.webp" },
+    source: { label: "Electro Bayti — Roch RWH-50L-H, photo détourée", url: "https://electrobayti.ma/roch-chauffe-eau-electrique-capacite-50-l/" },
   },
   "chauffe-eau-photo-130": {
     image: "/images/catalogue-professional/venezia-water-heater-thermometer.webp",
