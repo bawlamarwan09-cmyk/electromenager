@@ -33,7 +33,7 @@ export default function Home(){return <>
   <div className="faq-home-intro">
     <span className="eyebrow">QUESTIONS FRÉQUENTES</span>
     <h2 id="faq-title">Les réponses avant de choisir.</h2>
-    <p>Capacité, dimensions, livraison ou projet professionnel : retrouvez les informations utiles pour avancer.</p>
+    <p>Budget, consommation, capacité, livraison ou garantie : retrouvez les informations utiles avant de choisir.</p>
     <Link href="/conseils/" className="under-link">Voir tous nos conseils</Link>
   </div>
   <div className="faq-home-list">{homepageFaqs.map(([question,answer])=><details className="faq-home-item" key={question}>
