@@ -10,6 +10,9 @@ export default function config(phase: string): NextConfig {
     turbopack: { root: process.cwd() },
     images: { unoptimized: true },
     trailingSlash: true,
+    outputFileTracingIncludes: {
+      '/*': ['./lib/storefront.generated.json'],
+    },
     ...( (development || live) && {
       async rewrites(){return {beforeFiles:[{source:'/api/:path*',destination:`${apiOrigin}/:path*`},...(live?[{source:'/catalogue-live.json',destination:`${apiOrigin}/storefront`},{source:'/sitemap.xml',destination:`${apiOrigin}/catalogue-sitemap.xml`},{source:'/images/catalogue-uploads/:path*',destination:`${apiOrigin}/catalogue-uploads/:path*`}]:[])]}},
     }),
