@@ -1,3 +1,4 @@
+import {registerB2b} from './b2b.js';
 import express,{type Request,type Response,type NextFunction} from 'express';
 import cors from 'cors';
 import {Prisma,PrismaClient} from '@prisma/client';
@@ -43,6 +44,7 @@ async function admin(req:Request,res:Response,next:NextFunction){
     next();
   }catch(error){next(error)}
 }
+registerB2b(app,db,admin);
 app.post('/auth/logout',admin,asyncRoute(async(req,res)=>{const token=req.header('authorization')!.slice(7);await db.session.deleteMany({where:{tokenHash:tokenHash(token)}});res.status(204).end()}));
 const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:5*1024*1024,files:1}});
 app.post('/admin/images/upload',admin,upload.single('photo'),asyncRoute(async(req,res)=>{

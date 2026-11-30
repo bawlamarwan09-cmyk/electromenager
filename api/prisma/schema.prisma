@@ -123,3 +123,20 @@ model ArticleSection {
   @@id([articleId,position])
   @@map("article_section")
 }
+
+model B2bLead {
+  id String @id
+  name String
+  company String
+  city String
+  phone String
+  email String?
+  budget String
+  message String
+  status String @default("new")
+  consentAt DateTime @default(now()) @map("consent_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  @@index([createdAt(sort: Desc)], map: "b2b_lead_created_idx")
+  @@map("b2b_lead")
+}
