@@ -88,3 +88,24 @@ a.brand-wordmark:hover{opacity:1;color:#a36a08}
 .faq-home-item[open] summary svg{transform:rotate(180deg)}
 .faq-home-item>p{max-width:700px;margin:0;padding:0 36px 19px 0;color:#667078;font-size:.86rem;line-height:1.7}
 @media(max-width:760px){.faq-home{grid-template-columns:1fr;gap:30px;padding-block:54px}.faq-home-intro h2{max-width:540px}.faq-home-item summary{padding:16px 0;font-size:.95rem}.faq-home-item>p{font-size:.83rem}}
+
+/* Coffee machine category SEO content */
+.coffee-seo{margin-top:68px;padding-top:40px;border-top:1px solid var(--line)}
+.coffee-seo-intro{max-width:760px}
+.coffee-seo-intro h2,.coffee-faq>h2{font-size:clamp(1.55rem,2.3vw,2rem)}
+.coffee-seo-intro p{max-width:740px;margin:16px 0 0;color:#65747b;font-size:.93rem}
+.coffee-seo-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 42px}
+.coffee-seo-facts>div{display:flex;align-items:baseline;gap:14px;padding:18px 20px;background:var(--paper);border-radius:3px}
+.coffee-seo-facts strong{font-family:'Manrope',Arial,sans-serif;font-size:1.2rem;color:var(--ink);white-space:nowrap}
+.coffee-seo-facts span{font-size:.8rem;color:#667078}
+.coffee-faq{max-width:900px}
+.coffee-faq>h2{margin-bottom:18px}
+.coffee-faq details{border-top:1px solid var(--line)}
+.coffee-faq details:last-child{border-bottom:1px solid var(--line)}
+.coffee-faq summary{padding:17px 0;cursor:pointer;font-weight:700;color:var(--ink);list-style:none}
+.coffee-faq summary::-webkit-details-marker{display:none}
+.coffee-faq summary:after{content:'+';float:right;color:#aa6900;font-size:1.15rem;line-height:1}
+.coffee-faq details[open] summary:after{content:'−'}
+.coffee-faq details p{max-width:760px;margin:0;padding:0 32px 18px 0;color:#667078;font-size:.86rem;line-height:1.7}
+.coffee-faq a{color:#9a6300;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.coffee-seo{margin-top:48px;padding-top:30px}.coffee-seo-facts{grid-template-columns:1fr;margin:22px 0 32px}.coffee-seo-facts>div{gap:12px;padding:15px}.coffee-faq summary{padding:15px 22px 15px 0}}
