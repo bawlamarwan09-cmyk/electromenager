@@ -7,8 +7,48 @@ import {families} from '@/lib/families';
 import {products} from '@/lib/catalogue';
 import BrandFilter from '@/components/BrandFilter';
 import {universes} from '@/lib/families';
+
 type Props={params:Promise<{family:string}>};
+const coffeeSlug='machines-a-cafe';
+const coffeeTitle='Machine à café au Maroc | Expresso KOLN | Aura Volt';
+const coffeeDescription='Comparez les machines à café expresso KOLN au Maroc : pression annoncée de 20 bars, réservoirs de 1,2 à 1,8 L et un modèle avec broyeur intégré. Consultez les fiches produits.';
 export function generateStaticParams(){return families.map(f=>({family:f.slug}))}
 async function current({params}:Props){const {family}=await params;return families.find(f=>f.slug===family)??notFound()}
-export async function generateMetadata(props:Props){const f=await current(props);return pageMeta(`/${f.slug}/`,f.name+' au Maroc',f.advice||`Découvrez notre sélection ${f.name.toLowerCase()} : marques, caractéristiques disponibles et demandes de prix pour particuliers et professionnels.`)}
-export default async function Page(props:Props){const f=await current(props);return <section className="container page-section"><Link href="/produits/">Catalogue</Link><span> / </span><Link href={`/produits/univers/${f.univers}/`}>{universes[f.univers as keyof typeof universes]}</Link><JsonLd data={breadcrumbs([{name:'Accueil',path:'/'},{name:'Produits',path:'/produits/'},{name:f.name,path:`/${f.slug}/`}])}/><h1>{f.name}</h1><p className="page-lead">{f.advice}</p><BrandFilter key={f.slug} items={products.filter(p=>p.category===f.name)}/><nav className="related">{f.guide&&<Link href={`/conseils/${f.guide}/`}>Consulter le guide de choix</Link>}<Link href="/demande-de-devis/">Demander un prix en quantité</Link><Link href="/livraison-installation/">Préparer la livraison</Link></nav></section>}
+export async function generateMetadata(props:Props){
+  const f=await current(props);
+  if(f.slug===coffeeSlug)return pageMeta('/machines-a-cafe/',coffeeTitle,coffeeDescription);
+  return pageMeta(`/${f.slug}/`,f.name+' au Maroc',f.advice||`Découvrez notre sélection ${f.name.toLowerCase()} : marques, caractéristiques disponibles et demandes de prix pour particuliers et professionnels.`);
+}
+export default async function Page(props:Props){
+  const f=await current(props);
+  const isCoffee=f.slug===coffeeSlug;
+  const familyProducts=products.filter(p=>p.family===f.slug);
+  const grinderModel=familyProducts.find(p=>Object.values(p.specs).some(value=>String(value).toLowerCase().includes('broyeur')));
+  const lead=isCoffee
+    ? 'Découvrez nos machines à café expresso KOLN au Maroc. Comparez la pression, la puissance, le volume du réservoir et les options propres à chaque référence.'
+    : f.advice;
+  return <section className="container page-section family-page">
+    <Link href="/produits/">Catalogue</Link><span> / </span><Link href={`/produits/univers/${f.univers}/`}>{universes[f.univers as keyof typeof universes]}</Link>
+    <JsonLd data={breadcrumbs([{name:'Accueil',path:'/'},{name:'Produits',path:'/produits/'},{name:f.name,path:`/${f.slug}/`}])}/>
+    <h1>{isCoffee?'Machine à café au Maroc':f.name}</h1><p className="page-lead">{lead}</p>
+    <BrandFilter key={f.slug} items={products.filter(p=>p.category===f.name)}/>
+    {isCoffee&&<section className="coffee-seo" aria-labelledby="coffee-seo-title">
+      <div className="coffee-seo-intro">
+        <span className="eyebrow">MACHINES À CAFÉ EXPRESSO</span>
+        <h2 id="coffee-seo-title">Comparez les machines à café selon votre usage.</h2>
+        <p>Pour choisir une machine à café, comparez les caractéristiques de chaque fiche : pression annoncée, puissance et capacité du réservoir. Certains modèles de la sélection KOLN ajoutent une buse vapeur ou un broyeur intégré.</p>
+      </div>
+      <div className="coffee-seo-facts">
+        <div><strong>20 bars</strong><span>pression annoncée sur les références concernées</span></div>
+        <div><strong>1,2–1,8 L</strong><span>capacités de réservoir indiquées dans la sélection</span></div>
+      </div>
+      <div className="coffee-faq">
+        <h2>Questions fréquentes sur les machines à café</h2>
+        <details><summary>Quelle machine à café KOLN possède un broyeur intégré ?</summary><p>{grinderModel?<><Link href={`/produits/${grinderModel.slug}/`}>{grinderModel.name}</Link> est la référence de la sélection avec broyeur à grains intégré. Consultez sa fiche pour voir ses caractéristiques et son prix affiché.</>:'Vérifiez les fonctions indiquées sur chaque fiche produit.'}</p></details>
+        <details><summary>Quel volume de réservoir choisir pour une machine à café ?</summary><p>Les modèles présents indiquent des réservoirs de 1,2 à 1,8 L. Choisissez selon votre fréquence d’utilisation et comparez la capacité propre à chaque référence.</p></details>
+        <details><summary>Où consulter le prix d’une machine à café au Maroc ?</summary><p>Le prix s’affiche sur la fiche de chaque modèle lorsqu’il est renseigné. Pour confirmer le tarif et la disponibilité, contactez Aura Volt ou demandez un devis.</p></details>
+      </div>
+    </section>}
+    <nav className="related">{f.guide&&<Link href={`/conseils/${f.guide}/`}>Consulter le guide de choix</Link>}<Link href="/demande-de-devis/">Demander un prix en quantité</Link><Link href="/livraison-installation/">Préparer la livraison</Link></nav>
+  </section>;
+}
