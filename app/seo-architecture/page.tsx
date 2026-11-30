@@ -71,13 +71,12 @@ export default function Page(){
  for(const p of products){
   const f=families.find((x:any)=>x.slug===p.family),path='/produits/'+p.slug+'/',meta=productMeta(p),canonical=canonicalProductPath(path);
   add(base(path,p.name,'Produit','Produits',String(meta.title||p.name)+' | Aura Volt',String(meta.description||''),p.name,[brands[p.brand],p.category,p.name].filter(Boolean).join(' '),f?'/'+f.slug+'/':'/produits/',productEligible(p),canonical,'app/produits/[slug]/page.tsx'));
-  if(p.brand&&p.brand!=='marque-a-confirmer')brandFamilyPairs.add(p.brand+'|'+p.family);
+  if(p.brand)brandFamilyPairs.add(p.brand+'|'+p.family);
  }
  for(const [brandKey,brandName] of Object.entries(brands)){
-  if(brandKey==='marque-a-confirmer')continue;
   const path='/marques/'+brandKey+'/',items=products.filter((p:any)=>p.brand===brandKey);
   if(!items.length)continue;
-  add(base(path,brandName,'Marque','Marques',brandName+' · Électroménager au Maroc | Aura Volt','Explorez les équipements '+brandName+' par catégorie. Consultez les références disponibles chez Aura Volt et préparez votre demande de prix.',brandName,brandName+' électroménager','/produits/',indexable,path,'app/marques/[brand]/page.tsx'));
+  add(base(path,brandName,'Marque','Marques',brandName+' · Électroménager au Maroc | Aura Volt','Explorez les équipements '+brandName+' par catégorie. Consultez les références disponibles chez Aura Volt et préparez votre demande de prix.',brandName,brandName+' électroménager','/produits/',indexable&&brandKey!=='marque-a-confirmer',path,'app/marques/[brand]/page.tsx'));
  }
  for(const pair of brandFamilyPairs){
   const [brandKey,fslug]=pair.split('|'),f=families.find((x:any)=>x.slug===fslug),brandName=brands[brandKey],items=products.filter((p:any)=>p.brand===brandKey&&p.family===fslug);
