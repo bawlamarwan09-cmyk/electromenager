@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-01",
+  "scope": "Versioned seed catalogue, not live PostgreSQL",
+  "policy": "Only existing genuinely transparent exact-product images. No AI-generated replacement and no background removal. Verify variant and rights before publication.",
+  "main_images": {
+    "total": 189,
+    "with_transparent_pixels": 168,
+    "without_transparent_pixels": 21,
+    "missing": 0
+  },
+  "secondary_gallery_entries": [
+    {
+      "slug": "televiseurs-photo-203",
+      "url": "/images/catalogue-professional/recson-43-lifestyle.webp",
+      "alt": "Téléviseur RECSON 43 pouces — mise en situation",
+      "alpha": false,
+      "width": 700,
+      "height": 700
+    },
+    {
+      "slug": "televiseurs-photo-106",
+      "url": "/images/catalogue-professional/starvision-43-product.webp",
+      "alt": "Téléviseur Star Vision 43 pouces — vue produit",
+      "alpha": false,
+      "width": 680,
+      "height": 680
+    },
+    {
+      "slug": "televiseurs-photo-109",
+      "url": "/images/catalogue-professional/starvision-43-product.webp",
+      "alt": "Téléviseur Star Vision 43 pouces — vue produit",
+      "alpha": false,
+      "width": 680,
+      "height": 680
+    },
+    {
+      "slug": "televiseurs-photo-199",
+      "url": "/images/catalogue-professional/starvision-43-product.webp",
+      "alt": "Téléviseur Star Vision 43 pouces — vue produit",
+      "alpha": false,
+      "width": 680,
+      "height": 680
+    },
+    {
+      "slug": "televiseurs-photo-204",
+      "url": "/images/catalogue-professional/techvision-32-qled-2.webp",
+      "alt": "Téléviseur TECHVISION QLED AI 32 pouces — dimensions et télécommandes",
+      "alpha": false,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "slug": "televiseurs-photo-204",
+      "url": "/images/catalogue-professional/techvision-32-qled-3.webp",
+      "alt": "Téléviseur TECHVISION QLED AI 32 pouces — processeur AI",
+      "alpha": false,
+      "width": 1031,
+      "height": 1280
+    },
+    {
+      "slug": "televiseurs-photo-198",
+      "url": "/images/catalogue-professional/techvision-65-qled-side.webp",
+      "alt": "Téléviseur TECHVISION 65 pouces — vue latérale",
+      "alpha": false,
+      "width": 1800,
+      "height": 1013
+    }
+  ],
+  "source_research": {
+    "103": [
+      "https://www.lg.com/uk/tvs/smart-tv/43lm6300pla/",
+      "Official source 450x450 no transparency; suffix of original product unconfirmed"
+    ],
+    "108": [
+      "https://hisense.com.uy/productos/tv/smart-tv-hd-32a4k/",
+      "PNG candidate found; download failed TLS/access; not approved"
+    ],
+    "195": [
+      "https://www.lg.com/uk/tvs/smart-tv/43lm6300pla/",
+      "Official source 450x450 no transparency; suffix of original product unconfirmed"
+    ],
+    "197": [
+      "https://www.lg.com/ma/tv-barres-de-son/uhd-4k-tvs/55ua73006la/",
+      "Correct manufacturer page; downloaded main image is opaque"
+    ],
+    "198": [
+      "https://www.techvisiion.com/pages/tv-frameless-65",
+      "Manufacturer asset 1800x1013 opaque"
+    ],
+    "045": [
+      "https://electrobayti.ma/roch-chauffe-eau-electrique-capacite-50-l/",
+      "Exact reference found; source contains advertising and no alpha; rejected"
+    ],
+    "029": [
+      "https://www.marjanemall.ma/p/bosch-junkers-chauffe-eau-a-gaz-w6-2b31-6l-allumage-electronique-reglage-de-la-temperature-aaaem83863",
+      "Four images inspected; none contains transparent pixels"
+    ],
+    "074": [
+      "https://electrokoban.ma/product/hotte-venezia-60cm-dk6-611x/",
+      "Downloaded 680x680 source; no transparency"
+    ],
+    "015": [
+      "https://darti.ma/produit/machine-a-laver-goldenstar-15kg-semi-automatique-xpb150-2090-cuve-inox/",
+      "Page found; source JPEG, no native alpha"
+    ],
+    "022": [
+      "https://darti.ma/produit/machine-a-laver-semi-auto-kglg-12kg-inox-xpb120-kq-120/",
+      "Page found; source JPEG, no native alpha"
+    ]
+  },
+  "visual_flags": {
+    "106": "Advertising artwork",
+    "109": "Advertising artwork",
+    "126": "Multiple models grouped",
+    "135": "Multiple models grouped",
+    "153": "Different brand (Garyton vs KOLN)",
+    "154": "Different brand (Garyton vs KOLN)",
+    "167": "Multiple models grouped",
+    "170": "Multiple models grouped",
+    "191": "Unclear product photo",
+    "198": "Advertising artwork / verify product frame",
+    "199": "Advertising artwork",
+    "202": "Advertising artwork",
+    "204": "Advertising artwork",
+    "045": "Model/color discrepancy with retailer exact reference; existing reconstruction not verified",
+    "014": "Packaging or printed graphics; exact model needed",
+    "016": "Advertising artwork",
+    "020": "Advertising artwork",
+    "074": "Advertising artwork",
+    "030": "Multiple product references grouped",
+    "088": "Multiple product references grouped"
+  },
+  "notes": "Alpha does not certify identity, background cleanliness or quality. Contact sheets reviewed. Existing images not replaced where a verified transparent source was unavailable."
+}
