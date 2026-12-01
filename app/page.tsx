@@ -6,7 +6,7 @@ import KitchenHero from '@/components/KitchenHero';
 import HomeCatalogue from '@/components/HomeCatalogue';
 export const metadata=staticMeta('/');
 const homepageFaqs=[
-  ['Quel budget prévoir et quel modèle me conseillez-vous ?','Vous cherchez de l’électroménager pas cher au Maroc ? Indiquez-nous votre budget maximum, le nombre de personnes à la maison et votre usage : nous vous orienterons vers les références adaptées. Les prix affichés sur cette version de démonstration sont indicatifs et doivent être confirmés avant commande.'],
+  ['Quel budget prévoir et quel modèle me conseillez-vous ?','Vous cherchez de l’électroménager pas cher au Maroc ? Indiquez-nous votre budget maximum, le nombre de personnes à la maison et votre usage : nous vous orienterons vers les références adaptées. Les tarifs et la disponibilité sont confirmés avant commande ; demandez le prix si celui-ci n’est pas affiché.'],
   ['Quelle capacité choisir pour un lave-linge ?','À titre de repère : 6 à 7 kg pour 1 à 2 personnes, 8 à 9 kg pour 3 à 4 personnes, et autour de 10 kg à partir de 5 personnes. La fréquence des lessives et le linge volumineux peuvent modifier le choix. Vérifiez la capacité exacte sur la fiche : certaines références du catalogue restent à confirmer.'],
   ['Combien d’eau consomme un lave-linge par cycle ?','La consommation varie selon le modèle, le programme et la charge. Quand elle est indiquée, comparez la valeur en litres par cycle sur l’étiquette ou la fiche technique. Si cette information manque sur la fiche produit, demandez-la avec la référence : nous ne voulons pas appliquer un chiffre moyen à tous les modèles.'],
   ['Combien d’électricité un appareil va-t-il consommer ?','Cela dépend du modèle et de votre fréquence d’utilisation. Pour un lave-linge, si l’étiquette indique des kWh pour 100 cycles, multipliez cette valeur par le nombre de cycles prévu puis divisez par 100 pour estimer les kWh. Le coût dépend ensuite de votre tarif d’électricité et du programme choisi.'],
@@ -19,16 +19,16 @@ const homepageFaqs=[
 export default function Home(){return <>
 <KitchenHero>
   <div className="hero-editorial-copy">
-    <h1 id="home-title"><span>L’électroménager</span> <span>pour vos maisons</span> <span>et vos projets.</span></h1>
-    <p>Un savoir-faire familial<br/>depuis 1970.</p>
+    <h1 id="home-title"><span>L’électroménager</span> <span>à prix compétitifs.</span> <span>Au Maroc.</span></h1>
+    <p>Vente en gros et au détail.<br/>Un savoir-faire familial depuis 1970.</p>
     <Link href="/produits/">Explorer le catalogue</Link>
   </div>
 </KitchenHero>
 <div id="home-content" className="home-content">
-<div className="intro-line container"><p>Un projet, un besoin, <strong>le bon équipement.</strong></p><span>Vente en gros & au détail</span></div>
+<div className="intro-line container"><p>Le bon équipement, <strong>au juste prix.</strong></p><span>Vente en gros & au détail</span></div>
 
 <HomeCatalogue/>
-<section className="professional-section"><div className="container pro-inner"><div className="pro-intro"><span className="eyebrow">AURA VOLT · DEPUIS 1970</span><h2>Votre activité avance.<br/>Votre équipement suit.</h2><p>Un approvisionnement pour votre magasin, un projet immobilier à équiper ou un hôtel à préparer : nous construisons avec vous une sélection adaptée aux volumes, aux usages et aux délais de votre projet.</p><Link className="button light" href="/professionnels/">Parler de mon projet professionnel</Link><small>Vente en gros · Livraison annoncée sous 48 h</small></div><div className="pro-list">{[[Store,'Revendeurs & magasins','Une offre multi-catégories pour réapprovisionner votre point de vente.','revendeurs'],[Building2,'Promoteurs immobiliers','Des équipements coordonnés et une installation étudiée selon votre chantier.','promoteurs-immobiliers'],[BedDouble,'Hôtels & riads','Des solutions pensées pour les chambres, cuisines et espaces communs.','hotels-riads']].map(([Icon,title,text,slug],i)=>{const I=Icon as typeof Store;return <Link href={'/professionnels/'+slug+'/'} key={i}><I size={30} strokeWidth={1.25}/><div><h3>{String(title)}</h3><p>{String(text)}</p></div><ChevronRight size={20}/></Link>})}</div></div></section>
+<section className="professional-section"><div className="container pro-inner"><div className="pro-intro"><span className="eyebrow">AURA VOLT · DEPUIS 1970</span><h2>Achetez mieux.<br/>Développez votre activité.</h2><p>Des tarifs professionnels compétitifs pour approvisionner votre magasin ou équiper vos projets. Nous adaptons notre offre à vos références, vos volumes et votre budget.</p><Link className="button light" href="/professionnels/">Découvrir nos offres professionnelles</Link><small>Vente en gros · Livraison annoncée sous 48 h</small></div><div className="pro-list">{[[Store,'Revendeurs & magasins','Des prix de gros compétitifs pour soutenir votre marge et votre compétitivité.','revendeurs'],[Building2,'Promoteurs immobiliers','Des équipements coordonnés et une installation étudiée selon votre chantier.','promoteurs-immobiliers'],[BedDouble,'Hôtels & riads','Des solutions pensées pour les chambres, cuisines et espaces communs.','hotels-riads']].map(([Icon,title,text,slug],i)=>{const I=Icon as typeof Store;return <Link href={'/professionnels/'+slug+'/'} key={i}><I size={30} strokeWidth={1.25}/><div><h3>{String(title)}</h3><p>{String(text)}</p></div><ChevronRight size={20}/></Link>})}</div></div></section>
 <section className="faq-home container" aria-labelledby="faq-title">
   <div className="faq-home-intro">
     <span className="eyebrow">QUESTIONS FRÉQUENTES</span>
