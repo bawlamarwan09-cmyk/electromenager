@@ -20,11 +20,13 @@
 .rv-brand-link:hover{opacity:1;transform:translateY(-2px)}
 .rv-brand-link img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .rv-brand-name{font-weight:700;font-size:15px;line-height:1.2}
-.rv-brand-window:hover .rv-brand-track{animation-play-state:paused}
-.rv-brand-window.is-paused,.rv-brand-window:focus-within{overflow-x:auto}
-.rv-brand-window.is-paused .rv-brand-track,.rv-brand-window:focus-within .rv-brand-track{animation:none;transform:none}
-.rv-brand-window.is-paused .rv-brand-copy,.rv-brand-window:focus-within .rv-brand-copy{display:none}
-.rv-brand-window.is-paused:before,.rv-brand-window.is-paused:after,.rv-brand-window:focus-within:before,.rv-brand-window:focus-within:after{display:none}
+.rv-brand-window.is-paused,.rv-brand-window:has(.rv-brand-link:focus-visible){overflow-x:auto}
+.rv-brand-window.is-paused .rv-brand-track,.rv-brand-window:has(.rv-brand-link:focus-visible) .rv-brand-track{animation:none;transform:none}
+.rv-brand-window.is-paused .rv-brand-copy,.rv-brand-window:has(.rv-brand-link:focus-visible) .rv-brand-copy{display:none}
+.rv-brand-window.is-paused:before,.rv-brand-window.is-paused:after,.rv-brand-window:has(.rv-brand-link:focus-visible):before,.rv-brand-window:has(.rv-brand-link:focus-visible):after{display:none}
 @keyframes rv-brand-scroll{to{transform:translateX(-50%)}}
 @media(max-width:768px){.rv-brand-showcase{padding:24px 0}.rv-brand-set{gap:34px;padding-inline:17px}.rv-brand-link{width:110px;height:52px}.rv-brand-window:before,.rv-brand-window:after{width:24px}}
 @media(prefers-reduced-motion:reduce){.rv-brand-track{animation:none;transform:none}.rv-brand-window{overflow-x:auto}.rv-brand-copy,.rv-brand-toggle,.rv-brand-window:before,.rv-brand-window:after{display:none}.rv-brand-link{transition:none}}
+
+.rv-brand-link .rv-brand-extracted{display:block;width:100%;height:100%;overflow:hidden;flex:none}
+.rv-brand-track{animation-play-state:running;will-change:transform}
