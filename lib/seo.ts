@@ -25,7 +25,12 @@ export function productMeta(p:Product){
  const note=auditProductNotes[p.slug],ref=reference(p),code=inventory(p);
  const suffix=' · '+code;
  const title=trimText(note?.label||p.name,60-' | Aura Volt'.length-suffix.length)+suffix;
- const desc=note?.description||[p.name,ref?'Réf. '+ref:null,p.category+' au Maroc. Consultez les caractéristiques et demandez le prix.'].filter(Boolean).join('. ');
+ // Prefer factual distinguishing specs; reserve space for the unique catalogue identifier.
+ const priority=['Capacité indiquée','Capacité','Foyers','Taille indiquée','Technologie indiquée','Plateforme indiquée','Type','Finition','Puissance indiquée','Puissance'];
+ const specs=[...new Set(priority.map(k=>p.specs[k]).filter((v):v is string=>Boolean(v)))].filter(v=>!p.name.toLowerCase().includes(v.toLowerCase())).slice(0,2);
+ const detail=note?.description||[p.name,ref&&!p.name.includes(ref)?'Réf. '+ref:null,specs.length?specs.join(' · '):null,'Prix et disponibilité au Maroc sur demande'].filter(Boolean).join('. ');
+ const identity=' · Fiche '+code;
+ const desc=trimText(detail,160-identity.length)+identity;
  return pageMeta(canonicalProductPath('/produits/'+p.slug+'/'),title,desc,productEligible(p));
 }
 export const staticPages=[['/','Électroménager pas cher au Maroc','Électroménager à prix compétitifs au Maroc : TV, lave-linge, réfrigérateurs et petit électroménager. Vente en gros et au détail. Demandez nos tarifs.'],['/produits/','Catalogue électroménager Maroc – Prix compétitifs','Découvrez notre catalogue électroménager au Maroc : prix compétitifs, choix multimarque et vente en gros ou au détail. Demandez le prix de votre sélection.'],
