@@ -14,7 +14,7 @@ export default function config(phase: string): NextConfig {
       '/*': ['./lib/storefront.generated.json'],
     },
     ...( (development || live) && {
-      async rewrites(){return {beforeFiles:[{source:'/api/:path*',destination:`${apiOrigin}/:path*`},...(live?[{source:'/catalogue-live.json',destination:`${apiOrigin}/storefront`},{source:'/sitemap.xml',destination:`${apiOrigin}/catalogue-sitemap.xml`},{source:'/images/catalogue-uploads/:path*',destination:`${apiOrigin}/catalogue-uploads/:path*`}]:[])]}},
+      async rewrites(){return {beforeFiles:[{source:'/api/:path*',destination:`${apiOrigin}/:path*`},...(live?[{source:'/catalogue-live.json',destination:`${apiOrigin}/storefront`},{source:'/images/catalogue-uploads/:path*',destination:`${apiOrigin}/catalogue-uploads/:path*`}]:[])]}},
     }),
   };
 }

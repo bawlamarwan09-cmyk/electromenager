@@ -5,21 +5,19 @@ import {Pause,Play} from 'lucide-react';
 
 // Actual logo artwork only; never display a photograph of a cardboard box as a logo.
 const logos:Record<string,string>={
-  "venezia": "https://www.venezia.ma/images/venezia-logo.png",
-  "techvision": "https://images.digitronics.ma/brands/techvision.webp",
-  "elexia": "https://images.digitronics.ma/brands/elexia.webp",
-  "kenz": "https://images.digitronics.ma/brands/kenz-mark.webp",
-  "goldenstar": "https://images.digitronics.ma/brands/golden-star.webp",
-  "ariston": "https://images.digitronics.ma/brands/ariston.webp",
-  "hisense": "https://images.digitronics.ma/brands/hisense.webp",
-  "lg": "https://images.digitronics.ma/brands/lg.webp",
-  "siera": "https://images.digitronics.ma/brands/siera.webp",
-  "roch": "https://images.digitronics.ma/brands/roch.webp",
-  "regal": "https://images.digitronics.ma/brands/regal.webp",
-  "bonomi": "https://bonomi.ma/wp-content/uploads/2020/11/logo.png",
-  "junkers-bosch": "https://cdn.simpleicons.org/bosch/EA0016",
-  "fresh": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Fresh_Electric.svg",
-  "itimat": "https://files.glotr.uz/brands/logo/2021/2021-12-22-11-53-15-638191-4c64312017f096fa9c881c9e5b1eb5e2.png?_=gzb9y"
+  "venezia": "/images/brands/venezia.webp",
+  "techvision": "/images/brands/techvision.webp",
+  "elexia": "/images/brands/elexia.webp",
+  "kenz": "/images/brands/kenz.webp",
+  "ariston": "/images/brands/ariston.webp",
+  "hisense": "/images/brands/hisense.webp",
+  "lg": "/images/brands/lg.webp",
+  "siera": "/images/brands/siera.webp",
+  "roch": "/images/brands/roch.webp",
+  "bonomi": "/images/brands/bonomi.webp",
+  "junkers-bosch": "/images/brands/junkers-bosch.webp",
+  "fresh": "/images/brands/fresh.webp",
+  "itimat": "/images/brands/itimat.webp"
 };
 type Brand={slug:string;name:string};
 export default function ResellerBrandMarquee({brands}:{brands:Brand[]}){
