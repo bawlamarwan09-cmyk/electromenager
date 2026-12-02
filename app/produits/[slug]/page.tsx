@@ -1,3 +1,4 @@
+import {auditProductNotes} from '@/lib/audit-product-notes';
 import {productMeta,productEligible,canonicalProductPath} from '@/lib/seo';
 import {buildComparison,modelReference} from '@/lib/product-comparison';
 import JsonLd from '@/components/JsonLd';
@@ -27,6 +28,8 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
   const p=products.find(p=>p.slug===slug);
   if(!p)notFound();
+  const note=auditProductNotes[p.slug];
+  const description=note?.description||p.description;
   const family=families.find(f=>f.slug===p.family);
   const brand=brands[p.brand];
   const brandKnown=p.brand!=='marque-a-confirmer';
@@ -50,10 +53,10 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
       <div className="pdp-gallery-column"><ProductGallery key={p.slug} image={p.image} images={p.images} name={p.name}/></div>
       <div className="pdp-summary">
         <div className="pdp-meta"><Link href={`/${p.family}/`}>{p.category}</Link>{brandKnown&&<><span>·</span><Link className="pdp-brand" href={`/marques/${p.brand}/`}>{brand}</Link></>}</div>
-        <h1>{p.name}</h1>
+        <h1>{p.name}</h1>{note&&<p className="pdp-reference">{note.label} · Référence constructeur à confirmer</p>}
         {brandKnown&&<Link className="pdp-brand-signature" href={`/marques/${p.brand}/`}>{brand}</Link>}
         {reference(p)&&<p className="pdp-reference">Référence <strong>{reference(p)}</strong></p>}
-        <p className="pdp-intro">{p.description}</p>
+        <p className="pdp-intro">{description}</p>
         <div className="pdp-purchase">
           <div className="pdp-price-row"><div><span className="pdp-price-label">{p.price===null?'Une offre adaptée à votre besoin':'Prix du produit'}</span><strong className="pdp-price">{money(p.price)}</strong>{promotion&&<div className="pdp-promo"><del>{money(p.originalPrice)}</del><span>Économisez {money(p.originalPrice!-p.price!)}</span></div>}</div>{promotion&&<span className="pdp-discount">−{p.discount}%</span>}</div>
           <p className={`pdp-availability pdp-availability-${availability}`}><PackageCheck size={17}/>{statuses[availability]}</p>
@@ -71,7 +74,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
 
     <nav className="pdp-section-nav" aria-label="Dans cette fiche produit"><a href="#description">Description</a><a href="#caracteristiques">Caractéristiques</a><a href="#livraison">Livraison & garantie</a>{alternatives.length>0&&<a href="#alternatives">{canCompare?'Comparer & découvrir':'Découvrez aussi'}</a>}</nav>
     <div className="pdp-content-grid">
-      <section id="description" className="pdp-section pdp-description" aria-labelledby="description-title"><span className="pdp-kicker">À PROPOS DU PRODUIT</span><h2 id="description-title">{p.name}</h2><p>{p.description}</p>
+      <section id="description" className="pdp-section pdp-description" aria-labelledby="description-title"><span className="pdp-kicker">À PROPOS DU PRODUIT</span><h2 id="description-title">{p.name}</h2><p>{description}</p>
         {highlights.length>0&&<><h3>Les points à retenir</h3><dl className="pdp-feature-lines">{highlights.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></>}
         {family?.advice&&<div className="pdp-choice-advice"><strong>Pour bien choisir</strong><p>{family.advice}</p>{family.guide&&<Link href={`/conseils/${family.guide}/`}>Consulter notre guide de choix</Link>}</div>}
         <Link className="pdp-text-link" href={`/marques/${p.brand}/${p.family}/`}>Explorer {family?.name.toLowerCase()||p.category.toLowerCase()}</Link>
@@ -87,7 +90,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
 
     {alternatives.length>0&&<section id="alternatives" className="pdp-section pdp-alternatives"><div className="pdp-section-heading"><div><span className="pdp-kicker">DANS LA MÊME CATÉGORIE</span><h2>Découvrez aussi</h2></div><Link className="pdp-text-link" href={`/${p.family}/`}>Tous les modèles</Link></div>
       {canCompare&&<><h3 className="pdp-comparison-heading">Comparer les caractéristiques renseignées</h3><div className="pdp-compare-scroll" role="region" aria-label="Comparaison des modèles" tabIndex={0}><table className="pdp-compare"><caption className="pdp-sr-only">Comparer {p.name} avec d’autres modèles de la même catégorie</caption><thead><tr><th scope="col">Votre choix</th>{[p,...comparison].map((item,i)=><th scope="col" key={item.slug}>{i===0&&<span className="pdp-current-label">Ce modèle</span>}<Link href={`/produits/${item.slug}/`}>{item.name}</Link><span className="pdp-comparison-reference">Réf. {modelReference(item)}</span></th>)}</tr></thead><tbody><tr><th scope="row">Marque</th>{[p,...comparison].map(item=><td key={item.slug}>{brands[item.brand]}</td>)}</tr>{comparisonKeys.map(key=><tr key={key}><th scope="row">{key}</th>{[p,...comparison].map(item=><td key={item.slug}>{item.specs[key]||'Non renseigné'}</td>)}</tr>)}<tr><th scope="row">Prix</th>{[p,...comparison].map(item=><td key={item.slug}><strong>{money(item.price)}</strong></td>)}</tr></tbody></table></div></>}
-      <div className="products-grid">{alternatives.map(other=><ProductCard key={other.slug} product={other}/>)}</div>
+      <div className="products-grid">{alternatives.map(other=><ProductCard key={other.slug} product={other} headingLevel={3}/>)}</div>
     </section>}
     <aside className="pdp-help"><div><span>LE CONSEIL AURA VOLT</span><h2>Une question sur ce produit ?</h2><p>Un équipement pour votre maison ou plusieurs appareils pour votre activité : précisez votre besoin.</p></div><Link className="pdp-primary" href={request}>Parlons de votre projet</Link></aside>
   </article>;

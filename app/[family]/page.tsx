@@ -9,15 +9,20 @@ import BrandFilter from '@/components/BrandFilter';
 import {universes} from '@/lib/families';
 
 type Props={params:Promise<{family:string}>};
+const categoryAdvice:Record<string,{intro:string;questions:[string,string][]}>={
+ bouilloires:{intro:'Choisissez une bouilloire électrique selon le volume, la puissance et la facilité de nettoyage. Pour une personne, un petit réservoir limite le chauffage inutile ; un volume de 1,5 à 1,7 L est un repère pour plusieurs tasses.',questions:[['Quel volume choisir ?','Un litre peut suffire pour une ou deux personnes. Pour une famille, comparez les capacités de 1,5 à 1,7 L selon vos habitudes.'],['Quelle puissance et quelles fonctions ?','Comparez le temps de chauffe, l’arrêt automatique, la protection contre la chauffe à sec et le filtre anticalcaire. Vérifiez ces fonctions sur la notice du modèle.'],['Inox, verre ou plastique ?','Le verre permet de voir le niveau d’eau, l’inox est opaque et le plastique peut être plus léger. Vérifiez la poignée, les matériaux en contact avec l’eau et l’entretien.'],['Quel prix et quelle disponibilité ?','Le catalogue ne propose pas actuellement de référence confirmée dans cette catégorie. Consultez les autres appareils ou demandez une information au magasin.']]},
+ 'mixeurs-plongeants':{intro:'Un mixeur plongeant permet de préparer soupes, sauces et purées directement dans un récipient adapté. Comparez le pied, la vitesse, les accessoires et les consignes de nettoyage.',questions:[['Mixeur plongeant ou blender ?','Le plongeant est pratique pour mixer dans un récipient ; le blender utilise un bol et peut convenir aux boissons et préparations selon ses fonctions.'],['Quelle puissance choisir ?','La puissance seule ne garantit pas le résultat. Vérifiez les vitesses, la durée maximale de fonctionnement et les aliments autorisés par le fabricant.'],['Pied inox ou plastique ?','Comparez la résistance à la chaleur, la facilité de démontage et le nettoyage selon la notice. Ne plongez pas le bloc moteur dans l’eau.'],['Quel prix et quelle disponibilité ?','Aucune référence confirmée n’est actuellement proposée dans cette catégorie. Consultez les autres appareils de préparation culinaire ou contactez le magasin.']]}
+};
 const coffeeSlug='machines-a-cafe';
-const coffeeTitle='Machine à café au Maroc | Expresso KOLN | Aura Volt';
+const coffeeTitle='Machine à café expresso KOLN au Maroc';
 const coffeeDescription='Comparez les machines à café expresso KOLN au Maroc : pression annoncée de 20 bars, réservoirs de 1,2 à 1,8 L et un modèle avec broyeur intégré. Consultez les fiches produits.';
 export function generateStaticParams(){return families.map(f=>({family:f.slug}))}
 async function current({params}:Props){const {family}=await params;return families.find(f=>f.slug===family)??notFound()}
 export async function generateMetadata(props:Props){
   const f=await current(props);
-  if(f.slug===coffeeSlug)return pageMeta('/machines-a-cafe/',coffeeTitle,coffeeDescription);
-  return pageMeta(`/${f.slug}/`,f.name+' au Maroc',f.advice||`Découvrez notre sélection ${f.name.toLowerCase()} : marques, caractéristiques disponibles et demandes de prix pour particuliers et professionnels.`);
+  const available=products.some(p=>p.family===f.slug);
+  if(f.slug===coffeeSlug)return pageMeta('/machines-a-cafe/',coffeeTitle,coffeeDescription,available);
+  return pageMeta(`/${f.slug}/`,f.name+' au Maroc',f.advice||`Découvrez notre sélection ${f.name.toLowerCase()} : marques, caractéristiques disponibles et demandes de prix pour particuliers et professionnels.`,available);
 }
 export default async function Page(props:Props){
   const f=await current(props);
@@ -26,12 +31,13 @@ export default async function Page(props:Props){
   const grinderModel=familyProducts.find(p=>Object.values(p.specs).some(value=>String(value).toLowerCase().includes('broyeur')));
   const lead=isCoffee
     ? 'Découvrez nos machines à café expresso KOLN au Maroc. Comparez la pression, la puissance, le volume du réservoir et les options propres à chaque référence.'
-    : f.advice;
+    : f.advice||categoryAdvice[f.slug]?.intro;
   return <section className="container page-section family-page">
     <Link href="/produits/">Catalogue</Link><span> / </span><Link href={`/produits/univers/${f.univers}/`}>{universes[f.univers as keyof typeof universes]}</Link>
     <JsonLd data={breadcrumbs([{name:'Accueil',path:'/'},{name:'Produits',path:'/produits/'},{name:f.name,path:`/${f.slug}/`}])}/>
     <h1>{isCoffee?'Machine à café au Maroc':f.name}</h1><p className="page-lead">{lead}</p>
-    <BrandFilter key={f.slug} items={products.filter(p=>p.category===f.name)}/>
+    {familyProducts.length?<BrandFilter key={f.slug} items={familyProducts}/>:<p role="status">Aucun modèle publié actuellement. Consultez le catalogue ou demandez la disponibilité au magasin.</p>}
+    {categoryAdvice[f.slug]&&<section className="coffee-seo"><h2>Conseils pour choisir</h2>{categoryAdvice[f.slug].questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>}
     {isCoffee&&<section className="coffee-seo" aria-labelledby="coffee-seo-title">
       <div className="coffee-seo-intro">
         <span className="eyebrow">MACHINES À CAFÉ EXPRESSO</span>

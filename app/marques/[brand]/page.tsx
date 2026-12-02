@@ -24,7 +24,7 @@ export default async function Page(props: Props) {
     <p className="page-lead">Découvrez les produits de cette marque disponibles dans notre sélection.</p>
     {families.filter(f => items.some(p => p.category === f.name)).map(f =>
       <section key={f.slug}><h2>{f.name}</h2>
-        <div className="products-grid">{items.filter(p => p.category === f.name).map(p => <ProductCard key={p.slug} product={p}/>)}</div>
+        <div className="products-grid">{items.filter(p => p.category === f.name).map(p => <ProductCard key={p.slug} product={p} headingLevel={3}/>)}</div>
         <Link href={`/marques/${key}/${f.slug}/`}>Voir {f.name} · {brands[key]}</Link>
       </section>)}
   </section>;
