@@ -106,3 +106,16 @@ body:has(.dash) > .service-strip,body:has(.dash-login) > .service-strip{display:
 .dash-product-option small{color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}
 .dash-product-empty{padding:14px;font-size:13px;color:var(--muted);text-align:center}
 @media(max-width:800px){.dash-product-picker-actions{align-items:flex-start}.dash-product-count{width:100%}.dash-product-picker-actions button{flex:1 1 auto}}
+
+
+/* Stock management controls */
+.dash-status.stock-active{background:#e5f4eb;color:#24623b}
+.dash-status.stock-inactive{background:#edf0f2;color:#56636c}
+.dash-stock-quantity{width:110px;min-height:38px}
+.dash-stock-off{color:var(--muted)}
+.dash-stock-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dash-stock-actions .dash-secondary{font-size:12px;padding:7px 9px}
+.dash-stock-enable{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:7px;padding:8px 10px;font:inherit;font-size:12px;font-weight:700;white-space:nowrap}
+.dash-stock-disable{border:1px solid #edd4d1;background:#fff;color:#9d3730;border-radius:7px;padding:7px 9px;font:inherit;font-size:12px;font-weight:650;white-space:nowrap}
+.dash-stock-enable:hover:not(:disabled){background:#1a3d4e}
+.dash-stock-disable:hover:not(:disabled){background:#fff4f2}
