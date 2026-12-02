@@ -1,3 +1,4 @@
+import {reviewedIndex,reviewedBrandAdvice} from './index-review';
 import {auditProductNotes} from './audit-product-notes';
 import review from '@/database/imports/seo-catalogue-review.json';
 import canonicalMap from './product-canonicals.json';
@@ -20,11 +21,18 @@ export const reference=(p:Product)=>p.specs['Référence constructeur']||p.specs
 export const inventory=(p:Product)=>'AV-'+(p.slug.match(/photo-(\d+)$/)?.[1]||p.slug.slice(-16));
 export const canonicalProductPath=(path:string)=>(canonicalMap as Record<string,string>)[path]||path;
 const incomplete=new Set([...review.multi_model_pages,...review.partial_reference_pages,...review.unknown_model_pages].map(p=>p.url));
-export const productEligible=(p:Product)=>p.brand!=='marque-a-confirmer'&&(!auditProductNotes[p.slug]||Boolean(p.specs['Référence constructeur']))&&!incomplete.has(`/produits/${p.slug}/`);
+export const productEligible=(p:Product)=>!p.isDemo&&p.brand!=='marque-a-confirmer'&&(Boolean(reviewedIndex(p))||((!auditProductNotes[p.slug]||Boolean(p.specs['Référence constructeur']))&&!incomplete.has('/produits/'+p.slug+'/')));
+export function brandFamilyEligible(brand:string,family:string,items:Product[]){
+ if(brand==='marque-a-confirmer')return false;
+ const eligible=items.filter(p=>productEligible(p)&&canonicalProductPath('/produits/'+p.slug+'/')==='/produits/'+p.slug+'/');
+ return eligible.length>1||(eligible.length===1&&Boolean(reviewedBrandAdvice[brand+'/'+family]));
+}
 export function productMeta(p:Product){
  const note=auditProductNotes[p.slug],ref=reference(p),code=inventory(p);
  const suffix=' · '+code;
- const title=trimText(note?.label||p.name,60-' | Aura Volt'.length-suffix.length)+suffix;
+ const reviewed=reviewedIndex(p);
+ const label=note?.label||(reviewed?.kind==='selection'&&ref&&!p.name.includes(ref)?p.name+' '+ref:p.name);
+ const title=trimText(label,60-' | Aura Volt'.length-suffix.length)+suffix;
  // Prefer factual distinguishing specs; reserve space for the unique catalogue identifier.
  const priority=['Capacité indiquée','Capacité','Foyers','Taille indiquée','Technologie indiquée','Plateforme indiquée','Type','Finition','Puissance indiquée','Puissance'];
  const specs=[...new Set(priority.map(k=>p.specs[k]).filter((v):v is string=>Boolean(v)))].filter(v=>!p.name.toLowerCase().includes(v.toLowerCase())).slice(0,2);

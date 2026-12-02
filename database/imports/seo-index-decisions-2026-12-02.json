@@ -1,0 +1,759 @@
+{
+  "reviewedAt": "2026-12-02",
+  "basis": "OpenSEO audit-issues (1).json and production storefront snapshot; original photos and prior identification report",
+  "auditNoindex": 100,
+  "promoted": 27,
+  "remainingNoindex": 73,
+  "otherBrandFamiliesReviewed": [
+    {
+      "path": "/marques/koln/broyeurs-alimentaires/",
+      "n": 3,
+      "products": [
+        "Broyeur alimentaire KOLN 350K",
+        "Broyeurs alimentaires KOLN série A",
+        "Broyeurs alimentaires KOLN série K"
+      ],
+      "decision": "noindex",
+      "reason": "Deux visuels de marque Garyton attribués à KOLN, à corriger."
+    },
+    {
+      "path": "/marques/general-tecnomatic/cuisinieres/",
+      "n": 3,
+      "products": [
+        "Cuisinière General Tecnomatic large inox et noire",
+        "Cuisinière General Tecnomatic noire · 4 feux",
+        "Cuisinière General Tecnomatic noire · 4 feux"
+      ],
+      "decision": "noindex",
+      "reason": "Références inconnues, deux fiches de configuration similaire."
+    },
+    {
+      "path": "/marques/eau-purea/filtration-eau/",
+      "n": 2,
+      "products": [
+        "Système de filtration d’eau Eau-Puréa",
+        "Système de filtration d’eau Eau-Puréa"
+      ],
+      "decision": "noindex",
+      "reason": "Deux systèmes sans référence exacte ni distinction suffisante."
+    },
+    {
+      "path": "/marques/techvision/televiseurs/",
+      "n": 2,
+      "products": [
+        "Téléviseur Techvision · 32 pouces QLED Full HD Android 15",
+        "Téléviseur Techvision · 65 pouces 4K Android 15"
+      ],
+      "decision": "noindex",
+      "reason": "Correspondance des visuels avec les modèles 32 et 65 pouces non confirmée."
+    }
+  ],
+  "decisions": [
+    {
+      "url": "https://auravolts.com/bouilloires/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Catégorie vide dans le catalogue actuel.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/congelateurs/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Catégorie vide dans le catalogue actuel.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/fours/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Catégorie vide dans le catalogue actuel.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/ariston/chauffe-eau/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/atlanta/blenders/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/best-mark/aspirateurs/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/bonomi/appareils-a-panini/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour un presse-panini Bonomi, vérifiez la surface des plaques, leur revêtement et la puissance indiquée. Demandez les dimensions utiles et les modalités de nettoyage avant de choisir.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/bonomi/robots-patissiers/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour un robot pâtissier Bonomi, comparez la capacité du bol avec vos quantités habituelles de pâte. Vérifiez les accessoires, la durée de fonctionnement autorisée et la garantie.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/fitco/machines-a-laver/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/general-tecnomatic/robots-patissiers/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour un robot pâtissier General Tecnomatic, la capacité du bol et les accessoires sont essentiels. Demandez les quantités maximales de pâte, les vitesses disponibles et les conditions de garantie.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/hisense/televiseurs/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/itimat/fours-posables/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/kenz/plaques-de-cuisson/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/kglg/chauffages/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/koln/autocuiseurs/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour choisir un autocuiseur KOLN, comparez le volume utile, le matériau, les systèmes de sécurité et la compatibilité avec votre plaque. Respectez les niveaux de remplissage de la notice.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/koln/hachoirs/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/koln/machines-a-pates/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/lg/lave-vaisselle/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/maclay/cuisinieres/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour une cuisinière Maclay, mesurez la largeur disponible et comparez le nombre de brûleurs, le four et les raccordements. Faites confirmer les exigences de pose et les dispositifs de sécurité.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/maclay/rechauds-gaz/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Un réchaud à gaz Maclay se choisit selon le nombre de foyers, les dimensions et le type de gaz compatible. Vérifiez la ventilation et les conditions de raccordement avec un professionnel.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/aspirateurs/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/blenders/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/cuisinieres/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/fours-posables/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/lave-vaisselle/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/machines-a-laver/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/rechauds-electriques/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/marque-a-confirmer/refrigerateurs/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque inconnue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/national-falcons/machines-a-laver/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/regal/robots-patissiers/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/tatch/presse-agrumes/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/venezia/broyeurs-alimentaires/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/venezia/cuisinieres/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Sélection trop peu documentée ou trop proche des fiches existantes.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/venezia/distributeurs-eau/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour un distributeur d’eau Venezia, vérifiez les fonctions de distribution, le type de bonbonne et les dimensions. Demandez les caractéristiques du compartiment réfrigéré lorsqu’il est présent.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/venezia/hottes/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour une hotte Venezia, mesurez la largeur au-dessus de la plaque. Comparez le débit, le niveau sonore, les filtres et le mode évacuation ou recyclage. Vérifiez la distance de pose dans la notice.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/marques/venezia/robots-patissiers/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Pour un robot pâtissier Venezia, choisissez le bol et les accessoires en fonction des quantités préparées. Vérifiez la capacité de pâte réellement autorisée, les vitesses et la garantie.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/mixeurs-plongeants/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Catégorie vide dans le catalogue actuel.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/aspirateurs-photo-091/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/blenders-photo-071/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/blenders-photo-101/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Correction catégorie:broyeur/moulin à épices. Boîte produit illustrée HC-100 et gros carton devantHC-400Y; choix à confirmer si les deux sont à importer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/broyeurs-alimentaires-photo-153/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Visuel catalogue de marque différente (Garyton au lieu de KOLN).",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/broyeurs-alimentaires-photo-154/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Visuel catalogue de marque différente (Garyton au lieu de KOLN).",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/chauffages-photo-147/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Aucune référence lisible sur affiche. Étiquette latérale trop petite pour modèle. KQ-3000 trouvé en ligne mais ne pas considérer identification confirmée avant comparaison photo.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/chauffe-eau-photo-029/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque et 6 L électronique lisibles, référence technique absente.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/chauffe-eau-photo-035/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Le carton identifie la gamme Tronic et une capacité de 30 L. La sous-série et la référence constructeur complète restent à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/chauffe-eau-photo-042/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Le carton identifie la gamme Tronic et une capacité de 50 L. La sous-série et la référence constructeur complète restent à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/chauffe-eau-photo-127/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Série digitale de 50, 80 et 100 L identifiée sur le visuel. Choisissez la référence avant le devis.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/chauffe-eau-photo-130/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Série avec thermomètre en 30, 50, 80 et 100 L. Les caractéristiques de chaque capacité sont à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/cuisinieres-photo-089/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/cuisinieres-photo-110/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque visible bas gauche du bandeau. Référence non visible; ne pas inférer depuis cartons en arrière-plan.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/cuisinieres-photo-112/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Même appareil et même scène sous deux cadrages: doublon probable, à fusionner seulement après confirmation stock. Aucune référence lisible.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/cuisinieres-photo-113/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Même appareil et même scène sous deux cadrages: doublon probable, à fusionner seulement après confirmation stock. Aucune référence lisible.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/cuisinieres-photo-116/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Deux plaques voisines dans source; cible principale à gauche. Marque lisible; référence absente.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/cuisinieres-photo-119/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque lisible sur bandeau gauche. Référence absente de l’appareil et des cartons visibles. Cinq feux probables, ne pas fixer sans vue plus haute.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/fours-posables-photo-057/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Référence ou caractéristiques distinctives non confirmées.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/fours-posables-photo-058/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Référence ou caractéristiques distinctives non confirmées.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/fours-posables-photo-059/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Modèle technique petit sur étiquettes, illisible dans fichier900px; conserve3grossescommandes et2boutonshorizontaux.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/fours-posables-photo-060/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/fours-posables-photo-063/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/hottes-photo-074/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Hotte de la gamme DK6, largeur 60 cm indiquée sur le carton. Le suffixe technique, le débit et les dimensions de pose sont à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/lave-vaisselle-photo-002/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/lave-vaisselle-photo-003/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/machines-a-laver-photo-008/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/machines-a-laver-photo-010/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "XQB120-1890A probable; glare makes photo010 badge weak. Background same pink washer on004 gives clearer XQB120-1890A but matching identity should be confirmed.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/machines-a-laver-photo-013/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Siera single-tub carton; no model on photographed face.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/machines-a-laver-photo-014/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Twin-tub carton. Small top-right specification label illegible in available675x900 image.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/machines-a-laver-photo-017/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Référence relevée sur l’emballage. La capacité exacte et le visuel du modèle livré restent à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/mixeurs-plongeants-photo-047/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Pas de référence visible, unité absente du visuel.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/mixeurs-plongeants-photo-099/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Correction catégorie:ceci est un système RO sous évier, pas mixeur. Référence absente.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-030/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Visuel multiple non aligné avec la liste des références.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-078/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Référence et schéma de cuisson relevés sur le carton. Les dimensions de découpe et raccordements sont à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-088/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Trois références distinctes identifiées sur les cartons. Les dimensions et configurations exactes sont à vérifier pour chaque référence.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-128/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque en façade, référence absente. Cordon recouvre partie centrale; bord droit légèrement coupé.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-136/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Configuration à cinq brûleurs avec grand brûleur central et grilles séparées, distinguée par la photo originale.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-137/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Configuration à cinq brûleurs avec grand brûleur à droite, distinguée par la photo originale.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/plaques-de-cuisson-photo-140/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Configuration à cinq brûleurs avec grand brûleur central et grille centrale étendue, distinguée par la photo originale.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/rechauds-electriques-photo-093/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/rechauds-electriques-photo-126/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Trois références de réchauds doubles sur le visuel. Vérifiez la configuration des foyers et la puissance du modèle choisi.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/rechauds-electriques-photo-135/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Deux références de réchauds simples sur le visuel, avec des types de foyers différents. Confirmez votre référence et sa puissance.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-006/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-019/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-027/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-028/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-032/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-033/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-034/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-036/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-037/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-040/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-049/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Marque incohérente ou non confirmée dans le catalogue.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-167/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Deux mini-réfrigérateurs à deux portes identifiés sur le visuel. Comparez leurs références et demandez les volumes utiles.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/refrigerateurs-photo-170/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Trois références No Frost identifiées sur le visuel, sans attribuer de volume en litres à partir du seul nom du modèle.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/robots-patissiers-photo-023/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Deux références BT1448 indiquées, bol 9 L et puissance 1 600 W annoncés. La finition et le contenu exact de chaque variante sont à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/televiseurs-photo-103/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Foreground carton is LG, not Star Vision. Only 43LM63 family printed; full variant suffix not visible. Same carton family as REAL-195.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/televiseurs-photo-108/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Gamme A4 de 32 pouces identifiée dans le catalogue. Le suffixe exact et les fonctions du téléviseur livré restent à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/televiseurs-photo-195/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Fullvariant suffix absent. Samefamily/carton as103. Do not assume43LM6370PVA.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/televiseurs-photo-197/",
+      "decision": "index",
+      "sitemap": true,
+      "reason": "Gamme LG UA73 de 55 pouces identifiée sur l’emballage. Le suffixe complet et les fonctions exactes restent à confirmer.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/televiseurs-photo-198/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Visuel du modèle exact non confirmé.",
+      "wasNoindex": true
+    },
+    {
+      "url": "https://auravolts.com/produits/televiseurs-photo-204/",
+      "decision": "noindex",
+      "sitemap": false,
+      "reason": "Visuel du modèle exact non confirmé.",
+      "wasNoindex": true
+    }
+  ],
+  "validation": {
+    "checkedRoutes": 355,
+    "sitemapUrls": 276,
+    "errors": 0,
+    "source": "Local production build using live storefront snapshot"
+  }
+}
