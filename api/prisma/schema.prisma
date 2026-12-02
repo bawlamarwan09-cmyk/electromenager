@@ -125,6 +125,7 @@ model ArticleSection {
 }
 
 model B2bLead {
+  segment String @default("revendeur")
   id String @id
   name String
   company String
@@ -138,5 +139,6 @@ model B2bLead {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
   @@index([createdAt(sort: Desc)], map: "b2b_lead_created_idx")
+  @@index([segment, createdAt(sort: Desc)], map: "b2b_lead_segment_created_idx")
   @@map("b2b_lead")
 }
