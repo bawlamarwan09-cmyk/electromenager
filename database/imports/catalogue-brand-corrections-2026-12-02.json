@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "aspirateurs-photo-091",
+    "brand": "kenz",
+    "brandName": "Kenz",
+    "family": "aspirateurs",
+    "name": "Aspirateur sans sac Kenz GO-9345 3-en-1",
+    "specs": {
+      "Marque indiquée": "Kenz",
+      "Référence visible": "GO-9345",
+      "Configuration": "Aspirateur sans sac 3-en-1",
+      "Puissance maximale indiquée": "2 000 W",
+      "Filtre indiqué": "HEPA"
+    },
+    "description": "Le carton Kenz indique GO-9345, trois fonctions, filtre HEPA et puissance maximale annoncée de 2 000 W. Vérifiez les accessoires inclus et les conditions de garantie avant achat.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "aspirateurs",
+      "name": "Aspirateur sans sac KENZ GO-9345 3-en-1",
+      "specs": {
+        "Référence visible": "GO-9345",
+        "Marque indiquée": "KENZ",
+        "Configuration": "Aspirateur sans sac 3-en-1",
+        "Puissance maximale indiquée": "2 000 W",
+        "Filtre indiqué": "HEPA"
+      }
+    },
+    "category": "Aspirateurs"
+  },
+  {
+    "slug": "blenders-photo-071",
+    "brand": "e-genial",
+    "brandName": "E.GENIAL",
+    "family": "blenders",
+    "name": "Blender E.GENIAL Z920 1,5 L 500 W",
+    "specs": {
+      "Marque indiquée": "E.GENIAL",
+      "Référence visible": "Z920",
+      "Capacité du bol": "1,5 L",
+      "Puissance indiquée": "500 W"
+    },
+    "description": "Le carton E.GENIAL Z920 indique un bol de 1,5 L et 500 W. Vérifiez les accessoires fournis et les préparations autorisées dans la notice.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "blenders",
+      "name": "Blender E.GENIAL Z920 1,5 L",
+      "specs": {
+        "Marque indiquée": "GENIAL",
+        "Puissance indiquée": "500 W"
+      }
+    },
+    "category": "Blenders"
+  },
+  {
+    "slug": "blenders-photo-073",
+    "brand": "alaska-new",
+    "brandName": "Alaska New",
+    "family": "blenders",
+    "name": "Blender Alaska New A-268 1,5 L",
+    "specs": {
+      "Marque indiquée": "Alaska New",
+      "Référence visible": "A-268",
+      "Capacité du bol": "1,5 L",
+      "Puissance indiquée": "1 500 W",
+      "Vitesses indiquées": "5 vitesses et fonction pulse",
+      "Fonction indiquée": "Broyage de glace"
+    },
+    "description": "Le carton Alaska New A-268 annonce un bol en verre de 1,5 L, cinq vitesses, fonction pulse et 1 500 W. Demandez confirmation des accessoires et de la puissance nominale.",
+    "before": {
+      "brand": "atlanta",
+      "family": "blenders",
+      "name": "Blender Alaska New A-268 1,5 L",
+      "specs": {
+        "Référence visible": "A-268",
+        "Marque indiquée": "Alaska New",
+        "Capacité du bol": "1,5 L",
+        "Puissance indiquée": "1 500 W",
+        "Vitesses indiquées": "5 vitesses et fonction pulse",
+        "Fonction indiquée": "Broyage de glace"
+      }
+    },
+    "category": "Blenders"
+  },
+  {
+    "slug": "cuisinieres-photo-089",
+    "brand": "venezia",
+    "brandName": "Venezia",
+    "family": "rechauds-gaz",
+    "name": "Réchaud à gaz Venezia 4 feux avec couvercle inox",
+    "specs": {
+      "Marque indiquée": "Venezia",
+      "Foyers": "4 brûleurs",
+      "Type": "Réchaud à gaz de table",
+      "Finition": "Inox",
+      "Configuration": "Couvercle relevable"
+    },
+    "description": "Le carton Venezia présente un réchaud de table inox à quatre brûleurs et couvercle relevable, sans four. Faites confirmer le type de gaz, les dimensions et les conditions de raccordement.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "cuisinieres",
+      "name": "Cuisinière",
+      "specs": {}
+    },
+    "category": "Réchaud à gaz"
+  },
+  {
+    "slug": "fours-posables-photo-060",
+    "brand": "venezia",
+    "brandName": "Venezia",
+    "family": "fours-posables",
+    "name": "Four électrique posable Venezia F065 65 L",
+    "specs": {
+      "Marque indiquée": "Venezia",
+      "Référence visible": "F065",
+      "Capacité": "65 L",
+      "Puissance indiquée": "2 000 W",
+      "Cuisson indiquée": "Turbo Fan",
+      "Porte indiquée": "Double vitrage",
+      "Éclairage": "Lampe intérieure"
+    },
+    "description": "Le carton du Venezia F065 annonce une capacité de 65 L, 2 000 W, ventilateur Turbo Fan, double vitrage et éclairage intérieur. Vérifiez les dimensions extérieures et les accessoires avant commande.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "fours-posables",
+      "name": "Four électrique posable Venezia F027 27 L",
+      "specs": {
+        "Référence visible": "F027",
+        "Marque indiquée": "Venezia",
+        "Capacité": "27 L",
+        "Puissance indiquée": "1 300 W"
+      }
+    },
+    "category": "Four posable"
+  },
+  {
+    "slug": "fours-posables-photo-063",
+    "brand": "venezia",
+    "brandName": "Venezia",
+    "family": "fours-posables",
+    "name": "Four électrique posable Venezia F027 27 L",
+    "specs": {
+      "Marque indiquée": "Venezia",
+      "Référence visible": "F027",
+      "Capacité": "27 L",
+      "Puissance indiquée": "1 300 W"
+    },
+    "description": "Le carton Venezia F027 annonce 27 L et 1 300 W. Ce four posable est à choisir selon l’espace disponible, la capacité souhaitée et les modes de cuisson confirmés par la notice.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "fours-posables",
+      "name": "Four électrique posable Venezia F065 65 L",
+      "specs": {
+        "Référence visible": "F065",
+        "Marque indiquée": "Venezia",
+        "Capacité": "65 L",
+        "Puissance indiquée": "2 000 W",
+        "Cuisson indiquée": "Turbo Fan",
+        "Porte indiquée": "Double vitrage",
+        "Éclairage": "Lampe intérieure"
+      }
+    },
+    "category": "Four posable"
+  },
+  {
+    "slug": "fours-posables-photo-057",
+    "brand": "venezia",
+    "brandName": "Venezia",
+    "family": "fours-posables",
+    "name": "Four électrique posable Venezia F035 35 L",
+    "specs": {
+      "Marque indiquée": "Venezia",
+      "Référence visible": "F035",
+      "Capacité": "35 L",
+      "Puissance indiquée": "1 300 W"
+    },
+    "description": "Le carton vert Venezia F035 annonce 35 L et 1 300 W. Demandez les dimensions, la plage de température et les accessoires inclus.",
+    "before": {
+      "brand": "venezia",
+      "family": "fours-posables",
+      "name": "Four posable Venezia",
+      "specs": {}
+    },
+    "category": "Four posable"
+  },
+  {
+    "slug": "lave-vaisselle-photo-002",
+    "brand": "roch",
+    "brandName": "Roch",
+    "family": "lave-vaisselle",
+    "name": "Lave-vaisselle Roch gris foncé",
+    "specs": {
+      "Marque indiquée": "Roch",
+      "Finition": "Gris foncé",
+      "Commandes": "Bandeau frontal"
+    },
+    "description": "La photo originale montre un lave-vaisselle Roch gris foncé avec commandes en façade. Confirmez le nombre de couverts, les programmes, la consommation et la référence constructeur avant commande.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "lave-vaisselle",
+      "name": "Lave-vaisselle",
+      "specs": {}
+    },
+    "category": "Lave-vaisselle"
+  },
+  {
+    "slug": "lave-vaisselle-photo-003",
+    "brand": "venezia",
+    "brandName": "Venezia",
+    "family": "lave-vaisselle",
+    "name": "Lave-vaisselle Venezia gris avec sélecteur rotatif",
+    "specs": {
+      "Marque indiquée": "Venezia",
+      "Finition": "Gris",
+      "Commandes": "Sélecteur rotatif et boutons frontaux"
+    },
+    "description": "La photo originale montre un lave-vaisselle Venezia gris avec poignée frontale et sélecteur rotatif. Demandez le nombre de couverts, les programmes et la référence exacte.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "lave-vaisselle",
+      "name": "Lave-vaisselle",
+      "specs": {}
+    },
+    "category": "Lave-vaisselle"
+  },
+  {
+    "slug": "rechauds-electriques-photo-093",
+    "brand": "anton",
+    "brandName": "Anton",
+    "family": "rechauds-electriques",
+    "name": "Réchaud électrique Anton LF-D2 1000 W",
+    "specs": {
+      "Marque indiquée": "Anton",
+      "Référence visible": "LF-D2",
+      "Puissance indiquée": "1 000 W",
+      "Foyers": "1 plaque",
+      "Finition": "Corps en acier inoxydable"
+    },
+    "description": "Le carton Anton LF-D2 indique une plaque chauffante, 1 000 W et un corps en acier inoxydable. Vérifiez le diamètre de la plaque et les consignes de sécurité dans la notice.",
+    "before": {
+      "brand": "marque-a-confirmer",
+      "family": "rechauds-electriques",
+      "name": "Réchaud électrique",
+      "specs": {
+        "Puissance indiquée": "2 000 W"
+      }
+    },
+    "category": "Réchaud électrique"
+  },
+  {
+    "slug": "cuisinieres-photo-110",
+    "brand": "venezia",
+    "brandName": "Venezia",
+    "family": "cuisinieres",
+    "name": "Cuisinière Venezia inox 4 feux avec four",
+    "specs": {
+      "Marque indiquée": "Venezia",
+      "Foyers": "4 brûleurs",
+      "Finition": "Inox",
+      "Configuration": "Four et commandes frontales"
+    },
+    "description": "La photo originale montre une cuisinière Venezia à quatre brûleurs avec four, finition inox et commandes frontales. Vérifiez les dimensions, le type de raccordement et les fonctions du four avant commande.",
+    "before": {
+      "brand": "venezia",
+      "family": "cuisinieres",
+      "name": "Cuisinière Venezia inox · 4 feux",
+      "specs": {}
+    },
+    "category": "Cuisinière"
+  }
+]

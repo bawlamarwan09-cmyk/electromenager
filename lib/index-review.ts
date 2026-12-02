@@ -124,6 +124,19 @@ export const indexReview:Record<string,Decision>={
     "ref": "RCPM-DL-040 / RCPM-DL-020",
     "kind": "series",
     "note": "Deux références de réchauds simples sur le visuel, avec des types de foyers différents. Confirmez votre référence et sa puissance."
+  },
+  "fours-posables-photo-057": {
+    "brand": "venezia",
+    "family": "fours-posables",
+    "ref": "F035",
+    "kind": "selection",
+    "note": "Le carton vert Venezia F035 annonce 35 L et 1 300 W. Demandez les dimensions, la plage de température et les accessoires inclus."
+  },
+  "cuisinieres-photo-110": {
+    "brand": "venezia",
+    "family": "cuisinieres",
+    "kind": "selection",
+    "note": "La photo originale montre une cuisinière Venezia à quatre brûleurs avec four, finition inox et commandes frontales. Vérifiez les dimensions, le type de raccordement et les fonctions du four avant commande."
   }
 };
 export const reviewedBrandAdvice:Record<string,string>={
