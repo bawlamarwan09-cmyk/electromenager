@@ -34,7 +34,7 @@ export function productMeta(p:Product){
  const label=note?.label||(reviewed?.kind==='selection'&&ref&&!p.name.includes(ref)?p.name+' '+ref:p.name);
  const title=trimText(label,60-' | Aura Volt'.length-suffix.length)+suffix;
  // Prefer factual distinguishing specs; reserve space for the unique catalogue identifier.
- const priority=['Capacité indiquée','Capacité','Foyers','Taille indiquée','Technologie indiquée','Plateforme indiquée','Type','Finition','Puissance indiquée','Puissance'];
+ const priority=['Capacité indiquée','Capacité','Foyers','Consommation annuelle indiquée','Taille indiquée','Technologie indiquée','Plateforme indiquée','Type','Finition','Puissance indiquée','Puissance'];
  const specs=[...new Set(priority.map(k=>p.specs[k]).filter((v):v is string=>Boolean(v)))].filter(v=>!p.name.toLowerCase().includes(v.toLowerCase())).slice(0,2);
  const detail=note?.description||[p.name,ref&&!p.name.includes(ref)?'Réf. '+ref:null,specs.length?specs.join(' · '):null,'Prix et disponibilité au Maroc sur demande'].filter(Boolean).join('. ');
  const identity=' · Fiche '+code;

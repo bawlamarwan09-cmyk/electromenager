@@ -137,7 +137,10 @@ export const reviewedBrandAdvice:Record<string,string>={
   "venezia/hottes": "Pour une hotte Venezia, mesurez la largeur au-dessus de la plaque. Comparez le débit, le niveau sonore, les filtres et le mode évacuation ou recyclage. Vérifiez la distance de pose dans la notice.",
   "venezia/robots-patissiers": "Pour un robot pâtissier Venezia, choisissez le bol et les accessoires en fonction des quantités préparées. Vérifiez la capacité de pâte réellement autorisée, les vitesses et la garantie.",
   "lg/televiseurs": "Comparez les gammes LG 43LM63 de 43 pouces et UA73 de 55 pouces selon votre recul, les dimensions et la définition souhaitée. Les suffixes constructeur, les fonctions et la disponibilité doivent être confirmés avant commande.",
-  "siera/machines-a-laver": "Comparez les capacités de lavage, les dimensions et le type de chargement. Notre catalogue identifie notamment le modèle Siera MTL100E04 ; demandez les caractéristiques de chaque appareil avant de choisir."
+  "siera/machines-a-laver": "Comparez les capacités de lavage, les dimensions et le type de chargement. Notre catalogue identifie notamment le modèle Siera MTL100E04 ; demandez les caractéristiques de chaque appareil avant de choisir.",
+  "techvision/refrigerateurs": "Pour choisir un réfrigérateur Techvision à deux portes, comparez le volume utile et la consommation annuelle indiqués sur son étiquette. Vérifiez les dimensions et la garantie avant commande.",
+  "roch/refrigerateurs": "Les réfrigérateurs Roch se comparent selon le volume utile, les dimensions et la consommation indiquée. Demandez la référence et le prix du modèle disponible.",
+  "goldenstar/refrigerateurs": "Pour choisir un réfrigérateur Goldenstar, vérifiez le volume de chaque compartiment, les dimensions et le système de froid. Demandez le prix de la référence disponible."
 };
 export function reviewedIndex(p:Product){
  const d=indexReview[p.slug];
