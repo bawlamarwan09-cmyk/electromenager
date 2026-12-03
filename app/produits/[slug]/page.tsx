@@ -62,7 +62,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
         <div className="pdp-purchase">
           <div className="pdp-price-row"><div><span className="pdp-price-label">{p.price===null?'Une offre adaptée à votre besoin':'Prix du produit'}</span><strong className="pdp-price">{money(p.price)}</strong>{promotion&&<div className="pdp-promo"><del>{money(p.originalPrice)}</del><span>Économisez {money(p.originalPrice!-p.price!)}</span></div>}</div>{promotion&&<span className="pdp-discount">−{p.discount}%</span>}</div>
           <p className={`pdp-availability pdp-availability-${availability}`}><PackageCheck size={17}/>{statuses[availability]}</p>
-          <ProductActions key={p.slug} slug={p.slug} unavailable={availability==='out_of_stock'}/>
+          <ProductActions key={p.slug} slug={p.slug} name={p.name} unavailable={availability==='out_of_stock'}/>
           {p.isDemo&&<p className="pdp-demo">Modèle de démonstration · Prix fictif</p>}
         </div>
         <div className="pdp-reassurance">
