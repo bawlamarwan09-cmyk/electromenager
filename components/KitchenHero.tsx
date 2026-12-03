@@ -29,9 +29,9 @@ const transparentTelevisionCutouts = new Set([
 function heroProductImage(image:string | undefined, family:string) {
   if (family !== 'televiseurs' || !image) return image;
   const file = image.split(/[?#]/, 1)[0].split('/').pop() ?? '';
-  const match = file.match(/^(.*)\\.(jpe?g)$/i);
+  const match = file.match(/^(.*)\.(jpe?g)$/i);
   if (!match || !transparentTelevisionCutouts.has(match[1].toLowerCase())) return image;
-  return image.replace(/\\.(?:jpe?g)(?=([?#]|$))/i, '.webp');
+  return image.replace(/\.(?:jpe?g)(?=([?#]|$))/i, '.webp');
 }
 const positions = [
   ...kitchenPoints.map(point=>({...point,room:'scene'})),
