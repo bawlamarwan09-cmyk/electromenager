@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS store_request (
   name TEXT NOT NULL,
   company TEXT,
   city TEXT NOT NULL,
+  delivery_address TEXT,
   phone TEXT NOT NULL,
   email TEXT,
   message TEXT NOT NULL DEFAULT '',
