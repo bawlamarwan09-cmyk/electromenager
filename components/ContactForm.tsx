@@ -40,7 +40,7 @@ export default function ContactForm(){
   if([...nextCounts.values()].some(count=>count>999)){setError('La quantité maximale est de 999 unités par produit.');return}
   const requestedItems=[...nextCounts.entries()].map(([slug,count])=>({slug,quantity:count}));
   if(objet==='commande'&&!requestedItems.length){setError('Ajoutez d’abord un produit au panier pour commander.');return}
-  const notes=[String(fields.get('message')||'').trim(),reference&&!referenceSlug?'Référence souhaitée : '+reference+' · Quantité : '+requestedQuantity:'',fields.get('date')?'Échéance souhaitée : '+String(fields.get('date')):'',objet==='catalogue'?'Demande de catalogue professionnel.':'',objet==='disponibilite'?'Demande de confirmation de disponibilité.':''].filter(Boolean).join('\\n');
+  const notes=[String(fields.get('message')||'').trim(),reference&&!referenceSlug?'Référence souhaitée : '+reference+' · Quantité : '+requestedQuantity:'',fields.get('date')?'Échéance souhaitée : '+String(fields.get('date')):'',objet==='catalogue'?'Demande de catalogue professionnel.':'',objet==='disponibilite'?'Demande de confirmation de disponibilité.':''].filter(Boolean).join('\n');
   setBusy(true);setError('');
   try{
    const res=await fetch('/api/store-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
