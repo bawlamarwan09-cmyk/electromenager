@@ -21,7 +21,7 @@ export default function ContactForm(){
   const obj=params.get('objet');
   if(obj&&['devis','catalogue','disponibilite','commande'].includes(obj))setObjet(obj);
   const product=products.find(p=>p.slug===params.get('produit'));
-  if(product){setReference(product.name);setSelectedSlug(product.slug)}
+  if(product){setReference(product.name);setSelectedSlug(product.slug);setObjet('devis');setProfile('revendeur')}
   const p=params.get('profil');
   if(p&&['revendeur','promoteur','hotel','particulier'].includes(p))setProfile(p);
  },[products]);
@@ -39,14 +39,16 @@ export default function ContactForm(){
   if(referenceSlug)nextCounts.set(referenceSlug,(nextCounts.get(referenceSlug)||0)+requestedQuantity);
   if([...nextCounts.values()].some(count=>count>999)){setError('La quantité maximale est de 999 unités par produit.');return}
   const requestedItems=[...nextCounts.entries()].map(([slug,count])=>({slug,quantity:count}));
+  const budget=Number(fields.get('budget'));
+  if(objet==='devis'&&(!Number.isFinite(budget)||budget<50000)){setError('Le montant minimum pour une demande de devis est de 50 000 DH.');return}
   if(objet==='commande'&&!requestedItems.length){setError('Ajoutez d’abord un produit au panier pour commander.');return}
-  const notes=[String(fields.get('message')||'').trim(),reference&&!referenceSlug?'Référence souhaitée : '+reference+' · Quantité : '+requestedQuantity:'',fields.get('date')?'Échéance souhaitée : '+String(fields.get('date')):'',objet==='catalogue'?'Demande de catalogue professionnel.':'',objet==='disponibilite'?'Demande de confirmation de disponibilité.':''].filter(Boolean).join('\n');
+  const notes=[String(fields.get('message')||'').trim(),objet==='devis'?'Budget estimé : '+budget.toLocaleString('fr-MA')+' DH · Minimum requis : 50 000 DH':'',reference&&!referenceSlug?'Référence souhaitée : '+reference+' · Quantité : '+requestedQuantity:'',fields.get('date')?'Échéance souhaitée : '+String(fields.get('date')):'',objet==='catalogue'?'Demande de catalogue professionnel.':'',objet==='disponibilite'?'Demande de confirmation de disponibilité.':''].filter(Boolean).join('\n');
   setBusy(true);setError('');
   try{
    const res=await fetch('/api/store-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     type:objet==='commande'?'order':'quote',customerType:profile,name:String(fields.get('nom')||''),company:String(fields.get('entreprise')||''),
     city:String(fields.get('ville')||''),deliveryAddress,phone:String(fields.get('telephone')||''),email:String(fields.get('email')||''),message:notes,
-    items:requestedItems,consent:fields.get('consent')==='on',website:String(fields.get('website')||'')
+    items:selectedSlug?[{slug:selectedSlug,quantity:requestedQuantity}]:requestedItems,consent:fields.get('consent')==='on',website:String(fields.get('website')||'')
    })});
    const data=await res.json().catch(()=>({}));
    if(!res.ok)throw new Error('Envoi impossible');
@@ -59,7 +61,8 @@ export default function ContactForm(){
   <label>Votre demande<select value={objet} onChange={e=>setObjet(e.target.value)}><option value="devis">Demander un devis</option><option value="commande">Commander les produits du panier</option><option value="catalogue">Recevoir le catalogue professionnel</option><option value="disponibilite">Vérifier la disponibilité</option></select></label>
   {objet==='commande'&&<p className="fine">Votre demande sera confirmée par Aura Volt après vérification du prix, du stock et de la livraison. Aucun paiement en ligne n’est effectué ici.</p>}
   <label>Référence souhaitée<input name="ref" value={reference} onChange={e=>{setReference(e.target.value);setSelectedSlug('')}} placeholder="Produit ou référence"/></label>
-  <div className="form-row">{!!reference&&<label>Quantité souhaitée<input name="quantite" type="number" min="1" max="999" step="1" value={quantity} onChange={e=>setQuantity(e.target.value)}/></label>}<label>Échéance souhaitée<input name="date" type="date"/></label></div>
+  {!!reference&&<div className="form-row"><label>Produit demandé<input value={reference} readOnly aria-label="Produit demandé"/></label><label>Quantité souhaitée<input name="quantite" type="number" min="1" max="999" step="1" value={quantity} onChange={e=>setQuantity(e.target.value)}/></label></div>}
+  {objet==='devis'&&<label>Budget estimé (DH) · minimum 50 000 DH<input name="budget" type="number" min="50000" step="1000" required defaultValue="50000"/></label>}
   {cartProducts.length>0&&<div className="selection-summary"><strong>Votre panier</strong>{cartProducts.map(({product,count})=><p key={product.slug}>{product.name} × {count} · {money(product.price)}</p>)}</div>}
   <label>Vous êtes<select value={profile} onChange={e=>setProfile(e.target.value)}><option value="particulier">Un particulier</option><option value="revendeur">Revendeur / magasin</option><option value="promoteur">Promoteur immobilier</option><option value="hotel">Hôtel / riad</option></select></label>
   <div className="form-row"><label>Nom complet *<input name="nom" autoComplete="name" required maxLength={100}/></label><label>Ville *<input name="ville" value={city} onChange={e=>setCity(e.target.value)} autoComplete="address-level2" required maxLength={100}/></label></div>
