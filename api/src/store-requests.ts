@@ -50,7 +50,7 @@ export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Req
   const type=typeof req.query.type==='string'&&requestTypes.has(req.query.type)?req.query.type:'';
   const page=Math.max(1,Math.min(10000,Number.parseInt(String(req.query.page||'1'),10)||1)),limit=20,offset=(page-1)*limit;
   const [rows,totalRows]=await Promise.all([
-   db.$queryRaw<RequestRow[]>`SELECT id,request_type,customer_type,name,company,city,phone,email,message,items,estimated_total_centimes,status,created_at FROM store_request
+   db.$queryRaw<RequestRow[]>`SELECT id,request_type,customer_type,name,company,city,delivery_address,phone,email,message,items,estimated_total_centimes,status,created_at FROM store_request
     WHERE (${status}='' OR status=${status}) AND (${type}='' OR request_type=${type})
     ORDER BY created_at DESC LIMIT ${limit} OFFSET ${offset}`,
    db.$queryRaw<Array<{count:bigint}>>`SELECT count(*)::bigint AS count FROM store_request
