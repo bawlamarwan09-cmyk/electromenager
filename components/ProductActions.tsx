@@ -4,7 +4,7 @@ import {Minus, Plus, ShoppingBag} from 'lucide-react';
 import {useQuote} from './Shell';
 import ProductRequestForm from './ProductRequestForm';
 
-export default function ProductActions({slug, unavailable=false}:{slug:string;unavailable?:boolean}) {
+export default function ProductActions({slug,name, unavailable=false}:{slug:string;name:string;unavailable?:boolean}) {
   const [quantity,setQuantity]=useState(1);
   const quote=useQuote();
   return <div className="pdp-actions">
@@ -17,6 +17,6 @@ export default function ProductActions({slug, unavailable=false}:{slug:string;un
       </div>
       <button className="pdp-primary" disabled={unavailable} onClick={()=>quote.add(slug,quantity)}><ShoppingBag size={19}/>{unavailable?'Indisponible actuellement':'Ajouter au panier'}</button>
     </div>
-    <ProductRequestForm slug={slug} unavailable={unavailable}/>
+    <ProductRequestForm slug={slug} name={name} unavailable={unavailable}/>
   </div>;
 }
