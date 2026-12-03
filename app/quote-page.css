@@ -2,3 +2,36 @@
 .pdp-request-backdrop{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:#061c28ad;backdrop-filter:blur(4px)}.pdp-request-modal{position:relative;width:min(580px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:12px;box-shadow:0 24px 80px #061c2850}.pdp-request-modal .pdp-request-panel{margin:0;border:0;border-radius:0;background:#fff;padding:36px}.pdp-request-modal .eyebrow{margin-bottom:9px}.pdp-request-modal h2{padding-right:38px}.pdp-request-modal .pdp-request-product{font-weight:700;color:#163442;font-size:15px;background:#f5f6f3;border-radius:6px;padding:12px 15px;margin:12px 0}.pdp-request-close{position:absolute;top:20px;right:20px;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f1f3f1;color:#1c3441}.pdp-request-close:hover{background:#e6eae6}.pdp-request-modal .pdp-request-fields{margin-top:20px}
 @media(max-width:780px){.quote-page-intro{padding:38px 0 30px}.quote-page-grid{grid-template-columns:1fr;gap:25px;padding-top:30px}.quote-page-aside{padding:0}.quote-page-aside h2{max-width:none}.quote-page-aside ol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0}.quote-page-aside li{border:0;margin:0;padding:35px 0 0}.quote-page-aside li:before{left:0;top:0}.quote-page-note{margin:0 0 8px}.quote-page-form-heading{padding:25px 24px 0}.quote-page .contact-form{padding:22px 24px 27px}}
 @media(max-width:540px){.quote-page{padding-bottom:45px}.quote-page-intro p{font-size:15px}.quote-page-aside ol{display:block}.quote-page-aside li{padding:0 0 17px 43px;margin-left:13px;border-left:1px solid #d8e0dd}.quote-page-aside li:last-child{border-color:transparent;padding-bottom:0}.quote-page-aside li:before{left:-15px;top:-2px}.quote-page-form-heading{padding:22px 20px 0}.quote-page-form-heading h2{font-size:23px}.quote-page .contact-form{padding:20px}.pdp-request-backdrop{padding:10px}.pdp-request-modal{max-height:calc(100dvh - 20px)}.pdp-request-modal .pdp-request-panel{padding:28px 20px 24px}}
+
+.checkout-page { background: #f6f6f3; padding: 40px 0 70px; }
+.checkout-page .checkout-container { max-width: 1100px; }
+.checkout-page h1 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 24px; }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; align-items: start; }
+.checkout-grid .checkout-form,
+.checkout-summary { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 3vw, 30px); }
+.checkout-grid h2 { font-size: 22px; margin: 0 0 20px; }
+.checkout-grid .checkout-form label { font-size: 14px; margin-bottom: 14px; }
+.checkout-grid .checkout-form input:not([type="checkbox"]),
+.checkout-grid .checkout-form textarea { border-radius: 6px; margin-top: 5px; min-height: 44px; }
+.checkout-grid .checkout-form textarea { min-height: 70px; resize: vertical; }
+.checkout-grid .checkout-form .checkbox { align-items: flex-start; font-size: 13px; }
+.checkout-grid .checkbox input { margin-top: 4px; flex-shrink: 0; }
+.checkout-grid .checkout-form > .button { width: 100%; border-radius: 8px; min-height: 46px; }
+.checkout-grid .checkout-form > .button:disabled { opacity: .55; cursor: not-allowed; }
+.checkout-summary-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.checkout-summary-heading h2 { margin: 0; }
+.checkout-items { padding: 0; margin: 16px 0; list-style: none; }
+.checkout-items li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.checkout-thumbnail { width: 70px; height: 70px; border-radius: 8px; background: var(--paper); display: grid; place-items: center; padding: 7px; }
+.checkout-thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+.checkout-item-details { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.checkout-item-details a { display: block; font-weight: 700; }
+.checkout-item-details a:hover { text-decoration: underline; }
+.checkout-item-details span { display: block; margin: 4px 0; color: var(--muted); }
+.checkout-note { border-top: 1px solid var(--line); padding-top: 14px; margin: 16px 0 0; color: var(--muted); font-size: 13px; }
+.checkout-empty p { margin-bottom: 4px; }
+
+@media (max-width: 760px) {
+  .checkout-page { padding: 24px 0 42px; }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
