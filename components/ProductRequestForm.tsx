@@ -26,7 +26,7 @@ export default function ProductRequestForm({slug,name,unavailable}:{slug:string;
  }
  return <>
   <button ref={trigger} type="button" className="pdp-secondary" aria-haspopup="dialog" onClick={()=>{setOpen(true);setError('')}}>{unavailable?'Me renseigner sur ce modèle':'Demander ce produit'}</button>
-  {open&&createPortal(<div className="pdp-request-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}><section className="pdp-request-modal" role="dialog" aria-modal="true" aria-labelledby="product-request-title"><button type="button" className="pdp-request-close" aria-label="Fermer le formulaire" onClick={()=>setOpen(false)}><X size={21}/></button><div id="product-request-form" className="pdp-request-panel">
+  {open&&createPortal(<div className="pdp-request-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}><section className="pdp-request-modal" role="dialog" aria-modal="true" aria-labelledby="product-request-title"><button autoFocus type="button" className="pdp-request-close" aria-label="Fermer le formulaire" onClick={()=>setOpen(false)}><X size={21}/></button><div id="product-request-form" className="pdp-request-panel">
    {receipt?<div role="status" className="pdp-request-success"><strong id="product-request-title">Votre demande a été enregistrée.</strong><p>Référence : {receipt}. Nous vous recontacterons pour confirmer la disponibilité et la livraison.</p><button type="button" onClick={()=>{setReceipt('');setOpen(false)}}>Fermer</button></div>:
    <form onSubmit={submit}>
     <span className="eyebrow">VOTRE DEMANDE</span><h2 id="product-request-title">Demander ce produit</h2><p className="pdp-request-product">{name}</p><p>Complétez vos coordonnées. Aucun paiement en ligne.</p>
