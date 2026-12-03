@@ -21,6 +21,18 @@ const kitchenPoints = [
   {family:'machines-a-laver', label:'Lave-linge', x:77.8,y:68,w:11,h:26},
   {family:'aspirateurs', label:'Aspirateur', x:95.5,y:56,w:5,h:44},
 ];
+const transparentTelevisionCutouts = new Set([
+  'hisense-32a4k', 'koln-43-android', 'lg-43lm6300', 'lg-55ua73',
+  'recson-43-android14', 'starvision-43-android14',
+  'techvision-32-qled-4', 'techvision-65-qled',
+]);
+function heroProductImage(image:string | undefined, family:string) {
+  if (family !== 'televiseurs' || !image) return image;
+  const file = image.split(/[?#]/, 1)[0].split('/').pop() ?? '';
+  const match = file.match(/^(.*)\.(jpe?g)$/i);
+  if (!match || !transparentTelevisionCutouts.has(match[1].toLowerCase())) return image;
+  return image.replace(/\.(?:jpe?g)(?=([?#]|$))/i, '.webp');
+}
 const positions = [
   ...kitchenPoints.map(point=>({...point,room:'scene'})),
   {room:'scene',family:'bouilloires',label:'Bouilloire',x:81,y:46,w:5,h:14},
@@ -83,7 +95,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     {!active && <span className="room-hint"><Hand size={16}/> Touchez un appareil</span>}
     {active && model && <div className="kitchen-stage" onClick={event=>{if(event.target===event.currentTarget) close()}}>
       <button type="button" autoFocus className="kitchen-close" aria-label="Revenir à la pièce" onClick={close}><X/></button>
-      <div key={model.slug} className="kitchen-object"><ProductPhoto image={model.image} alt={model.name}/></div>
+      <div key={model.slug} className="kitchen-object"><ProductPhoto image={heroProductImage(model.image, active.family)} alt={model.name}/></div>
       <div className="kitchen-card">
         <div aria-live="polite" aria-atomic="true"><small>{active.label}</small><h2>{model.name}</h2><strong>{money(model.price)}</strong></div>
         <div className="kitchen-actions">
