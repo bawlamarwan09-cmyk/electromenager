@@ -7,6 +7,8 @@ import {useQuote} from './Shell';
 
 type RequestKind='devis'|'commande'|'catalogue'|'disponibilite';
 
+const API_ORIGIN=process.env.NEXT_PUBLIC_API_ORIGIN||'https://api.auravolts.com';
+
 export default function ContactForm({initialObjet='devis'}:{initialObjet?:'devis'|'commande'}){
  const {products}=useCatalogue();
  const quote=useQuote();
@@ -45,7 +47,7 @@ export default function ContactForm({initialObjet='devis'}:{initialObjet?:'devis
   const notes=[String(fields.get('message')||'').trim(),reference&&!referenceSlug?'Référence souhaitée : '+reference+' · Quantité : '+requestedQuantity:'',fields.get('date')?'Échéance souhaitée : '+String(fields.get('date')):'',objet==='catalogue'?'Demande de catalogue professionnel.':'',objet==='disponibilite'?'Demande de confirmation de disponibilité.':''].filter(Boolean).join('\n');
   setBusy(true);setError('');
   try{
-   const res=await fetch('/api/store-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   const res=await fetch(`${API_ORIGIN}/store-requests`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     type:objet==='commande'?'order':'quote',customerType:objet==='commande'?'particulier':profile,name:[String(fields.get('prenom')||''),String(fields.get('nom')||'')].map(value=>value.trim()).filter(Boolean).join(' '),company:String(fields.get('entreprise')||''),
     city:String(fields.get('ville')||''),deliveryAddress,phone:String(fields.get('telephone')||''),email:String(fields.get('email')||''),message:notes,
     items:objet==='commande'?cartProducts.map(({product,count})=>({slug:product.slug,quantity:count})):selectedSlug?[{slug:selectedSlug,quantity:requestedQuantity}]:requestedItems,consent:fields.get('consent')==='on',website:String(fields.get('website')||'')
