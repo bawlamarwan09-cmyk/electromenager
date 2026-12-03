@@ -15,8 +15,8 @@ export default function HeroNavigation() {
         <Link key={href} href={href} onClick={()=>setOpen(false)}>{title}</Link>)}
     </nav>
     <div className="hero-nav-actions"><SiteSearch hero/>
-      <button className="hero-orders" aria-label={`Ma sélection, ${quote.items.length} produits`} onClick={quote.open}>
-        <ShoppingBag size={20}/><span>Ma sélection</span>{quote.items.length>0 && <b>{quote.items.length}</b>}
+      <button className="hero-orders" aria-label={`Mon panier, ${quote.items.length} produits`} onClick={quote.open}>
+        <ShoppingBag size={20}/><span>Mon panier</span>{quote.items.length>0 && <b>{quote.items.length}</b>}
       </button>
       <button className="hero-menu" aria-label={open?'Fermer le menu':'Ouvrir le menu'} aria-expanded={open} aria-controls="hero-navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
     </div>

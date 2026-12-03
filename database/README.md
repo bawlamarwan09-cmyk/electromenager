@@ -18,3 +18,8 @@ Une comparaison est facultative. Enregistrer la paire dans l’ordre croissant d
 Appliquer `002_articles.sql` après la migration du catalogue. Pour charger les huit guides de démonstration et leurs liens actuels, appliquer ensuite `demo_articles.sql` après `demo.sql`. Les deux fichiers de démonstration sont facultatifs.
 
 Un article commence en brouillon. Ses sources peuvent contenir les informations reçues du client ou une URL documentaire. Ses sections sont ordonnées. Les associations aux catégories, produits et marques sont facultatives et éditables indépendamment. Le lien principal déjà utilisé par chaque famille est conservé dans `category.guide_slug`. Les associations de marque et les sources documentaires se renseignent lorsque les informations sont disponibles.
+
+
+## Commandes et demandes de devis
+
+Après l’installation des migrations précédentes, appliquer `008_store_requests.sql` sur la base PostgreSQL de production. Les demandes envoyées depuis le panier ou le formulaire de devis seront ensuite stockées dans `store_request` et visibles dans l’onglet « Commandes & devis » du dashboard. Une commande enregistrée reste une demande à confirmer par l’équipe : aucun paiement en ligne n’est traité.
