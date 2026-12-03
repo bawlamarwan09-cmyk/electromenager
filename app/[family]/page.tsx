@@ -32,7 +32,7 @@ export default async function Page(props:Props){
   const lead=isCoffee
     ? 'Découvrez nos machines à café expresso KOLN au Maroc. Comparez la pression, la puissance, le volume du réservoir et les options propres à chaque référence.'
     : f.advice||categoryAdvice[f.slug]?.intro;
-  return <section className="container page-section family-page">
+  return <section className={"container page-section family-page " + (f.slug === "televiseurs" ? "tv-family-page" : "")}>
     <Link href="/produits/">Catalogue</Link><span> / </span><Link href={`/produits/univers/${f.univers}/`}>{universes[f.univers as keyof typeof universes]}</Link>
     <JsonLd data={breadcrumbs([{name:'Accueil',path:'/'},{name:'Produits',path:'/produits/'},{name:f.name,path:`/${f.slug}/`}])}/>
     <h1>{isCoffee?'Machine à café au Maroc':f.name}</h1><p className="page-lead">{lead}</p>

@@ -129,3 +129,6 @@ a.brand-wordmark:hover{opacity:1;color:#a36a08}
 /* Product photography stays still: navigation and hero animations are unaffected. */
 .product-card .product-image > img,.merch-item .merch-photo > img,.product-gallery-public .detail-art > img,.dash-thumb > img{display:block;object-fit:contain;object-position:center;animation:none!important;transition:none!important;transform:none!important;}
 .product-card .product-image > svg,.merch-item .merch-photo > svg{animation:none;transition:none;transform:none!important;}
+
+/* Transparent media stage on the TV category */
+.tv-family-page .product-image{background:transparent}
