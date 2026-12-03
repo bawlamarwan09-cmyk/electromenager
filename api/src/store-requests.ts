@@ -9,7 +9,7 @@ const statuses=new Set(['new','contacted','quoted','confirmed','preparing','ship
 const field=(value:unknown,max:number)=>typeof value==='string'&&value.trim().length<=max?value.trim():null;
 type ItemInput={slug:unknown;quantity:unknown};
 type ProductRow={id:string;slug:string;sku:string;name:string;price_centimes:number|null;stock_active:number;stock_quantity:number};
-type RequestRow={id:string;request_type:string;customer_type:string;name:string;company:string|null;city:string;phone:string;email:string|null;message:string;items:unknown;estimated_total_centimes:number|null;status:string;created_at:Date};
+type RequestRow={id:string;request_type:string;customer_type:string;name:string;company:string|null;city:string;phone:string;email:string|null;delivery_address:string|null;message:string;items:unknown;estimated_total_centimes:number|null;status:string;created_at:Date};
 
 export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Request,res:Response,next:NextFunction)=>void|Promise<void>){
  const wrap=(fn:(req:Request,res:Response)=>Promise<void>)=>(req:Request,res:Response,next:NextFunction)=>{fn(req,res).catch(next)};
@@ -17,8 +17,8 @@ export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Req
  app.post('/store-requests',wrap(async(req,res)=>{
   const origin=req.header('origin');
   if(origin&&origin!==(process.env.STOREFRONT_ORIGIN||'http://localhost:3000')){res.status(403).json({error:'Invalid origin'});return}
-  const b=req.body||{},type=field(b.type,10),customerType=field(b.customerType,30),name=field(b.name,100),company=field(b.company??'',150),city=field(b.city,100),phone=field(b.phone,22),email=field(b.email??'',150),message=field(b.message??'',4000),consent=b.consent===true,rawItems=b.items;
-  if(b.website||!consent||!type||!requestTypes.has(type)||!customerType||!customerTypes.has(customerType)||!name||!city||!phone||!/^[+0-9 ()-]{8,22}$/.test(phone)||phone.replace(/\D/g,'').length<8||email===null||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||company===null||customerType!=='particulier'&&!company||message===null||!Array.isArray(rawItems)||rawItems.length>30){res.status(400).json({error:'Veuillez vérifier les informations de votre demande.'});return}
+  const b=req.body||{},type=field(b.type,10),customerType=field(b.customerType,30),name=field(b.name,100),company=field(b.company??'',150),city=field(b.city,100),deliveryAddress=field(b.deliveryAddress??'',500),phone=field(b.phone,22),email=field(b.email??'',150),message=field(b.message??'',4000),consent=b.consent===true,rawItems=b.items;
+  if(b.website||!consent||!type||!requestTypes.has(type)||!customerType||!customerTypes.has(customerType)||!name||!city||!phone||!/^[+0-9 ()-]{8,22}$/.test(phone)||phone.replace(/\D/g,'').length<8||email===null||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||company===null||customerType!=='particulier'&&!company||deliveryAddress===null||type==='order'&&!deliveryAddress||message===null||!Array.isArray(rawItems)||rawItems.length>30){res.status(400).json({error:'Veuillez vérifier les informations de votre demande.'});return}
   const items:ItemInput[]=rawItems;
   if(items.some(item=>!item||typeof item.slug!=='string'||item.slug.length>180||!Number.isSafeInteger(item.quantity)||Number(item.quantity)<1||Number(item.quantity)>999)||new Set(items.map(item=>item.slug)).size!==items.length){res.status(400).json({error:'La sélection de produits est invalide.'});return}
   if(type==='order'&&!items.length){res.status(400).json({error:'Ajoutez au moins un produit au panier avant de commander.'});return}
@@ -41,8 +41,8 @@ export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Req
   });
   if(!Number.isSafeInteger(total)||total>2147483647)allPricesKnown=false;
   const id=randomUUID();
-  await db.$executeRaw`INSERT INTO store_request (id,request_type,customer_type,name,company,city,phone,email,message,items,estimated_total_centimes)
-    VALUES (${id},${type},${customerType},${name},${company||null},${city},${phone},${email||null},${message},${JSON.stringify(snapshot)}::jsonb,${allPricesKnown?total:null})`;
+  await db.$executeRaw`INSERT INTO store_request (id,request_type,customer_type,name,company,city,delivery_address,phone,email,message,items,estimated_total_centimes)
+    VALUES (${id},${type},${customerType},${name},${company||null},${city},${deliveryAddress||null},${phone},${email||null},${message},${JSON.stringify(snapshot)}::jsonb,${allPricesKnown?total:null})`;
   res.status(201).json({ok:true,id,reference:id.slice(0,8).toUpperCase()});
  }));
  app.get('/admin/store-requests',admin,wrap(async(req,res)=>{
@@ -57,7 +57,7 @@ export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Req
     WHERE (${status}='' OR status=${status}) AND (${type}='' OR request_type=${type})`
   ]);
   const total=Number(totalRows[0]?.count||0);
-  res.json({rows:rows.map(row=>({...row,createdAt:row.created_at,requestType:row.request_type,customerType:row.customer_type,estimatedTotalCentimes:row.estimated_total_centimes})),total,hasMore:offset+rows.length<total});
+  res.json({rows:rows.map(row=>({...row,createdAt:row.created_at,requestType:row.request_type,customerType:row.customer_type,deliveryAddress:row.delivery_address,estimatedTotalCentimes:row.estimated_total_centimes})),total,hasMore:offset+rows.length<total});
  }));
  app.patch('/admin/store-requests/:id',admin,wrap(async(req,res)=>{
   const status=field(req.body?.status,20);
