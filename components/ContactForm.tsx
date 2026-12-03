@@ -49,10 +49,10 @@ export default function ContactForm(){
     items:requestedItems,consent:fields.get('consent')==='on',website:String(fields.get('website')||'')
    })});
    const data=await res.json().catch(()=>({}));
-   if(!res.ok)throw new Error(data.error||'Impossible d’enregistrer votre demande. Réessayez.');
+   if(!res.ok)throw new Error('Envoi impossible');
    setReceipt(data.reference||'');quote.clear();setSent(true);
    try{if(localStorage.getItem('av-audience-consent')==='yes'){const w=window as Window & {gtag?:(...args:unknown[])=>void};w.gtag?.('event',objet==='commande'?'purchase_intent':'generate_lead',{request_type:objet==='commande'?'order':'quote'})}}catch{}
-  }catch(e){setError(e instanceof Error?e.message:'Envoi impossible. Réessayez.')}finally{setBusy(false)}
+  }catch{setError('Votre demande n’a pas pu être envoyée. Vérifiez les informations et réessayez.')}finally{setBusy(false)}
  }
  if(sent)return <section className="success" aria-live="polite"><CheckCircle2 size={44}/><h2>{objet==='commande'?'Votre demande de commande est enregistrée.':'Votre demande est enregistrée.'}</h2><p>Référence : <strong>{receipt}</strong></p><p>Notre équipe vous recontactera pour confirmer les prix, la disponibilité et les modalités de livraison.</p><button className="text-button" onClick={()=>{setSent(false);setReceipt('')}}>Envoyer une autre demande</button></section>;
  return <form onSubmit={submit} className="contact-form">
