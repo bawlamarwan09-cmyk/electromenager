@@ -9,7 +9,7 @@ export default function ContactForm(){
  const {products}=useCatalogue();
  const quote=useQuote();
  const {items}=quote;
- const [city,setCity]=useState(''),[profile,setProfile]=useState('particulier');
+ const [city,setCity]=useState(''),[deliveryAddress,setDeliveryAddress]=useState(''),[profile,setProfile]=useState('particulier');
  const [busy,setBusy]=useState(false),[sent,setSent]=useState(false),[error,setError]=useState('');
  const [quantity,setQuantity]=useState('1'),[objet,setObjet]=useState('devis'),[reference,setReference]=useState('');
  const [selectedSlug,setSelectedSlug]=useState(''),[receipt,setReceipt]=useState('');
@@ -40,7 +40,7 @@ export default function ContactForm(){
   try{
    const res=await fetch('/api/store-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     type:objet==='commande'?'order':'quote',customerType:profile,name:String(fields.get('nom')||''),company:String(fields.get('entreprise')||''),
-    city:String(fields.get('ville')||''),phone:String(fields.get('telephone')||''),email:String(fields.get('email')||''),message:notes,
+    city:String(fields.get('ville')||''),deliveryAddress,phone:String(fields.get('telephone')||''),email:String(fields.get('email')||''),message:notes,
     items:requestedItems,consent:fields.get('consent')==='on',website:String(fields.get('website')||'')
    })});
    const data=await res.json().catch(()=>({}));
@@ -58,7 +58,7 @@ export default function ContactForm(){
   {cartProducts.length>0&&<div className="selection-summary"><strong>Votre panier</strong>{cartProducts.map(({product,count})=><p key={product.slug}>{product.name} × {count} · {money(product.price)}</p>)}</div>}
   <label>Vous êtes<select value={profile} onChange={e=>setProfile(e.target.value)}><option value="particulier">Un particulier</option><option value="revendeur">Revendeur / magasin</option><option value="promoteur">Promoteur immobilier</option><option value="hotel">Hôtel / riad</option></select></label>
   <div className="form-row"><label>Nom complet *<input name="nom" autoComplete="name" required maxLength={100}/></label><label>Ville *<input name="ville" value={city} onChange={e=>setCity(e.target.value)} autoComplete="address-level2" required maxLength={100}/></label></div>
-  {profile!=='particulier'&&<label>Entreprise *<input name="entreprise" autoComplete="organization" required maxLength={150}/></label>}
+  {profile!=='particulier'&&<label>Entreprise *<input name="entreprise" autoComplete="organization" required maxLength={150}/></label>}{objet==='commande'&&<label>Adresse de livraison *<textarea value={deliveryAddress} onChange={e=>setDeliveryAddress(e.target.value)} required maxLength={500} rows={2} autoComplete="street-address" placeholder="Rue, quartier, ville"/></label>}
   <div className="form-row"><label>Email *<input name="email" type="email" autoComplete="email" required maxLength={150}/></label><label>Téléphone *<input name="telephone" type="tel" autoComplete="tel" pattern="[+0-9 ()-]{8,22}" title="Saisissez un numéro de téléphone valide." required/></label></div>
   <label>Parlez-nous de votre besoin<textarea name="message" rows={4} maxLength={3000} placeholder="Produits, quantités, budget estimé, ville de livraison…"/></label>
   <div aria-hidden="true" style={{position:'absolute',left:'-10000px',width:1,height:1,overflow:'hidden'}}><label>Site web<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
