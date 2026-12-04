@@ -1,6 +1,6 @@
 'use client';
 import {useCatalogue} from './CatalogueProvider';
-import {money,type Product} from '@/lib/catalogue-utils';
+import {money} from '@/lib/catalogue-utils';
 import Link from 'next/link';
 import {useEffect, useRef, useState, type ReactNode, type CSSProperties} from 'react';
 import {ChevronLeft, ChevronRight, Hand, ChevronDown, Pause, Play, X} from 'lucide-react';
@@ -44,7 +44,13 @@ const positions = [
 
 export default function KitchenHero({children}:{children:ReactNode}) {
  const {products}=useCatalogue();
- const groups = positions.map(point=>({...point,models:products.filter(p=>p.family===point.family)})).filter(g=>g.models.length);
+ const groups = positions.map(point=>{
+   const models=products.filter(product=>product.family===point.family);
+   if(point.family==='fours'&&!models.length){
+     return {...point,modelLabel:'Four posable',models:products.filter(product=>product.family==='fours-posables')};
+   }
+   return {...point,modelLabel:point.label,models};
+ }).filter(group=>group.models.length||group.family==='fours'||group.family==='bouilloires');
   const [room,setRoom]=useState(rooms[0]);
   const [family,setFamily]=useState<string | null>(null);
   const [index,setIndex]=useState(0);
@@ -86,9 +92,18 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     <div className="kitchen-scene" inert={!!active}>
       {rooms.map(r=><div key={r.photo} className="room-slide" style={{'--room-backdrop':`url(/images/kitchen/${r.photo}.webp)`} as CSSProperties} data-current={room===r} inert={room!==r} aria-hidden={room!==r}>
       <img className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fetchPriority={r===rooms[0]?'high':'auto'}/>
-      {groups.filter(g=>g.room===r.photo).map(g=><button key={g.family} type="button" className={'kitchen-pin pin-'+g.family} style={{left:g.x+'%',top:g.y+'%',width:g.w+'%',height:g.h+'%','--pin-y':g.y/100,'--pin-h':g.h/100} as CSSProperties}
-        aria-label={g.label} title={g.label}
-        onClick={event=>{trigger.current=event.currentTarget;setFamily(g.family);setIndex(0)}}><span><Hand size={17} aria-hidden="true"/></span></button>)}
+      {groups.filter(group=>group.room===r.photo).map(group=>{
+        const pinProps={
+          className:'kitchen-pin pin-'+group.family,
+          style:{left:group.x+'%',top:group.y+'%',width:group.w+'%',height:group.h+'%','--pin-y':group.y/100,'--pin-h':group.h/100} as CSSProperties,
+          'aria-label':group.label,
+          title:group.label,
+        };
+        const hand=<span><Hand size={17} aria-hidden="true"/></span>;
+        if(!group.models.length)return <Link key={group.family} href={`/${group.family}/`} {...pinProps}>{hand}</Link>;
+        return <button key={group.family} type="button" {...pinProps}
+          onClick={event=>{trigger.current=event.currentTarget;setFamily(group.family);setIndex(0)}}>{hand}</button>;
+      })}
       </div>)}
     </div>
     {!active && children}
@@ -97,7 +112,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
       <button type="button" autoFocus className="kitchen-close" aria-label="Revenir à la pièce" onClick={close}><X/></button>
       <div key={model.slug} className="kitchen-object"><ProductPhoto image={heroProductImage(model.image, active.family)} alt={model.name}/></div>
       <div className="kitchen-card">
-        <div aria-live="polite" aria-atomic="true"><small>{active.label}</small><h2>{model.name}</h2><strong>{money(model.price)}</strong></div>
+        <div aria-live="polite" aria-atomic="true"><small>{active.modelLabel}</small><h2>{model.name}</h2><strong>{money(model.price)}</strong></div>
         <div className="kitchen-actions">
           {active.models.length>1 && <><button aria-label="Modèle précédent" onClick={()=>step(-1)}><ChevronLeft/></button>
             <span>{index+1} / {active.models.length}</span><button aria-label="Modèle suivant" onClick={()=>step(1)}><ChevronRight/></button></>}
