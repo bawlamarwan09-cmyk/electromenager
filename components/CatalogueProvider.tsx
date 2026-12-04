@@ -3,7 +3,8 @@ import staticCatalogue from '@/lib/storefront.generated.json';
 import {createContext,useContext,useEffect,useState,useRef} from 'react';
 import {useRouter} from 'next/navigation';
 import type {Storefront} from '@/lib/storefront-server';
-import type {Product} from '@/lib/catalogue-utils';
+import {publicCatalogue, type Product} from '@/lib/catalogue-utils';
+const publicInitial=publicCatalogue(staticCatalogue);
 const Context=createContext<Storefront|null>(null);
 
 // Object property ordering and SQL row ordering alone are not catalogue changes.
@@ -23,7 +24,7 @@ function retainOrder<T extends {slug:string}>(current:T[],next:T[]):T[]{
  for(const p of current){const updated=lookup.get(p.slug);if(updated){ordered.push(updated);lookup.delete(p.slug)}}
  return [...ordered,...lookup.values()];
 }
-export function CatalogueProvider({initial=staticCatalogue,live,children}:{initial?:Storefront;live:boolean;children:React.ReactNode}){
+export function CatalogueProvider({initial=publicInitial,live,children}:{initial?:Storefront;live:boolean;children:React.ReactNode}){
  const [data,setData]=useState(initial);const router=useRouter();
  const revision=useRef(fingerprint(initial));const initialRevision=useRef(revision.current);
  useEffect(()=>{
@@ -44,8 +45,9 @@ export function CatalogueProvider({initial=staticCatalogue,live,children}:{initi
    try{
     const r=await fetch('/catalogue-live.json',{cache:'no-store',signal:controller.signal});
     if(!r.ok)return;
-    const next:Storefront=await r.json();
-    if(!active||!Array.isArray(next.products)||!Array.isArray(next.families)||!Array.isArray(next.articles))return;
+    const incoming:Storefront=await r.json();
+    if(!active||!Array.isArray(incoming.products)||!Array.isArray(incoming.families)||!Array.isArray(incoming.articles))return;
+    const next=publicCatalogue(incoming);
     const version=fingerprint(next);
     if(version===revision.current)return;
     revision.current=version;
