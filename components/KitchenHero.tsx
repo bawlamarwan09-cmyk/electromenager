@@ -35,7 +35,6 @@ function heroProductImage(image:string | undefined, family:string) {
 }
 const positions = [
   ...kitchenPoints.map(point=>({...point,room:'scene'})),
-  {room:'scene',family:'bouilloires',label:'Bouilloire',x:81,y:46,w:5,h:14},
   {room:'scene',family:'blenders',label:'Blender',x:86.8,y:43,w:5,h:19},
   {room:'bedroom',family:'televiseurs',label:'Téléviseur',x:92,y:39,w:11,h:25},
   {room:'bathroom',family:'chauffe-eau',label:'Chauffe-eau',x:81,y:24,w:12,h:31},
@@ -50,7 +49,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
      return {...point,modelLabel:'Four posable',models:products.filter(product=>product.family==='fours-posables')};
    }
    return {...point,modelLabel:point.label,models};
- }).filter(group=>group.models.length||group.family==='fours'||group.family==='bouilloires');
+ }).filter(group=>group.models.length||group.family==='fours');
   const [room,setRoom]=useState(rooms[0]);
   const [family,setFamily]=useState<string | null>(null);
   const [index,setIndex]=useState(0);
