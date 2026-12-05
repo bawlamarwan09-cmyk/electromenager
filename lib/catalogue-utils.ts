@@ -5,7 +5,7 @@ export const money = (price:number|null) => price === null ? 'Prix sur demande' 
 export function publicCatalogue<T extends {families:{slug:string}[];products:{family:string}[]}>(data:T):T {
   return {
     ...data,
-    families:data.families.filter(family=>family.slug!=='bouilloires'),
-    products:data.products.filter(product=>product.family!=='bouilloires'),
+    families:data.families.filter(family=>family.slug!=='bouilloires'||data.products.some(product=>product.family===family.slug)),
+    products:data.products,
   };
 }
