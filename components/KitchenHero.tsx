@@ -2,6 +2,7 @@
 import {useCatalogue} from './CatalogueProvider';
 import {money} from '@/lib/catalogue-utils';
 import Link from 'next/link';
+import Image from 'next/image';
 import {useEffect, useRef, useState, type ReactNode, type CSSProperties} from 'react';
 import {ChevronLeft, ChevronRight, Hand, ChevronDown, Pause, Play, X} from 'lucide-react';
 import HeroNavigation from './HeroNavigation';
@@ -51,6 +52,8 @@ export default function KitchenHero({children}:{children:ReactNode}) {
    return {...point,modelLabel:point.label,models};
  }).filter(group=>group.models.length||group.family==='fours');
   const [room,setRoom]=useState(rooms[0]);
+  const [visited,setVisited]=useState<string[]>([rooms[0].photo]);
+  useEffect(()=>{setVisited(current=>current.includes(room.photo)?current:[...current,room.photo])},[room]);
   const [family,setFamily]=useState<string | null>(null);
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
@@ -89,8 +92,11 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     <HeroNavigation/>
     <div className="kitchen-main">
     <div className="kitchen-scene" inert={!!active}>
-      {rooms.map(r=><div key={r.photo} className="room-slide" style={{'--room-backdrop':`url(/images/kitchen/${r.photo}.webp)`} as CSSProperties} data-current={room===r} inert={room!==r} aria-hidden={room!==r}>
-      <img className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fetchPriority={r===rooms[0]?'high':'auto'}/>
+      {rooms.map(r=><div key={r.photo} className="room-slide" data-current={room===r} inert={room!==r} aria-hidden={room!==r}>
+      {(visited.includes(r.photo)||room===r)&&<>
+      <Image className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fill sizes="100vw" fetchPriority={r===rooms[0]?'high':'auto'} loading="eager"/>
+      <Image className="kitchen-room-detail" src={`/images/kitchen/${r.photo}.webp`} alt="" width={1920} height={1080} sizes="100vw" loading="eager"/>
+      </>}
       {groups.filter(group=>group.room===r.photo).map(group=>{
         const pinProps={
           className:'kitchen-pin pin-'+group.family,

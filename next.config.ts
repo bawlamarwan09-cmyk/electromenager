@@ -8,7 +8,16 @@ export default function config(phase: string): NextConfig {
   return {
     output: development || live ? undefined : 'export',
     turbopack: { root: process.cwd() },
-    images: { unoptimized: true },
+    images: {
+      unoptimized: !(development || live),
+      minimumCacheTTL: 86400,
+      remotePatterns: [
+        {protocol:'https',hostname:'www.venezia.ma',pathname:'/images/**'},
+        {protocol:'https',hostname:'images.digitronics.ma',pathname:'/brands/**'},
+        {protocol:'https',hostname:'bonomi.ma',pathname:'/wp-content/**'},
+        {protocol:'https',hostname:'cdn.simpleicons.org',pathname:'/bosch/**'},
+      ],
+    },
     trailingSlash: true,
     outputFileTracingIncludes: {
       '/*': ['./lib/storefront.generated.json'],
