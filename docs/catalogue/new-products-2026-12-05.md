@@ -30,3 +30,11 @@ pm2 restart aura-volt-api
 The transaction inserts missing brands/categories and only these five new products. An existing slug or SKU is left untouched. Specifications and images are inserted only for rows created in that transaction, making repeat execution safe and preserving existing admin prices, stock and edits. Do not run the full seed against the existing database.
 
 Verify `/storefront` contains all five slugs after the API restarts. A frontend deployment alone does not populate the VPS database.
+
+## Additional StarVision 40-inch TV
+
+The later photograph identifies StarVision 0515040, 40 inches. Added as a separate product, not a size change to the 32-inch model. The packaging contains both an FHD symbol and the words HD Ready; the exact resolution is explicitly unconfirmed. No Android version, connector list, power, or warranty terms were copied from the 32-inch model.
+
+Run `database/imports/starvision-40-2026-12-05.sql` separately on the existing database after `git pull --ff-only`, then restart `aura-volt-api`. It is additive and safe to repeat.
+
+The transparent illustrative asset is `public/images/catalogue-sourced/illustration-starvision-0515040-40-pouces.webp`, generated with the built-in image tool using this prompt: reconstruct only the black frameless TV shown on the supplied carton, two splayed feet, straight-on view, neutral landscape on screen, centered standalone ecommerce illustration, true alpha transparency, no carton/room/invented UI or specifications. Original evidence: `public/images/catalogue-real/starvision-0515040-40-pouces-source.webp`.
