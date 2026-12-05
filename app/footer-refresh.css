@@ -3,3 +3,6 @@
 @media(max-width:1080px){.nav-contact span{display:none}.nav-contact{min-width:34px;justify-content:center}.av-footer-grid{gap:30px}}
 @media(max-width:800px){.av-footer-lead{align-items:flex-start;flex-direction:column;padding:37px 0}.av-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 25px}.av-footer-brand{grid-column:1/-1}.av-footer-brand p{max-width:390px}.nav-whatsapp{padding:8px}.nav-contact{min-width:34px}}
 @media(max-width:540px){.av-footer-lead{padding:31px 0}.av-footer-lead .button{width:100%}.av-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:34px;padding-bottom:32px}.av-footer-grid>div:first-child{grid-column:1/-1}.av-footer-grid>div:last-child{grid-column:1/-1}.av-footer .footer-bottom{gap:14px}.av-footer .footer-bottom>div{flex-wrap:wrap;gap:9px 18px}.nav-actions{gap:5px}.nav-contact{min-width:32px}.nav-whatsapp{padding:7px}}
+
+/* Readable secondary text in the service strip (PageSpeed contrast audit). */
+.service-strip p{color:#4d5d64}

@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import {useState} from 'react';
 import {Menu, X, ShoppingBag} from 'lucide-react';
 import {useQuote} from './Shell';
@@ -9,7 +10,7 @@ export default function HeroNavigation() {
   const [open,setOpen]=useState(false);
   const quote=useQuote();
   return <div className="hero-nav">
-    <Link href="/" className="hero-logo" aria-label="Aura Volt accueil"><img src="/images/logo-transparent.webp" alt="Aura Volt"/></Link>
+    <Link href="/" className="hero-logo" aria-label="Aura Volt accueil"><Image src="/images/logo-transparent.webp" alt="" width={260} height={176} sizes="(max-width:800px) 95px, 125px"/></Link>
     <nav id="hero-navigation" aria-label="Navigation principale" className={open?'hero-links is-open':'hero-links'}>
       {[['/produits/','Catalogue'],['/professionnels/','Professionnels'],['/conseils/','Conseils'],['/notre-entreprise/','Notre entreprise']].map(([href,title])=>
         <Link key={href} href={href} onClick={()=>setOpen(false)}>{title}</Link>)}
