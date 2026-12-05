@@ -11,7 +11,7 @@ function Shelf({title,items,href}:{title:string;items:Product[];href?:string}) {
     <div className="merch-heading"><h2>{title}</h2>{href && <Link href={href}>Tout voir ›</Link>}</div>
     <div className="merch-track" tabIndex={0} aria-label={title}>{items.map(p=>
       <Link className="merch-item" key={p.slug} href={`/produits/${p.slug}/`} prefetch={false}>
-        <div className="merch-photo"><ProductPhoto image={p.image} alt=""/>{p.discount>0 && <b>−{p.discount} %</b>}</div>
+        <div className="merch-photo"><ProductPhoto productSlug={p.slug} image={p.image} alt=""/>{p.discount>0 && <b>−{p.discount} %</b>}</div>
         <small>{brands[p.brand]}</small><h3>{p.name}</h3>
         <p>{Object.values(p.specs).slice(0,2).join(' · ')}</p>
         <strong>{money(p.price)}</strong> {p.discount>0 && <del>{money(p.originalPrice)}</del>}
@@ -35,7 +35,7 @@ export default function HomeCatalogue() {
   return <div className="container home-merch">
     <section><div className="merch-heading"><h2>Découvrir nos catégories</h2><Link href="/gros-electromenager/">Gros électroménager ›</Link><Link href="/produits/">Tout le catalogue ›</Link></div>
       <div className="merch-track merch-categories" tabIndex={0} aria-label="Catégories">{groups.map(f=>
-        <Link key={f.slug} href={`/${f.slug}/`}><ProductPhoto image={(f.items.find(p=>p.image&&!p.image.includes('/catalogue-real/'))||f.items[0])?.image} alt=""/><strong>{f.name}</strong></Link>)}</div></section>
+        <Link key={f.slug} href={`/${f.slug}/`}><ProductPhoto productSlug={(f.items.find(p=>p.image&&!p.image.includes('/catalogue-real/'))||f.items[0])?.slug} image={(f.items.find(p=>p.image&&!p.image.includes('/catalogue-real/'))||f.items[0])?.image} alt=""/><strong>{f.name}</strong></Link>)}</div></section>
     {groups.map(f=><Fragment key={f.slug}><Shelf title={f.name} items={f.items} href={`/${f.slug}/`}/>{f.slug==='televiseurs'&&<BrandShowcase/>}</Fragment>)}
     <Shelf title="Offres du moment" items={products.filter(p=>p.discount>0 && p.price!==null)}/>
   </div>;
