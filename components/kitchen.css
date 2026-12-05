@@ -109,3 +109,10 @@ body:has(.kitchen)>.topbar,body:has(.kitchen)>header{display:none}
  .kitchen-card{width:min(100%,350px);height:240px;min-height:240px;padding:20px}
  .kitchen-card h2{font-size:24px;line-height:1.25}
 }
+
+/* Keep the room and its hotspot coordinates on the same undistorted canvas. */
+@media(min-width:801px){
+ .kitchen-main{container-type:size}
+ .kitchen-scene{inset:auto;left:50%;top:50%;width:max(100cqw,177.777778cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%)}
+ .kitchen-room{object-fit:cover}
+}
