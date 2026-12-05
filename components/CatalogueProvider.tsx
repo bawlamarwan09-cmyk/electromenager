@@ -57,8 +57,10 @@ export function CatalogueProvider({initial=publicInitial,live,children}:{initial
   };
   const timer=setInterval(update,3000);
   window.addEventListener('focus',update);
+  window.addEventListener('aura:catalogue-updated',update);
+  window.addEventListener('storage',update);
   document.addEventListener('visibilitychange',update);
-  return()=>{active=false;controller.abort();clearInterval(timer);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update)};
+  return()=>{active=false;controller.abort();clearInterval(timer);window.removeEventListener('focus',update);window.removeEventListener('aura:catalogue-updated',update);window.removeEventListener('storage',update);document.removeEventListener('visibilitychange',update)};
  },[live,router]);
  return <Context.Provider value={data}>{children}</Context.Provider>;
 }

@@ -52,7 +52,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
     </nav>
 
     <div className="pdp-top">
-      <div className="pdp-gallery-column"><ProductGallery key={p.slug} image={p.image} images={p.images} name={p.name}/></div>
+      <div className="pdp-gallery-column"><ProductGallery key={p.slug} productSlug={p.slug} image={p.image} images={p.images} name={p.name}/></div>
       <div className="pdp-summary">
         <div className="pdp-meta"><Link href={`/${p.family}/`}>{p.category}</Link>{brandKnown&&<><span>·</span><Link className="pdp-brand" href={`/marques/${p.brand}/`}>{brand}</Link></>}</div>
         <h1>{p.name}</h1>{note&&<p className="pdp-reference">{note.label} · Référence constructeur à confirmer</p>}

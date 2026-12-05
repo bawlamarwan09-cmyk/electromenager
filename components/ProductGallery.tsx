@@ -2,8 +2,14 @@
 import {useEffect,useRef,useState} from 'react';
 import {Expand, X, Image as ImageIcon} from 'lucide-react';
 import ProductPhoto from './ProductPhoto';
+import {useCatalogue} from './CatalogueProvider';
+import {productImage} from '@/lib/product-image';
 
-export default function ProductGallery({image,images,name}:{image:string;images:{url:string;alt:string}[];name:string}) {
+export default function ProductGallery({image,images,name,productSlug}:{image:string;images:{url:string;alt:string}[];name:string;productSlug?:string}) {
+  const {products}=useCatalogue();
+  const current=productSlug?products.find(p=>p.slug===productSlug):undefined;
+  image=productImage(current?.image??image)||'';
+  images=(current?.images??images).map(photo=>({...photo,url:productImage(photo.url)||''}));
   const photos=Array.from(new Map([{url:image,alt:name},...images].filter(p=>p.url).map(p=>[p.url,p])).values());
   const primary=image||photos[0]?.url||'';
   const [selected,setSelected]=useState(primary);
