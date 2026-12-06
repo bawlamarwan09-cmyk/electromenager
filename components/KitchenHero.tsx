@@ -59,6 +59,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
   const [pageVisible,setPageVisible]=useState(true);
   const hero=useRef<HTMLElement>(null);
   const viewer=useRef<HTMLDialogElement>(null);
+  const devicePicker=useRef<HTMLDetailsElement>(null);
   useEffect(()=>{
     const update=()=>setPageVisible(document.visibilityState!=='hidden');
     update();document.addEventListener('visibilitychange',update);
@@ -84,7 +85,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
   // Keep just the current image and two neighbours mounted. Their image requests
   // and decoded pixels are reused when stepping, without loading the catalogue.
   const nearbyModels=active?.models.length?[...new Set([-1,0,1].map(offset=>(index+offset+active.models.length)%active.models.length))].map(i=>active.models[i]):[];
-  const trigger=useRef<HTMLButtonElement | null>(null);
+  const trigger=useRef<HTMLElement | null>(null);
   const hasModel=Boolean(model);
   useEffect(()=>{
     const dialog=viewer.current;
@@ -107,7 +108,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     <div className="kitchen-scene" inert={!!active}>
       {rooms.map(r=><div key={r.photo} className="room-slide" data-current={room===r} inert={room!==r} aria-hidden={room!==r}>
       {room===r&&<>
-      <Image className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fill sizes="100vw" fetchPriority={r===rooms[0]?'high':'auto'} loading="eager"/>
+      <Image className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fill sizes="(max-width:800px) 1440px, 100vw" fetchPriority={r===rooms[0]?'high':'auto'} loading="eager"/>
       </>}
       {groups.filter(group=>group.room===r.photo).map(group=>{
         const pinProps={
@@ -125,7 +126,10 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     </div>
     {children}
     <span className="room-hint"><Hand size={16}/> Touchez un appareil pour découvrir nos modèles</span>
-    <div className="kitchen-shortcuts" aria-label="Appareils de la pièce">{groups.filter(group=>group.room===room.photo).map(group=><button type="button" key={group.family} onClick={event=>{trigger.current=event.currentTarget;if(group.models.length){setFamily(group.family);setIndex(0)}}} disabled={!group.models.length}>{group.label}</button>)}</div>
+    <details ref={devicePicker} className="kitchen-device-picker">
+      <summary>Choisir un appareil <ChevronDown size={18}/></summary>
+      <div className="kitchen-device-options">{groups.filter(group=>group.models.length).map(group=><button type="button" key={group.family} onClick={event=>{trigger.current=devicePicker.current?.querySelector('summary')??event.currentTarget;setFamily(group.family);setIndex(0);if(devicePicker.current)devicePicker.current.open=false}}>{group.label}</button>)}</div>
+    </details>
     {active && model && <dialog ref={viewer} className="kitchen-stage" aria-labelledby="kitchen-product-title" onCancel={event=>{event.preventDefault();close()}} onClick={event=>{if(event.target===event.currentTarget) close()}}>
       <button type="button" autoFocus className="kitchen-close" aria-label="Revenir à la pièce" onClick={close}><X/></button>
       <div className="kitchen-object">{nearbyModels.map(candidate=><div key={candidate.slug} className="kitchen-product-frame" data-current={candidate.slug===model.slug} aria-hidden={candidate.slug!==model.slug}>
