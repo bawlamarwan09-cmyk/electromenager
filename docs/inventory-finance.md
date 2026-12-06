@@ -31,3 +31,11 @@ Les stocks ouverts dans le journal ne sont plus modifiables directement via l’
 ## Validation
 
 `npm test --prefix api` vérifie l’arithmétique et les routes avec le SQL réel exécuté sous PostgreSQL WASM (PGlite, adaptateur reproduisant les résultats Prisma). Migration réexécutée deux fois, auth, ouverture, achats à coûts variables, vente partielle, quantité insuffisante, pertes, annulations, dépense, annulation de dépense, périodes invalides et retries idempotents. Ce test ne remplace pas une vérification du déploiement avec PostgreSQL et Prisma sur le VPS. `npm run typecheck --prefix api` et `npm run build:server` complètent les vérifications.
+
+## Réception simplifiée
+
+Le bouton `Ajouter du stock` ouvre une fenêtre sur place. Choisir un produit existant ou `Nouveau produit`, puis saisir la quantité reçue, le prix d’achat unitaire et le prix unitaire à afficher sur le site. Le produit peut être créé dans la même fenêtre (nom, catégorie et marque requis ; référence générée si vide ; photo et description facultatives). La publication d’un nouveau produit est un choix explicite ; sinon il reste en brouillon.
+
+Une seule transaction enregistre le nouveau produit si nécessaire, la réception, le coût du stock et le prix public. Un nouvel envoi avec le même identifiant n’ajoute pas de deuxième réception. Si le stock déjà présent n’a pas encore de coût connu, un champ supplémentaire demande son coût unitaire : il n’est jamais supposé égal au coût de la nouvelle livraison. Les ventes et stocks de départ s’ouvrent également dans une fenêtre, sans navigation vers une autre page. Les boutons d’enregistrement restent visibles pendant le défilement.
+
+Cette évolution ne nécessite aucune migration supplémentaire après 009. Mettre à jour le code API et redémarrer `aura-volt-api` pour activer `/admin/inventory/receive`.
