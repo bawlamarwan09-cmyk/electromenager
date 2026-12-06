@@ -81,6 +81,9 @@ export default function KitchenHero({children}:{children:ReactNode}) {
   },[room,family,paused,visible,pageVisible]);
   const active=groups.find(g=>g.family===family);
   const model=active?.models[index] ?? active?.models[0];
+  // Keep just the current image and two neighbours mounted. Their image requests
+  // and decoded pixels are reused when stepping, without loading the catalogue.
+  const nearbyModels=active?.models.length?[...new Set([-1,0,1].map(offset=>(index+offset+active.models.length)%active.models.length))].map(i=>active.models[i]):[];
   const trigger=useRef<HTMLButtonElement | null>(null);
   const hasModel=Boolean(model);
   useEffect(()=>{
@@ -125,7 +128,9 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     <div className="kitchen-shortcuts" aria-label="Appareils de la pièce">{groups.filter(group=>group.room===room.photo).map(group=><button type="button" key={group.family} onClick={event=>{trigger.current=event.currentTarget;if(group.models.length){setFamily(group.family);setIndex(0)}}} disabled={!group.models.length}>{group.label}</button>)}</div>
     {active && model && <dialog ref={viewer} className="kitchen-stage" aria-labelledby="kitchen-product-title" onCancel={event=>{event.preventDefault();close()}} onClick={event=>{if(event.target===event.currentTarget) close()}}>
       <button type="button" autoFocus className="kitchen-close" aria-label="Revenir à la pièce" onClick={close}><X/></button>
-      <div key={model.slug} className="kitchen-object"><ProductPhoto image={heroProductImage(model.image, active.family)} alt={model.name} priority sizes="(max-width:800px) 80vw, 440px"/></div>
+      <div className="kitchen-object">{nearbyModels.map(candidate=><div key={candidate.slug} className="kitchen-product-frame" data-current={candidate.slug===model.slug} aria-hidden={candidate.slug!==model.slug}>
+        <ProductPhoto image={heroProductImage(candidate.image, active.family)} alt={candidate.slug===model.slug?model.name:''} priority={candidate.slug===model.slug} eager sizes="(max-width:800px) 80vw, 440px"/>
+      </div>)}</div>
       <div className="kitchen-card">
         <div aria-live="polite" aria-atomic="true"><small>{active.modelLabel}</small><h2 id="kitchen-product-title">{model.name}</h2><strong>{money(model.price)}</strong></div>
         <div className="kitchen-actions">
