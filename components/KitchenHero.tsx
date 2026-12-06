@@ -7,6 +7,7 @@ import {useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties
 import {ChevronLeft, ChevronRight, Hand, ChevronDown, Pause, Play, X} from 'lucide-react';
 import HeroNavigation from './HeroNavigation';
 import ProductPhoto from './ProductPhoto';
+import MobileHeroGallery from './MobileHeroGallery';
 import './kitchen.css';
 
 const rooms = [
@@ -56,6 +57,8 @@ export default function KitchenHero({children}:{children:ReactNode}) {
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
   const [visible,setVisible]=useState(true);
+  const [mobile,setMobile]=useState(false);
+  useEffect(()=>{const query=window.matchMedia('(max-width:800px)');const update=()=>setMobile(query.matches);update();query.addEventListener('change',update);return()=>query.removeEventListener('change',update)},[]);
   const [pageVisible,setPageVisible]=useState(true);
   const hero=useRef<HTMLElement>(null);
   const viewer=useRef<HTMLDialogElement>(null);
@@ -73,14 +76,14 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     return ()=>observer.disconnect();
   },[]);
   useEffect(()=>{
-    if (family || paused || !visible || !pageVisible) return;
+    if (mobile || family || paused || !visible || !pageVisible) return;
     const timer=window.setTimeout(()=>{
       if(document.visibilityState==='hidden')return;
       setRoom(rooms[(rooms.indexOf(room)+1)%rooms.length]);
     },5000);
     return ()=>window.clearTimeout(timer);
-  },[room,family,paused,visible,pageVisible]);
-  const active=groups.find(g=>g.family===family);
+  },[room,family,paused,visible,pageVisible,mobile]);
+  const active=groups.find(g=>g.family===family)??(family==='fours-posables'?{family:'fours-posables',modelLabel:'Four posable',models:products.filter(p=>p.family==='fours-posables')}:undefined);
   const model=active?.models[index] ?? active?.models[0];
   // Keep just the current image and two neighbours mounted. Their image requests
   // and decoded pixels are reused when stepping, without loading the catalogue.
@@ -108,7 +111,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
     <div className="kitchen-scene" inert={!!active}>
       {rooms.map(r=><div key={r.photo} className="room-slide" data-current={room===r} inert={room!==r} aria-hidden={room!==r}>
       {room===r&&<>
-      <Image className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fill sizes="(max-width:800px) 1440px, 100vw" fetchPriority={r===rooms[0]?'high':'auto'} loading="eager"/>
+      <picture><source media="(max-width:800px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/><Image className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fill sizes="(max-width:800px) 1440px, 100vw" fetchPriority={r===rooms[0]?'high':'auto'} loading="eager"/></picture>
       </>}
       {groups.filter(group=>group.room===r.photo).map(group=>{
         const pinProps={
@@ -124,6 +127,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
       })}
       </div>)}
     </div>
+    <MobileHeroGallery onChoose={(next,button)=>{trigger.current=button;setFamily(next);setIndex(0)}}/>
     {children}
     <span className="room-hint"><Hand size={16}/> Touchez un appareil pour découvrir nos modèles</span>
     <details ref={devicePicker} className="kitchen-device-picker">
