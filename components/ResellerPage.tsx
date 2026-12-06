@@ -8,14 +8,14 @@ import ResellerQuoteButton from './ResellerQuoteButton';
 import './reseller.css';
 
 const categories=[
- ['refrigerateurs','Réfrigérateurs','refrigerateurs-photo-173'],
- ['machines-a-laver','Lave-linge','machines-a-laver-photo-005'],
+ ['refrigerateurs','Réfrigérateurs','refrigerateur-venezia-m480n-480-l-no-frost'],
+ ['machines-a-laver','Lave-linge','lave-linge-fresh-wm-9000tl'],
  ['televiseurs','Téléviseurs','tv-hisense-32-pouces-a4'],
- ['plaques-de-cuisson','Cuisson','plaques-de-cuisson-photo-081'],
- ['machines-a-cafe','Machines à café','machines-a-cafe-photo-067'],
- ['chauffe-eau','Chauffe-eau','chauffe-eau-photo-045'],
- ['aspirateurs','Aspirateurs','aspirateurs-photo-188'],
- ['fours-posables','Fours posables','fours-posables-photo-059'],
+ ['plaques-de-cuisson','Cuisson','plaque-de-cuisson-active-chef-h4-60es3'],
+ ['machines-a-cafe','Machines à café','machine-a-cafe-expresso-koln-mk-718-20-bars'],
+ ['chauffe-eau','Chauffe-eau','chauffe-eau-electrique-roch-rwh-50l-h-50-l'],
+ ['aspirateurs','Aspirateurs','aspirateur-filaire-best-mark-asp120'],
+ ['fours-posables','Fours posables','four-posable-itimat-double-glass-turbo-fan'],
 ] as const;
 const faq=[
  ['Quel est le montant minimum pour acheter en gros ?','Le minimum de commande professionnelle est de 50 000 DH. Les références, quantités et tarifs sont confirmés sur devis avant validation.'],

@@ -1,3 +1,4 @@
+import {publicProductSlug} from './tv-slugs.js';
 import {registerB2b} from './b2b.js';
 import {registerStoreRequests} from './store-requests.js';
 import express,{type Request,type Response,type NextFunction} from 'express';
@@ -72,7 +73,7 @@ app.get('/catalogue',asyncRoute(async(_req,res)=>{
 app.get('/storefront',asyncRoute(async(_req,res)=>{res.json(await storefront(db))}));
 app.get('/catalogue-sitemap.xml',asyncRoute(async(_req,res)=>{
   const data=await storefront(db);const origin=process.env.STOREFRONT_ORIGIN||'http://localhost:3000';
-  const paths=['/','/produits/',...data.families.map(f=>`/${f.slug}/`),...data.products.map(p=>`/produits/${p.slug}/`),...Object.keys(data.brands).map(b=>`/marques/${b}/`)];
+  const paths=['/','/produits/',...data.families.map(f=>`/${f.slug}/`),...data.products.map(p=>`/produits/${publicProductSlug(p.slug)}/`),...Object.keys(data.brands).map(b=>`/marques/${b}/`)];
   res.type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>`<url><loc>${origin}${p}</loc></url>`).join('')+'</urlset>');
 }));
 app.get('/admin/categories',admin,asyncRoute(async(_req,res)=>{res.json(await db.category.findMany({include:{universe:true,_count:{select:{products:true}}},orderBy:{name:'asc'}}))}));

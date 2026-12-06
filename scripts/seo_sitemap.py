@@ -10,6 +10,8 @@ def render(data):
     review=json.loads((ROOT/'database/imports/seo-catalogue-review.json').read_text())
     incomplete={x['url'] for key in ('multi_model_pages','partial_reference_pages','unknown_model_pages') for x in review[key]}
     aliases=json.loads((ROOT/'lib/product-canonicals.json').read_text())
+    redirects={**json.loads((ROOT/'lib/tv-slugs.json').read_text()),**json.loads((ROOT/'lib/catalogue-slugs.json').read_text())}
+    reverse={v:k for k,v in redirects.items()}
     paths=['/','/produits/','/conseils/','/contact/','/demande-de-devis/','/notre-entreprise/','/livraison-installation/','/livraison-sav/','/garantie-sav/','/professionnels/','/livraison-zones/']
     paths += ['/'+x['slug']+'/' for x in data['families']]
     paths += ['/produits/univers/'+x+'/' for x in data['universes']]
@@ -20,8 +22,9 @@ def render(data):
         for family in data['families']:
             if sum(p['brand']==brand and p['family']==family['slug'] for p in data['products'])>1:paths.append('/marques/'+brand+'/'+family['slug']+'/')
     for p in data['products']:
-        path='/produits/'+p['slug']+'/'
-        if p['brand']!='marque-a-confirmer' and path not in incomplete and path not in aliases:paths.append(path)
+        original='/produits/'+reverse.get(p['slug'],p['slug'])+'/'
+        path='/produits/'+redirects.get(p['slug'],p['slug'])+'/'
+        if p['brand']!='marque-a-confirmer' and original not in incomplete and original not in aliases:paths.append(path)
     root=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in dict.fromkeys(paths):SubElement(SubElement(root,'url'),'loc').text=base+path
     return tostring(root,encoding='utf-8',xml_declaration=True)
