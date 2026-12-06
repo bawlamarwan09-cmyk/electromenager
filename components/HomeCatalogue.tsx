@@ -36,7 +36,7 @@ export default function HomeCatalogue() {
     <section><div className="merch-heading"><h2>Découvrir nos catégories</h2><Link href="/gros-electromenager/">Gros électroménager ›</Link><Link href="/produits/">Tout le catalogue ›</Link></div>
       <div className="merch-track merch-categories" tabIndex={0} aria-label="Catégories">{groups.map(f=>
         <Link key={f.slug} href={`/${f.slug}/`}><ProductPhoto productSlug={(f.items.find(p=>p.image&&!p.image.includes('/catalogue-real/'))||f.items[0])?.slug} image={(f.items.find(p=>p.image&&!p.image.includes('/catalogue-real/'))||f.items[0])?.image} alt=""/><strong>{f.name}</strong></Link>)}</div></section>
-    {groups.map(f=><Fragment key={f.slug}><Shelf title={f.name} items={f.items} href={`/${f.slug}/`}/>{f.slug==='televiseurs'&&<BrandShowcase/>}</Fragment>)}
+    {groups.map(f=><Fragment key={f.slug}><Shelf title={f.name} items={f.items.slice(0,8)} href={`/${f.slug}/`}/>{f.slug==='televiseurs'&&<BrandShowcase/>}</Fragment>)}
     <Shelf title="Offres du moment" items={products.filter(p=>p.discount>0 && p.price!==null)}/>
   </div>;
 }

@@ -3,7 +3,7 @@ import {useCatalogue} from './CatalogueProvider';
 import {money} from '@/lib/catalogue-utils';
 import Link from 'next/link';
 import Image from 'next/image';
-import {useEffect, useRef, useState, type ReactNode, type CSSProperties} from 'react';
+import {useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties} from 'react';
 import {ChevronLeft, ChevronRight, Hand, ChevronDown, Pause, Play, X} from 'lucide-react';
 import HeroNavigation from './HeroNavigation';
 import ProductPhoto from './ProductPhoto';
@@ -44,42 +44,53 @@ const positions = [
 
 export default function KitchenHero({children}:{children:ReactNode}) {
  const {products}=useCatalogue();
- const groups = positions.map(point=>{
+ const groups = useMemo(()=>positions.map(point=>{
    const models=products.filter(product=>product.family===point.family);
    if(point.family==='fours'&&!models.length){
      return {...point,modelLabel:'Four posable',models:products.filter(product=>product.family==='fours-posables')};
    }
    return {...point,modelLabel:point.label,models};
- }).filter(group=>group.models.length||group.family==='fours');
+ }).filter(group=>group.models.length||group.family==='fours'),[products]);
   const [room,setRoom]=useState(rooms[0]);
-  const [visited,setVisited]=useState<string[]>([rooms[0].photo]);
-  useEffect(()=>{setVisited(current=>current.includes(room.photo)?current:[...current,room.photo])},[room]);
   const [family,setFamily]=useState<string | null>(null);
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
+  const [visible,setVisible]=useState(true);
+  const [pageVisible,setPageVisible]=useState(true);
+  const hero=useRef<HTMLElement>(null);
+  const viewer=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
-    if (family || paused) return;
+    const update=()=>setPageVisible(document.visibilityState!=='hidden');
+    update();document.addEventListener('visibilitychange',update);
+    return ()=>document.removeEventListener('visibilitychange',update);
+  },[]);
+  useEffect(()=>{
+    const element=hero.current;
+    if(!element||!('IntersectionObserver' in window))return;
+    const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return ()=>observer.disconnect();
+  },[]);
+  useEffect(()=>{
+    if (family || paused || !visible || !pageVisible) return;
     const timer=window.setTimeout(()=>{
+      if(document.visibilityState==='hidden')return;
       setRoom(rooms[(rooms.indexOf(room)+1)%rooms.length]);
     },5000);
     return ()=>window.clearTimeout(timer);
-  },[room,family,paused]);
-  useEffect(()=>{
-    const content=document.getElementById('home-content');
-    if (!content || !('IntersectionObserver' in window)) return;
-    content.classList.add('reveal-ready');
-    const observer=new IntersectionObserver(entries=>{
-      if (entries.some(entry=>entry.isIntersecting)) {
-        content.classList.add('is-visible');
-        observer.disconnect();
-      }
-    },{threshold:0.04});
-    observer.observe(content);
-    return ()=>{observer.disconnect();content.classList.remove('reveal-ready')};
-  },[]);
+  },[room,family,paused,visible,pageVisible]);
   const active=groups.find(g=>g.family===family);
   const model=active?.models[index] ?? active?.models[0];
   const trigger=useRef<HTMLButtonElement | null>(null);
+  const hasModel=Boolean(model);
+  useEffect(()=>{
+    const dialog=viewer.current;
+    if(!family||!hasModel||!dialog)return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    if(!dialog.open)dialog.showModal();
+    return ()=>{if(dialog.open)dialog.close();document.body.style.overflow=previous};
+  },[family,hasModel]);
   function close() {
     setFamily(null);
     requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));
@@ -87,15 +98,13 @@ export default function KitchenHero({children}:{children:ReactNode}) {
   function step(delta:number) {
     if (active) setIndex(current=>(current+delta+active.models.length)%active.models.length);
   }
-  return <section className="kitchen" aria-label="Explorer les pièces"
-    onKeyDown={event=>{if(event.key==='Escape' && active) close()}}>
+  return <section ref={hero} className="kitchen" aria-label="Explorer les pièces">
     <HeroNavigation/>
     <div className="kitchen-main">
     <div className="kitchen-scene" inert={!!active}>
       {rooms.map(r=><div key={r.photo} className="room-slide" data-current={room===r} inert={room!==r} aria-hidden={room!==r}>
-      {(visited.includes(r.photo)||room===r)&&<>
+      {room===r&&<>
       <Image className="kitchen-room" src={`/images/kitchen/${r.photo}.webp`} alt={r.alt} fill sizes="100vw" fetchPriority={r===rooms[0]?'high':'auto'} loading="eager"/>
-      <Image className="kitchen-room-detail" src={`/images/kitchen/${r.photo}.webp`} alt="" width={1920} height={1080} sizes="100vw" loading="eager"/>
       </>}
       {groups.filter(group=>group.room===r.photo).map(group=>{
         const pinProps={
@@ -111,28 +120,29 @@ export default function KitchenHero({children}:{children:ReactNode}) {
       })}
       </div>)}
     </div>
-    {!active && children}
-    {!active && <span className="room-hint"><Hand size={16}/> Touchez un appareil</span>}
-    {active && model && <div className="kitchen-stage" onClick={event=>{if(event.target===event.currentTarget) close()}}>
+    {children}
+    <span className="room-hint"><Hand size={16}/> Touchez un appareil pour découvrir nos modèles</span>
+    <div className="kitchen-shortcuts" aria-label="Appareils de la pièce">{groups.filter(group=>group.room===room.photo).map(group=><button type="button" key={group.family} onClick={event=>{trigger.current=event.currentTarget;if(group.models.length){setFamily(group.family);setIndex(0)}}} disabled={!group.models.length}>{group.label}</button>)}</div>
+    {active && model && <dialog ref={viewer} className="kitchen-stage" aria-labelledby="kitchen-product-title" onCancel={event=>{event.preventDefault();close()}} onClick={event=>{if(event.target===event.currentTarget) close()}}>
       <button type="button" autoFocus className="kitchen-close" aria-label="Revenir à la pièce" onClick={close}><X/></button>
-      <div key={model.slug} className="kitchen-object"><ProductPhoto image={heroProductImage(model.image, active.family)} alt={model.name}/></div>
+      <div key={model.slug} className="kitchen-object"><ProductPhoto image={heroProductImage(model.image, active.family)} alt={model.name} priority sizes="(max-width:800px) 80vw, 440px"/></div>
       <div className="kitchen-card">
-        <div aria-live="polite" aria-atomic="true"><small>{active.modelLabel}</small><h2>{model.name}</h2><strong>{money(model.price)}</strong></div>
+        <div aria-live="polite" aria-atomic="true"><small>{active.modelLabel}</small><h2 id="kitchen-product-title">{model.name}</h2><strong>{money(model.price)}</strong></div>
         <div className="kitchen-actions">
           {active.models.length>1 && <><button aria-label="Modèle précédent" onClick={()=>step(-1)}><ChevronLeft/></button>
             <span>{index+1} / {active.models.length}</span><button aria-label="Modèle suivant" onClick={()=>step(1)}><ChevronRight/></button></>}
           <Link href={`/produits/${model.slug}/`}>Voir la fiche</Link>
         </div>
       </div>
-    </div>}
+    </dialog>}
     </div>
-    {!active && <a className="hero-scroll" href="#home-content" aria-label="Découvrir les produits"><ChevronDown size={24}/></a>}
-    {!active && <nav className="room-controls" aria-label="Diaporama des pièces">
+    <a className="hero-scroll" href="#home-content" aria-label="Découvrir les produits"><ChevronDown size={24}/></a>
+    <nav className="room-controls" aria-label="Diaporama des pièces">
       {rooms.map(r=><button key={r.photo} className="room-dot" aria-label={r.name} aria-pressed={r===room}
         onClick={()=>setRoom(r)}><span/></button>)}
       <button aria-label={paused?'Lire le diaporama':'Mettre le diaporama en pause'} onClick={()=>setPaused(!paused)}>
         {paused?<Play size={16}/>:<Pause size={16}/>}
       </button>
-    </nav>}
+    </nav>
   </section>;
 }
