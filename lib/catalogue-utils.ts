@@ -4,8 +4,8 @@ export type Product = { availability:'in_stock'|'out_of_stock'|'unconfirmed'; is
 export const money = (price:number|null) => price === null ? 'Prix sur demande' : new Intl.NumberFormat('fr-MA').format(price)+' DH';
 
 export function tvProductSeo(product: {slug:string;name:string;family:string}) {
-  const entry=(tvSeo as Record<string,{previous:string;name:string;title:string}>)[product.slug];
-  return product.family==='televiseurs' && entry && (product.name===entry.previous || product.name===entry.name) ? entry : undefined;
+  const entry=(tvSeo as Record<string,{previous:string;name:string;title:string;aliases?:string[]}>)[product.slug];
+  return product.family==='televiseurs' && entry && (product.name===entry.previous || product.name===entry.name || entry.aliases?.includes(product.name)) ? entry : undefined;
 }
 
 export function publicCatalogue<T extends {families:{slug:string}[];products:{family:string;slug:string;name:string}[]}>(data:T):T {
