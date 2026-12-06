@@ -1,3 +1,4 @@
+import {legacyProductSlug} from '@/lib/tv-slugs';
 import {reviewedIndex} from '@/lib/index-review';
 import {auditProductNotes} from '@/lib/audit-product-notes';
 import {productMeta,productEligible,canonicalProductPath} from '@/lib/seo';
@@ -29,7 +30,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
   const p=products.find(p=>p.slug===slug);
   if(!p)notFound();
-  const note=auditProductNotes[p.slug];
+  const note=auditProductNotes[legacyProductSlug(p.slug)];
   const reviewed=reviewedIndex(p);
   const description=note?.description||p.description;
   const family=families.find(f=>f.slug===p.family);
@@ -58,7 +59,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
         <h1>{p.name}</h1>{note&&<p className="pdp-reference">{note.label} · Référence constructeur à confirmer</p>}
         {brandKnown&&<Link className="pdp-brand-signature" href={`/marques/${p.brand}/`}>{brand}</Link>}
         {reference(p)&&<p className="pdp-reference">Référence <strong>{reference(p)}</strong></p>}
-        <p className="pdp-intro">{description}</p>{reviewed&&<div className="pdp-data-note"><strong>{reviewed.kind==='series'?'Sélection de références':'Identification du modèle'}</strong><p>{reviewed.note}</p><p>Visuel de présentation ; confirmez le modèle et sa finition avant commande.</p>{reviewed.kind==='series'&&<ul>{reviewed.ref?.split(' / ').map(ref=><li key={ref}>{ref}</li>)}</ul>}<a href={p.sources.find(s=>s.url==='/images/catalogue-real/photo-'+p.slug.match(/photo-(\d+)$/)?.[1]+'.webp')?.url} target="_blank" rel="noopener noreferrer">Voir le visuel original</a></div>}
+        <p className="pdp-intro">{description}</p>{reviewed&&<div className="pdp-data-note"><strong>{reviewed.kind==='series'?'Sélection de références':'Identification du modèle'}</strong><p>{reviewed.note}</p><p>Visuel de présentation ; confirmez le modèle et sa finition avant commande.</p>{reviewed.kind==='series'&&<ul>{reviewed.ref?.split(' / ').map(ref=><li key={ref}>{ref}</li>)}</ul>}<a href={p.sources.find(s=>s.url==='/images/catalogue-real/photo-'+legacyProductSlug(p.slug).match(/photo-(\d+)$/)?.[1]+'.webp')?.url} target="_blank" rel="noopener noreferrer">Voir le visuel original</a></div>}
         <div className="pdp-purchase">
           <div className="pdp-price-row"><div><span className="pdp-price-label">{p.price===null?'Une offre adaptée à votre besoin':'Prix du produit'}</span><strong className="pdp-price">{money(p.price)}</strong>{promotion&&<div className="pdp-promo"><del>{money(p.originalPrice)}</del><span>Économisez {money(p.originalPrice!-p.price!)}</span></div>}</div>{promotion&&<span className="pdp-discount">−{p.discount}%</span>}</div>
           <p className={`pdp-availability pdp-availability-${availability}`}><PackageCheck size={17}/>{statuses[availability]}</p>

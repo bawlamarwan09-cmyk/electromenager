@@ -1,3 +1,4 @@
+import {legacyProductSlug} from './tv-slugs.js';
 import {PrismaClient} from '@prisma/client';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -16,7 +17,7 @@ export async function storefront(db:PrismaClient){
   const products=rows.map(p=>{
     const offer=offerById.get(p.id);
     return {slug:p.slug,name:p.name,category:p.category.name,family:p.category.slug,brand:p.brand.slug,image:p.imageKey?.startsWith('/images/catalogue-real/')?'':p.imageKey||'',description:p.description,
-      availability:offer?.availability||'unconfirmed',sources:originalBySlug.get(p.slug)?.sources||[],images:p.images.filter(i=>!i.imageUrl.startsWith('/images/catalogue-real/')).map(i=>({url:i.imageUrl,alt:i.altText})),isDemo:false,
+      availability:offer?.availability||'unconfirmed',sources:originalBySlug.get(legacyProductSlug(p.slug))?.sources||[],images:p.images.filter(i=>!i.imageUrl.startsWith('/images/catalogue-real/')).map(i=>({url:i.imageUrl,alt:i.altText})),isDemo:false,
       specs:Object.fromEntries(p.specifications.map(s=>[s.label,s.value])),price:offer?.final_price_centimes==null?null:offer.final_price_centimes/100,
       originalPrice:offer?.price_centimes==null?null:offer.price_centimes/100,discount:offer?.percent_off||0};
   });

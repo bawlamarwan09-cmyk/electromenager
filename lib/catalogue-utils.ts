@@ -1,10 +1,11 @@
 import tvSeo from './tv-seo.json';
+import {legacyProductSlug,publicProductSlug} from './tv-slugs';
 export type Product = { availability:'in_stock'|'out_of_stock'|'unconfirmed'; isDemo:boolean; sources:{url:string;label:string}[]; images:{url:string;alt:string}[]; slug:string; name:string; category:string; family:string; brand:string;
   price:number|null; originalPrice:number|null; discount:number; image:string; description:string; specs:Record<string,string> };
 export const money = (price:number|null) => price === null ? 'Prix sur demande' : new Intl.NumberFormat('fr-MA').format(price)+' DH';
 
 export function tvProductSeo(product: {slug:string;name:string;family:string}) {
-  const entry=(tvSeo as Record<string,{previous:string;name:string;title:string;aliases?:string[]}>)[product.slug];
+  const entry=(tvSeo as Record<string,{previous:string;name:string;title:string;aliases?:string[]}>)[legacyProductSlug(product.slug)];
   return product.family==='televiseurs' && entry && (product.name===entry.previous || product.name===entry.name || entry.aliases?.includes(product.name)) ? entry : undefined;
 }
 
@@ -12,6 +13,6 @@ export function publicCatalogue<T extends {families:{slug:string}[];products:{fa
   return {
     ...data,
     families:data.families.filter(family=>family.slug!=='bouilloires'||data.products.some(product=>product.family===family.slug)),
-    products:data.products.map(product=>{const entry=tvProductSeo(product);return entry?{...product,name:entry.name}:product}),
+    products:data.products.map(product=>{const entry=tvProductSeo(product);return {...product,slug:publicProductSlug(product.slug),...(entry?{name:entry.name}:{})}}),
   };
 }

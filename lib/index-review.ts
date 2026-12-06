@@ -1,3 +1,4 @@
+import {legacyProductSlug} from './tv-slugs';
 import type {Product} from './catalogue-utils';
 // Decisions grounded in original catalogue photographs and the live catalogue, 2026-12-02.
 type Decision={brand:string;family:string;ref?:string;kind:'selection'|'series';note:string};
@@ -156,11 +157,11 @@ export const reviewedBrandAdvice:Record<string,string>={
   "goldenstar/refrigerateurs": "Pour choisir un réfrigérateur Goldenstar, vérifiez le volume de chaque compartiment, les dimensions et le système de froid. Demandez le prix de la référence disponible."
 };
 export function reviewedIndex(p:Product){
- const d=indexReview[p.slug];
+ const d=indexReview[legacyProductSlug(p.slug)];
  if(!d||p.brand!==d.brand||p.family!==d.family||!p.image||p.isDemo)return undefined;
  const ref=p.specs['Référence constructeur']||p.specs['Référence visible']||p.specs['Références visibles'];
  if(d.ref&&d.ref!==ref)return undefined;
- if(!p.sources.some(s=>s.url==='/images/catalogue-real/photo-'+p.slug.match(/photo-(\d+)$/)?.[1]+'.webp'))return undefined;
+ if(!p.sources.some(s=>s.url==='/images/catalogue-real/photo-'+legacyProductSlug(p.slug).match(/photo-(\d+)$/)?.[1]+'.webp'))return undefined;
  return d;
 }
 

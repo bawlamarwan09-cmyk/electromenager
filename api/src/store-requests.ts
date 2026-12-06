@@ -1,3 +1,4 @@
+import {publicProductSlug,legacyProductSlug} from './tv-slugs.js';
 import type {Express,Request,Response,NextFunction} from 'express';
 import type {PrismaClient} from '@prisma/client';
 import {Prisma} from '@prisma/client';
@@ -20,7 +21,7 @@ export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Req
   const b=req.body||{},type=field(b.type,10),customerType=field(b.customerType,30),name=field(b.name,100),company=field(b.company??'',150),city=field(b.city,100),deliveryAddress=field(b.deliveryAddress??'',500),phone=field(b.phone,22),email=field(b.email??'',150),message=field(b.message??'',4000),consent=b.consent===true,rawItems=b.items;
   if(b.website||!consent||!type||!requestTypes.has(type)||!customerType||!customerTypes.has(customerType)||!name||!city||!phone||!/^[+0-9 ()-]{8,22}$/.test(phone)||phone.replace(/\D/g,'').length<8||email===null||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||company===null||customerType!=='particulier'&&!company||deliveryAddress===null||type==='order'&&!deliveryAddress||message===null||!Array.isArray(rawItems)||rawItems.length>30){res.status(400).json({error:'Veuillez vérifier les informations de votre demande.'});return}
   const items:ItemInput[]=rawItems;
-  if(items.some(item=>!item||typeof item.slug!=='string'||item.slug.length>180||!Number.isSafeInteger(item.quantity)||Number(item.quantity)<1||Number(item.quantity)>999)||new Set(items.map(item=>item.slug)).size!==items.length){res.status(400).json({error:'La sélection de produits est invalide.'});return}
+  if(items.some(item=>!item||typeof item.slug!=='string'||item.slug.length>180||!Number.isSafeInteger(item.quantity)||Number(item.quantity)<1||Number(item.quantity)>999)||new Set(items.map(item=>publicProductSlug(String(item.slug)))).size!==items.length){res.status(400).json({error:'La sélection de produits est invalide.'});return}
   if(type==='order'&&!items.length){res.status(400).json({error:'Ajoutez au moins un produit au panier avant de commander.'});return}
   if(!items.length&&!message.trim()){res.status(400).json({error:'Ajoutez un produit ou précisez votre besoin.'});return}
   const now=Date.now();
@@ -29,13 +30,14 @@ export function registerStoreRequests(app:Express,db:PrismaClient,admin:(req:Req
   if(entry&&entry.count>=3||attempts.size>=10000||global&&global.count>=120){res.status(429).json({error:'Trop de demandes. Réessayez plus tard.'});return}
   attempts.set(phoneKey,{count:(entry?.count||0)+1,until:entry?.until||now+15*60_000});
   attempts.set('__global',{count:(global?.count||0)+1,until:global?.until||now+60_000});
-  const slugs=items.map(item=>String(item.slug));
-  const products=slugs.length?await db.$queryRaw<ProductRow[]>`SELECT id,slug,sku,name,price_centimes,stock_active,stock_quantity FROM product WHERE slug IN (${Prisma.join(slugs)}) AND status='published'`: [];
+  const slugs=items.map(item=>publicProductSlug(String(item.slug)));
+  const candidates=[...new Set(slugs.flatMap(slug=>[slug,legacyProductSlug(slug)]))];
+  const products=slugs.length?await db.$queryRaw<ProductRow[]>`SELECT id,slug,sku,name,price_centimes,stock_active,stock_quantity FROM product WHERE slug IN (${Prisma.join(candidates)}) AND status='published'`: [];
   if(products.length!==slugs.length){res.status(400).json({error:'Un ou plusieurs produits ne sont plus disponibles.'});return}
-  const bySlug=new Map(products.map(product=>[product.slug,product]));
+  const bySlug=new Map(products.map(product=>[publicProductSlug(product.slug),product]));
   let total=0,allPricesKnown=true;
   const snapshot=items.map(item=>{
-   const product=bySlug.get(String(item.slug))!,quantity=Number(item.quantity);
+   const product=bySlug.get(publicProductSlug(String(item.slug)))!,quantity=Number(item.quantity);
    if(product.price_centimes===null)allPricesKnown=false;else total+=product.price_centimes*quantity;
    return {productId:product.id,slug:product.slug,sku:product.sku,name:product.name,quantity,unitPriceCentimes:product.price_centimes,stockTracked:product.stock_active===1,stockQuantity:product.stock_active===1?product.stock_quantity:null};
   });

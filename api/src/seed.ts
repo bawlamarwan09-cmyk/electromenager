@@ -1,3 +1,4 @@
+import {publicProductSlug} from './tv-slugs.js';
 import {PrismaClient} from '@prisma/client';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -12,9 +13,10 @@ try {
   for(const c of data.families)await db.category.upsert({where:{slug:c.slug},update:{name:c.name,advice:c.advice||'',guideSlug:c.guide||null},create:{id:c.slug,slug:c.slug,name:c.name,universeId:c.univers,advice:c.advice||'',guideSlug:c.guide||null}});
   for(const p of data.products){
     const id=`CAT-${p.slug}`;
+    const slug=publicProductSlug(p.slug);
     const common={name:p.name,description:p.description||'',brandId:p.brand,categoryId:p.family,imageKey:p.image||null,priceCentimes:(p.originalPrice??p.price)==null?null:Math.round((p.originalPrice??p.price)*100),status:'published'};
-    await db.product.upsert({where:{slug:p.slug},update:common,create:{id,slug:p.slug,sku:p.slug,...common}});
-    const current=await db.product.findUniqueOrThrow({where:{slug:p.slug}});
+    await db.product.upsert({where:{slug},update:common,create:{id,slug,sku:p.slug,...common}});
+    const current=await db.product.findUniqueOrThrow({where:{slug}});
     await db.productSpecification.deleteMany({where:{productId:current.id}});
     for(const [i,[label,value]] of Object.entries(p.specs||{}).entries())await db.productSpecification.create({data:{productId:current.id,label,value:String(value),displayOrder:i}});
     await db.productImage.deleteMany({where:{productId:current.id}});

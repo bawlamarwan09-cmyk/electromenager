@@ -1,5 +1,6 @@
 'use client';
 import {useCatalogue} from './CatalogueProvider';
+import {publicProductSlug} from '@/lib/tv-slugs';
 import {money} from '@/lib/catalogue-utils';
 import {useEffect,useState} from 'react';
 import {CheckCircle2} from 'lucide-react';
@@ -26,7 +27,7 @@ export default function ContactForm({initialObjet='devis'}:{initialObjet?:'devis
   if(Number.isInteger(requestedQuantity)&&requestedQuantity>=1&&requestedQuantity<=999)setQuantity(String(requestedQuantity));
   const obj=params.get('objet');
   if(initialObjet!=='commande'&&(obj==='devis'||obj==='catalogue'||obj==='disponibilite'))setObjet(obj);
-  const product=products.find(p=>p.slug===params.get('produit'));
+  const product=products.find(p=>p.slug===publicProductSlug(params.get('produit')||''));
   if(product){setReference(product.name);setSelectedSlug(product.slug)}
   const p=params.get('profil');
   if(obj!=='commande'&&p&&['revendeur','promoteur','hotel','particulier'].includes(p))setProfile(p);

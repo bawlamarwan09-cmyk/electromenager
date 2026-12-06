@@ -3,6 +3,7 @@ import {auditProductNotes} from './audit-product-notes';
 import review from '@/database/imports/seo-catalogue-review.json';
 import canonicalMap from './product-canonicals.json';
 import type {Metadata} from 'next';
+import {legacyProductSlug} from './tv-slugs';
 import {tvProductSeo,type Product} from './catalogue-utils';
 const preview='https://aura-volt-electromenager-demo.bawlamarwan09.chatgpt.site';
 export const siteUrl=new URL(process.env.SITE_URL||preview).origin;
@@ -21,14 +22,14 @@ export const reference=(p:Product)=>p.specs['Référence constructeur']||p.specs
 export const inventory=(p:Product)=>'AV-'+(p.slug.match(/photo-(\d+)$/)?.[1]||p.slug.slice(-16));
 export const canonicalProductPath=(path:string)=>(canonicalMap as Record<string,string>)[path]||path;
 const incomplete=new Set([...review.multi_model_pages,...review.partial_reference_pages,...review.unknown_model_pages].map(p=>p.url));
-export const productEligible=(p:Product)=>!p.isDemo&&p.brand!=='marque-a-confirmer'&&(Boolean(reviewedIndex(p))||((!auditProductNotes[p.slug]||Boolean(p.specs['Référence constructeur']))&&!incomplete.has('/produits/'+p.slug+'/')));
+export const productEligible=(p:Product)=>!p.isDemo&&p.brand!=='marque-a-confirmer'&&(Boolean(reviewedIndex(p))||((!auditProductNotes[legacyProductSlug(p.slug)]||Boolean(p.specs['Référence constructeur']))&&!incomplete.has('/produits/'+legacyProductSlug(p.slug)+'/')));
 export function brandFamilyEligible(brand:string,family:string,items:Product[]){
  if(brand==='marque-a-confirmer')return false;
  const eligible=items.filter(p=>productEligible(p)&&canonicalProductPath('/produits/'+p.slug+'/')==='/produits/'+p.slug+'/');
  return eligible.length>1||(eligible.length===1&&Boolean(reviewedBrandAdvice[brand+'/'+family]));
 }
 export function productMeta(p:Product){
- const note=auditProductNotes[p.slug],ref=reference(p),code=inventory(p);
+ const note=auditProductNotes[legacyProductSlug(p.slug)],ref=reference(p),code=inventory(p);
  if(p.family==='televiseurs'){
   const entry=tvProductSeo(p);
   const title=entry?.title||p.name+' – Maroc';

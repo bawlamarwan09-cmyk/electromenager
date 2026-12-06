@@ -1,5 +1,6 @@
 'use client';
 import {useCatalogue} from './CatalogueProvider';
+import {publicProductSlug} from '@/lib/tv-slugs';
 import {money,type Product} from '@/lib/catalogue-utils';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
@@ -15,10 +16,10 @@ const QuoteContext = createContext({items:[] as string[],ready:false,add:(_slug:
 export function useQuote(){return useContext(QuoteContext)}
 export function QuoteProvider({children}:{children:React.ReactNode}){const {products,brands,families,categories}=useCatalogue();
  const [items,setItems]=useState<string[]>([]),[show,setShow]=useState(false),[ready,setReady]=useState(false);
- useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('aura-quote')||'[]');if(Array.isArray(saved))setItems(saved.filter(x=>typeof x==='string'&&products.some(p=>p.slug===x)))}catch{}setReady(true)},[]);
+ useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('aura-quote')||'[]');if(Array.isArray(saved))setItems(saved.filter((x:unknown):x is string=>typeof x==='string').map(publicProductSlug).filter((x:string)=>products.some(p=>p.slug===x)))}catch{}setReady(true)},[]);
  useEffect(()=>{if(ready){try{localStorage.setItem('aura-quote',JSON.stringify(items))}catch{}}},[items,ready]);
  useEffect(()=>{if(!show)return; const previous=document.activeElement as HTMLElement|null;const handler=(e:KeyboardEvent)=>{if(e.key==='Escape')setShow(false);if(e.key==='Tab'){const controls=Array.from(document.querySelectorAll<HTMLElement>('.drawer button, .drawer a[href], .drawer input'));const first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};document.addEventListener('keydown',handler);const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',handler);document.body.style.overflow=before;previous?.focus()}},[show]);
- return <QuoteContext.Provider value={{items,ready,clear:()=>setItems([]),add:(slug,quantity=1)=>{const count=Number.isFinite(quantity)?Math.max(1,Math.min(999,Math.floor(quantity))):1;setItems(old=>[...old,...Array.from({length:count},()=>slug)]);setShow(true)},open:()=>setShow(true)}}>{children}{show&&<CartDrawer items={items} products={products} onClose={()=>setShow(false)} onRemove={slug=>setItems(old=>{const copy=[...old];const index=copy.indexOf(slug);if(index!==-1)copy.splice(index,1);return copy})} onRemoveAll={slug=>setItems(old=>old.filter(item=>item!==slug))} onAdd={slug=>setItems(old=>old.filter(item=>item===slug).length>=999?old:[...old,slug])} onClear={()=>setItems([])}/>}</QuoteContext.Provider>
+ return <QuoteContext.Provider value={{items,ready,clear:()=>setItems([]),add:(slug,quantity=1)=>{const count=Number.isFinite(quantity)?Math.max(1,Math.min(999,Math.floor(quantity))):1;setItems(old=>[...old,...Array.from({length:count},()=>publicProductSlug(slug))]);setShow(true)},open:()=>setShow(true)}}>{children}{show&&<CartDrawer items={items} products={products} onClose={()=>setShow(false)} onRemove={slug=>setItems(old=>{const copy=[...old];const index=copy.indexOf(slug);if(index!==-1)copy.splice(index,1);return copy})} onRemoveAll={slug=>setItems(old=>old.filter(item=>item!==slug))} onAdd={slug=>setItems(old=>old.filter(item=>item===slug).length>=999?old:[...old,slug])} onClear={()=>setItems([])}/>}</QuoteContext.Provider>
 }
 export function Header(){const pathname=usePathname();const {products,brands,families,categories}=useCatalogue();const [menu,setMenu]=useState(false);const quote=useQuote();
 if(isAdminPath(pathname))return null;

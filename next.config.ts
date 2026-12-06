@@ -1,3 +1,4 @@
+import tvRedirects from './lib/tv-slugs.json';
 import type { NextConfig } from 'next';
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
@@ -23,6 +24,7 @@ export default function config(phase: string): NextConfig {
       '/*': ['./lib/storefront.generated.json'],
     },
     ...( (development || live) && {
+      async redirects(){return Object.entries(tvRedirects).map(([from,to])=>({source:'/produits/'+from+'/',destination:'/produits/'+to+'/',permanent:true}))},
       async rewrites(){return {beforeFiles:[{source:'/api/:path*',destination:`${apiOrigin}/:path*`},...(live?[{source:'/catalogue-live.json',destination:`${apiOrigin}/storefront`},{source:'/images/catalogue-uploads/:path*',destination:`${apiOrigin}/catalogue-uploads/:path*`}]:[])]}},
     }),
   };

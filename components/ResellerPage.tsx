@@ -10,7 +10,7 @@ import './reseller.css';
 const categories=[
  ['refrigerateurs','Réfrigérateurs','refrigerateurs-photo-173'],
  ['machines-a-laver','Lave-linge','machines-a-laver-photo-005'],
- ['televiseurs','Téléviseurs','televiseurs-photo-108'],
+ ['televiseurs','Téléviseurs','tv-hisense-32-pouces-a4'],
  ['plaques-de-cuisson','Cuisson','plaques-de-cuisson-photo-081'],
  ['machines-a-cafe','Machines à café','machines-a-cafe-photo-067'],
  ['chauffe-eau','Chauffe-eau','chauffe-eau-photo-045'],
