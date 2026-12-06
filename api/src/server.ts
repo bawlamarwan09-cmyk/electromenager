@@ -1,5 +1,6 @@
 import {publicProductSlug} from './tv-slugs.js';
 import {registerB2b} from './b2b.js';
+import {registerInventory} from './_inventory.js';
 import {registerStoreRequests} from './store-requests.js';
 import express,{type Request,type Response,type NextFunction} from 'express';
 import cors from 'cors';
@@ -43,11 +44,12 @@ async function admin(req:Request,res:Response,next:NextFunction){
     if(!token){res.status(401).json({error:'Authentication required'});return}
     const session=await db.session.findUnique({where:{tokenHash:tokenHash(token)},include:{user:true}});
     if(!session||session.expiresAt<=BigInt(Date.now())||!session.user.active){res.status(401).json({error:'Session expired'});return}
-    next();
+    res.locals.adminId=session.userId;next();
   }catch(error){next(error)}
 }
 registerB2b(app,db,admin);
 registerStoreRequests(app,db,admin);
+registerInventory(app,db,admin);
 app.post('/auth/logout',admin,asyncRoute(async(req,res)=>{const token=req.header('authorization')!.slice(7);await db.session.deleteMany({where:{tokenHash:tokenHash(token)}});res.status(204).end()}));
 const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:5*1024*1024,files:1}});
 app.post('/admin/images/upload',admin,upload.single('photo'),asyncRoute(async(req,res)=>{
@@ -92,7 +94,7 @@ app.get('/admin/brands',admin,asyncRoute(async(_req,res)=>{res.json(await db.bra
 app.post('/admin/brands',admin,asyncRoute(async(req,res)=>{const {slug,name}=req.body||{};if(!validSlug(slug)||!text(name)){res.status(400).json({error:'Invalid brand'});return}const row=await db.brand.create({data:{id:randomUUID(),slug,name}});await refreshSnapshot(db);res.status(201).json(row)}));
 app.patch('/admin/brands/:id',admin,asyncRoute(async(req,res)=>{const {slug,name}=req.body||{};if(slug!==undefined&&!validSlug(slug)||name!==undefined&&!text(name)){res.status(400).json({error:'Invalid brand'});return}const row=await db.brand.update({where:{id:req.params.id},data:{...(slug!==undefined&&{slug}),...(name!==undefined&&{name})}});await refreshSnapshot(db);res.json(row)}));
 app.delete('/admin/brands/:id',admin,asyncRoute(async(req,res)=>{await db.brand.delete({where:{id:req.params.id}});await refreshSnapshot(db);res.status(204).end()}));
-app.get('/admin/products',admin,asyncRoute(async(req,res)=>{res.json(await db.product.findMany({where:req.query.categoryId?{categoryId:String(req.query.categoryId)}:{},include:{brand:true,category:true,images:true,specifications:true},orderBy:{name:'asc'}}))}));
+app.get('/admin/products',admin,asyncRoute(async(req,res)=>{const products=await db.product.findMany({where:req.query.categoryId?{categoryId:String(req.query.categoryId)}:{},include:{brand:true,category:true,images:true,specifications:true},orderBy:{name:'asc'}});const [ready]=await db.$queryRaw<Array<{ready:boolean}>>`SELECT to_regclass('inventory_account') IS NOT NULL AS ready`;const accounts=ready.ready?await db.$queryRaw<Array<{product_id:string}>>`SELECT product_id FROM inventory_account`:[];const managed=new Set(accounts.map(a=>a.product_id));res.json(products.map(p=>({...p,inventoryManaged:managed.has(p.id)})))}));
 app.post('/admin/products',admin,asyncRoute(async(req,res)=>{
   const {slug,sku,name,description,brandId,categoryId,priceCentimes,status,stockActive,stockQuantity,imageKey}=req.body||{};
   if(!validSlug(slug)||!text(sku)||!text(name)||!text(brandId)||!text(categoryId)||!cents(priceCentimes??null)||status!==undefined&&!allowedStatus.has(status)||stockActive!==undefined&&![0,1].includes(stockActive)||stockQuantity!==undefined&&(!Number.isSafeInteger(stockQuantity)||stockQuantity<0)){res.status(400).json({error:'Invalid product'});return}
@@ -103,7 +105,9 @@ app.patch('/admin/products/:id',admin,asyncRoute(async(req,res)=>{
   const data:Record<string,unknown>={};
   for(const key of permitted)if(Object.hasOwn(req.body||{},key))data[key]=req.body[key];
   if(data.slug!==undefined&&!validSlug(data.slug)||data.status!==undefined&&!allowedStatus.has(String(data.status))||data.priceCentimes!==undefined&&!cents(data.priceCentimes)||data.stockActive!==undefined&&![0,1].includes(Number(data.stockActive))||data.stockQuantity!==undefined&&(!Number.isSafeInteger(data.stockQuantity)||Number(data.stockQuantity)<0)){res.status(400).json({error:'Invalid product update'});return}
-  const row=await db.product.update({where:{id:req.params.id},data:data as Prisma.ProductUncheckedUpdateInput});await refreshSnapshot(db);res.json(row);
+  const row=await db.$transaction(async tx=>{await tx.$queryRaw`SELECT id FROM product WHERE id=${req.params.id} FOR UPDATE`;
+   if(data.stockQuantity!==undefined||data.stockActive!==undefined){const [ready]=await tx.$queryRaw<Array<{ready:boolean}>>`SELECT to_regclass('inventory_account') IS NOT NULL AS ready`;if(ready.ready){const [account]=await tx.$queryRaw<Array<{quantity:number}>>`SELECT quantity FROM inventory_account WHERE product_id=${req.params.id}`;if(account&&(data.stockQuantity!==undefined&&data.stockQuantity!==account.quantity||data.stockActive===0)){return null}}}
+   return tx.product.update({where:{id:req.params.id},data:data as Prisma.ProductUncheckedUpdateInput})});if(!row){res.status(409).json({error:'Utilisez la page Stock pour enregistrer une entrée, une vente ou une sortie de ce produit.'});return}await refreshSnapshot(db);res.json(row);
 }));
 app.delete('/admin/products/:id',admin,asyncRoute(async(req,res)=>{await db.product.update({where:{id:req.params.id},data:{status:'archived'}});await refreshSnapshot(db);res.status(204).end()}));
 app.put('/admin/products/:id/images',admin,asyncRoute(async(req,res)=>{const photos=req.body?.images;if(!Array.isArray(photos)||photos.length>8||photos.some(p=>typeof p.url!=='string'||!p.url.startsWith('/images/')||p.url.includes('..'))){res.status(400).json({error:'Invalid images'});return}await db.$transaction(async tx=>{await tx.productImage.deleteMany({where:{productId:req.params.id}});for(const [i,p] of photos.entries())await tx.productImage.create({data:{id:randomUUID(),productId:req.params.id,imageUrl:p.url,altText:String(p.alt||''),displayOrder:i}})});await refreshSnapshot(db);res.status(204).end()}));

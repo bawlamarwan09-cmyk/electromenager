@@ -44,6 +44,7 @@ model Product {
   status String @default("draft")
   stockActive Int @default(0) @map("stock_active")
   stockQuantity Int @default(0) @map("stock_quantity")
+  inventoryAccount InventoryAccount?
   brand Brand @relation(fields:[brandId],references:[id])
   category Category @relation(fields:[categoryId],references:[id])
   images ProductImage[]
@@ -141,4 +142,52 @@ model B2bLead {
   @@index([createdAt(sort: Desc)], map: "b2b_lead_created_idx")
   @@index([segment, createdAt(sort: Desc)], map: "b2b_lead_segment_created_idx")
   @@map("b2b_lead")
+}
+
+model InventoryAccount {
+ productId String @id @map("product_id")
+ quantity Int
+ valueCentimes BigInt @map("value_centimes")
+ updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz
+ product Product @relation(fields:[productId],references:[id],onDelete:Restrict,onUpdate:NoAction)
+ movements InventoryMovement[]
+ @@map("inventory_account")
+}
+model InventoryMovement {
+ id String @id
+ seq BigInt @unique @default(autoincrement())
+ productId String @map("product_id")
+ kind String
+ quantityDelta Int @map("quantity_delta")
+ inventoryDeltaCentimes BigInt @map("inventory_delta_centimes")
+ revenueCentimes BigInt @default(0) @map("revenue_centimes")
+ profitCentimes BigInt @default(0) @map("profit_centimes")
+ unitPriceCentimes BigInt? @map("unit_price_centimes")
+ quantityAfter Int @map("quantity_after")
+ valueAfterCentimes BigInt @map("value_after_centimes")
+ occurredOn DateTime @default(now()) @map("occurred_on") @db.Date
+ note String @default("")
+ reversesId String? @unique @map("reverses_id")
+ requestHash String @map("request_hash")
+ createdBy String @map("created_by")
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+ reverses InventoryMovement? @relation("Reversal",fields:[reversesId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+ reversal InventoryMovement? @relation("Reversal")
+ account InventoryAccount @relation(fields:[productId],references:[productId],onDelete:NoAction,onUpdate:NoAction)
+ @@index([productId,seq(sort:Desc)],map:"inventory_movement_product_seq_idx")
+ @@index([occurredOn],map:"inventory_movement_day_idx")
+ @@map("inventory_movement")
+}
+model OperatingExpense {
+ id String @id
+ label String
+ category String
+ amountCentimes BigInt @map("amount_centimes")
+ occurredOn DateTime @map("occurred_on") @db.Date
+ note String @default("")
+ cancelledAt DateTime? @map("cancelled_at") @db.Timestamptz
+ createdBy String @map("created_by")
+ createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+ @@index([occurredOn],map:"operating_expense_day_idx")
+ @@map("operating_expense")
 }
