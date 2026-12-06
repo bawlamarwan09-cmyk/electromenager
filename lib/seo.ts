@@ -3,7 +3,7 @@ import {auditProductNotes} from './audit-product-notes';
 import review from '@/database/imports/seo-catalogue-review.json';
 import canonicalMap from './product-canonicals.json';
 import type {Metadata} from 'next';
-import type {Product} from './catalogue-utils';
+import {tvProductSeo,type Product} from './catalogue-utils';
 const preview='https://aura-volt-electromenager-demo.bawlamarwan09.chatgpt.site';
 export const siteUrl=new URL(process.env.SITE_URL||preview).origin;
 export const indexable=process.env.SEO_INDEXABLE==='1'&&Boolean(process.env.SITE_URL)&&!siteUrl.endsWith('.chatgpt.site')&&siteUrl.startsWith('https://');
@@ -29,6 +29,12 @@ export function brandFamilyEligible(brand:string,family:string,items:Product[]){
 }
 export function productMeta(p:Product){
  const note=auditProductNotes[p.slug],ref=reference(p),code=inventory(p);
+ if(p.family==='televiseurs'){
+  const entry=tvProductSeo(p);
+  const title=entry?.title||p.name+' – Maroc';
+  const price=p.price===null?'Prix et disponibilité sur demande.':'Prix affiché : '+p.price+' DH. Disponibilité à confirmer.';
+  return pageMeta(canonicalProductPath('/produits/'+p.slug+'/'),title,p.name+'. '+price+' Vente au détail et en gros au Maroc.',productEligible(p));
+ }
  const suffix=' · '+code;
  const reviewed=reviewedIndex(p);
  const label=note?.label||(reviewed?.kind==='selection'&&ref&&!p.name.includes(ref)?p.name+' '+ref:p.name);

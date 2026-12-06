@@ -20,23 +20,34 @@ async function current({params}:Props){const {family}=await params;return famili
 export async function generateMetadata(props:Props){
   const f=await current(props);
   const available=products.some(p=>p.family===f.slug);
+  if(f.slug==='televiseurs')return pageMeta('/televiseurs/','TV et Smart TV au Maroc – 32 à 65 pouces','Comparez les téléviseurs et Smart TV de 32 à 65 pouces : LED, QLED, Full HD et 4K. Découvrez LG, Hisense et autres marques. Demandez votre prix.',available);
   if(f.slug===coffeeSlug)return pageMeta('/machines-a-cafe/',coffeeTitle,coffeeDescription,available);
   return pageMeta(`/${f.slug}/`,f.name+' au Maroc',f.advice||`Découvrez notre sélection ${f.name.toLowerCase()} : marques, caractéristiques disponibles et demandes de prix pour particuliers et professionnels.`,available);
 }
 export default async function Page(props:Props){
   const f=await current(props);
   const isCoffee=f.slug===coffeeSlug;
+  const isTv=f.slug==='televiseurs';
   const familyProducts=products.filter(p=>p.family===f.slug);
   const grinderModel=familyProducts.find(p=>Object.values(p.specs).some(value=>String(value).toLowerCase().includes('broyeur')));
   const lead=isCoffee
     ? 'Découvrez nos machines à café expresso KOLN au Maroc. Comparez la pression, la puissance, le volume du réservoir et les options propres à chaque référence.'
-    : f.advice||categoryAdvice[f.slug]?.intro;
+    : isTv ? 'Découvrez notre sélection de téléviseurs et Smart TV au Maroc : 32, 40, 43, 50, 55 et 65 pouces. Comparez les écrans LED, QLED, Full HD et 4K selon les modèles. Vente en gros et au détail, prix et disponibilité sur demande lorsque le tarif n’est pas affiché.' : f.advice||categoryAdvice[f.slug]?.intro;
   return <section className={"container page-section family-page " + (f.slug === "televiseurs" ? "tv-family-page" : "")}>
     <Link href="/produits/">Catalogue</Link><span> / </span><Link href={`/produits/univers/${f.univers}/`}>{universes[f.univers as keyof typeof universes]}</Link>
     <JsonLd data={breadcrumbs([{name:'Accueil',path:'/'},{name:'Produits',path:'/produits/'},{name:f.name,path:`/${f.slug}/`}])}/>
-    <h1>{isCoffee?'Machine à café au Maroc':f.name}</h1><p className="page-lead">{lead}</p>
+    <h1>{isCoffee?'Machine à café au Maroc':isTv?'Téléviseurs et Smart TV au Maroc':f.name}</h1><p className="page-lead">{lead}</p>
     {familyProducts.length?<BrandFilter key={f.slug} items={familyProducts}/>:<p role="status">Aucun modèle publié actuellement. Consultez le catalogue ou demandez la disponibilité au magasin.</p>}
     {categoryAdvice[f.slug]&&<section className="coffee-seo"><h2>Conseils pour choisir</h2>{categoryAdvice[f.slug].questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>}
+    {isTv&&<section className="coffee-seo" aria-labelledby="tv-seo-title">
+      <h2 id="tv-seo-title">Comment choisir votre téléviseur au Maroc ?</h2>
+      <p>Comparez la taille en pouces, la définition et les fonctions connectées indiquées sur chaque fiche. Retrouvez notamment LG, Hisense, Elexia, KOLN, Recson, Star Vision, Techvision, Venezia et General Tecnomatic.</p>
+      <h3>Questions fréquentes sur les TV et Smart TV</h3>
+      <details><summary>Quel prix pour une TV 32, 43 ou 55 pouces au Maroc ?</summary><p>Le tarif dépend de la marque, du modèle et des fonctions. Consultez le prix affiché sur la fiche ou <Link href="/demande-de-devis/">demandez un devis</Link> si le tarif n’est pas renseigné.</p></details>
+      <details><summary>Quelle taille de téléviseur choisir ?</summary><p>Les modèles de 32 ou 40 pouces conviennent souvent aux petits espaces. Comparez les modèles de 43, 50, 55 et 65 pouces pour une pièce plus grande, en tenant compte du recul disponible et des dimensions exactes.</p></details>
+      <details><summary>Quelle différence entre Full HD, 4K et QLED ?</summary><p>Full HD et 4K désignent la définition de l’image. QLED désigne une technologie d’écran. Vérifiez ces deux caractéristiques séparément sur chaque fiche.</p></details>
+      <details><summary>Peut-on acheter des téléviseurs en gros ?</summary><p>Oui, Aura Volt propose des offres sur devis pour revendeurs, hôtels et professionnels. <Link href="/professionnels/">Découvrez les offres professionnelles.</Link></p></details>
+    </section>}
     {isCoffee&&<section className="coffee-seo" aria-labelledby="coffee-seo-title">
       <div className="coffee-seo-intro">
         <span className="eyebrow">MACHINES À CAFÉ EXPRESSO</span>
