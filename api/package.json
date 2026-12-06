@@ -9,7 +9,7 @@
     "db:generate": "prisma generate",
     "admin:create": "tsx src/create-admin.ts",
     "db:seed": "tsx src/seed.ts",
-    "test": "node --import tsx --test test/*.test.ts"
+    "test": "node --import tsx --test _test/*.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

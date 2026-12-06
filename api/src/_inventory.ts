@@ -1,7 +1,7 @@
 import type {Express,Request,Response,NextFunction} from 'express';
 import {type PrismaClient} from '@prisma/client';
 import {createHash,randomUUID} from 'node:crypto';
-import {applyMovement,InventoryValidationError} from './inventory-math.js';
+import {applyMovement,InventoryValidationError} from './_inventory-math.js';
 import {refreshSnapshot} from './snapshot.js';
 class UserError extends Error{constructor(message:string,public status=400){super(message)}}
 const day=(v:unknown)=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;

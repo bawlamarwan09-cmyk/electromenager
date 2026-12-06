@@ -6,8 +6,8 @@ import {randomUUID} from 'node:crypto';
 import express from 'express';
 import {Prisma,type PrismaClient} from '@prisma/client';
 import {PGlite} from '@electric-sql/pglite';
-import {applyMovement} from '../src/inventory-math.js';
-import {registerInventory} from '../src/inventory.js';
+import {applyMovement} from '../src/_inventory-math.js';
+import {registerInventory} from '../src/_inventory.js';
 
 test('weighted cost, partial sales and last-unit rounding preserve all centimes',()=>{
  let b={quantity:0,value:0n};let n=applyMovement(b,'opening',3,100);n=applyMovement(n,'purchase',2,200);

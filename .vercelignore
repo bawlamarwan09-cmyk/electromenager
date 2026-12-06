@@ -1,2 +1,0 @@
-# The Express API is deployed on the VPS, not as Vercel file-based functions.
-/api/**

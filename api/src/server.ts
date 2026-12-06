@@ -1,6 +1,6 @@
 import {publicProductSlug} from './tv-slugs.js';
 import {registerB2b} from './b2b.js';
-import {registerInventory} from './inventory.js';
+import {registerInventory} from './_inventory.js';
 import {registerStoreRequests} from './store-requests.js';
 import express,{type Request,type Response,type NextFunction} from 'express';
 import cors from 'cors';
