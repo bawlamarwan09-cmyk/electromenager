@@ -38,6 +38,53 @@ export function registerInventory(app:Express,db:PrismaClient,admin:(req:Request
    WHERE m.occurred_on BETWEEN ${from}::date AND ${to}::date AND (${productId}='' OR m.product_id=${productId}) ORDER BY m.seq DESC LIMIT 51 OFFSET ${offset}`;
   const list=rows as unknown[];send(res,{rows:list.slice(0,50),hasMore:list.length>50});
  }));
+ app.post('/admin/inventory/receive',admin,wrap(async(req,res)=>{
+  const {id,productId,newProduct,quantity,purchaseUnitCentimes,websitePriceCentimes,openingUnitCentimes,occurredOn,note=''}=req.body||{};
+  const validMoney=(v:unknown)=>Number.isSafeInteger(v)&&Number(v)>=0&&Number(v)<=1000000000;
+  if(!uuid(id)||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000000||!validMoney(purchaseUnitCentimes)||!validMoney(websitePriceCentimes)||!day(occurredOn)||typeof note!=='string'||note.length>500||Boolean(productId)===Boolean(newProduct))throw new UserError('Vérifiez le produit, la quantité et les prix.');
+  const fresh=newProduct?{name:String(newProduct.name||'').trim(),sku:String(newProduct.sku||'').trim(),categoryId:String(newProduct.categoryId||''),brandId:String(newProduct.brandId||''),description:String(newProduct.description||'').trim(),imageKey:String(newProduct.imageKey||''),publish:newProduct.publish===true}:null;
+  if(fresh&&(!fresh.name||fresh.name.length>180||fresh.sku.length>100||!fresh.categoryId||!fresh.brandId||fresh.description.length>10000||fresh.imageKey&&(!fresh.imageKey.startsWith('/images/')||fresh.imageKey.includes('..')||fresh.imageKey.length>500)))throw new UserError('Indiquez le nom, la catégorie et la marque du nouveau produit.');
+  if(!fresh&&(typeof productId!=='string'||!productId||productId.length>150))throw new UserError('Choisissez un produit.');
+  const hash=createHash('sha256').update(JSON.stringify({productId:productId||null,newProduct:fresh,quantity,purchaseUnitCentimes,websitePriceCentimes,openingUnitCentimes:openingUnitCentimes??null,occurredOn,note})).digest('hex');
+  const resultId=await db.$transaction(async tx=>{
+   const retry=async()=>{const [m]=await tx.$queryRaw<Move[]>`SELECT * FROM inventory_movement WHERE id=${id}`;if(m&&m.request_hash!==hash)throw new UserError('Cette opération a déjà été utilisée.',409);return m};
+   const previous=await retry();if(previous)return previous.product_id;
+   let target=String(productId||id),p:ProductRow;
+   if(fresh){
+    const [category]=await tx.$queryRaw<Array<{id:string}>>`SELECT id FROM category WHERE id=${fresh.categoryId}`;
+    const [brand]=await tx.$queryRaw<Array<{id:string}>>`SELECT id FROM brand WHERE id=${fresh.brandId}`;
+    if(!category||!brand)throw new UserError('Choisissez une catégorie et une marque disponibles.');
+    const sku=fresh.sku||'AV-'+id.slice(0,8).toUpperCase();
+    if(await tx.product.findUnique({where:{sku}}))throw new UserError('Cette référence existe déjà. Sélectionnez le produit existant ou choisissez une autre référence.',409);
+    const base=fresh.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,150)||'produit';
+    const slug=await tx.product.findUnique({where:{slug:base}})?base+'-'+id.slice(0,8):base;
+    await tx.product.create({data:{id:target,name:fresh.name,sku,slug,categoryId:fresh.categoryId,brandId:fresh.brandId,description:fresh.description,imageKey:fresh.imageKey||null,status:fresh.publish?'published':'draft',priceCentimes:websitePriceCentimes,stockQuantity:0,stockActive:1}});
+    p={id:target,stock_quantity:0,status:fresh.publish?'published':'draft'};
+   }else{
+    const [row]=await tx.$queryRaw<ProductRow[]>`SELECT id,stock_quantity,status FROM product WHERE id=${target} FOR UPDATE`;
+    if(!row)throw new UserError('Ce produit est introuvable.',404);p=row;
+    const repeated=await retry();if(repeated)return repeated.product_id;
+   }
+   if(p.status==='archived')throw new UserError('Réactivez ce produit avant d’ajouter du stock.');
+   let [a]=await tx.$queryRaw<Account[]>`SELECT quantity,value_centimes FROM inventory_account WHERE product_id=${target}`;
+   if(!a){
+    if(p.stock_quantity>0&&!validMoney(openingUnitCentimes))throw new UserError('Indiquez le coût d’achat des unités déjà en stock pour calculer correctement votre marge.');
+    if(p.stock_quantity<0||p.stock_quantity>1000000)throw new UserError('Vérifiez la quantité déjà en stock avant de continuer.');
+    a={quantity:p.stock_quantity,value_centimes:BigInt(p.stock_quantity)*BigInt(openingUnitCentimes??0)};
+    await tx.$executeRaw`INSERT INTO inventory_account(product_id,quantity,value_centimes) VALUES(${target},${a.quantity},${a.value_centimes})`;
+    if(a.quantity>0)await tx.$executeRaw`INSERT INTO inventory_movement(id,product_id,kind,quantity_delta,inventory_delta_centimes,unit_price_centimes,quantity_after,value_after_centimes,occurred_on,note,request_hash,created_by)
+     VALUES(${id+'-opening'},${target},'opening',${a.quantity},${a.value_centimes},${BigInt(openingUnitCentimes)},${a.quantity},${a.value_centimes},${occurredOn}::date,'Stock déjà présent avant la nouvelle réception',${hash},${String(res.locals.adminId)})`;
+   }
+   if(a.quantity!==p.stock_quantity)throw new UserError('Le stock a changé. Actualisez la liste avant de réessayer.',409);
+   let next;try{next=applyMovement({quantity:a.quantity,value:a.value_centimes},'purchase',quantity,purchaseUnitCentimes)}catch(e){if(e instanceof InventoryValidationError)throw new UserError(e.message);throw e}
+   await tx.$executeRaw`UPDATE inventory_account SET quantity=${next.quantity},value_centimes=${next.value},updated_at=now() WHERE product_id=${target}`;
+   await tx.product.update({where:{id:target},data:{stockQuantity:next.quantity,stockActive:1,priceCentimes:websitePriceCentimes}});
+   await tx.$executeRaw`INSERT INTO inventory_movement(id,product_id,kind,quantity_delta,inventory_delta_centimes,unit_price_centimes,quantity_after,value_after_centimes,occurred_on,note,request_hash,created_by)
+    VALUES(${id},${target},'purchase',${next.delta},${next.inventory},${BigInt(purchaseUnitCentimes)},${next.quantity},${next.value},${occurredOn}::date,${note},${hash},${String(res.locals.adminId)})`;
+   return target;
+  });
+  await refreshSnapshot(db).catch(e=>console.error('Inventory snapshot refresh failed',e));send(res,{id,productId:resultId},201);
+ }));
  app.post('/admin/inventory/movements',admin,wrap(async(req,res)=>{
   const {id,productId,kind,quantity,unitPriceCentimes,occurredOn,note=''}=req.body||{};
   if(!uuid(id)||typeof productId!=='string'||!['opening','purchase','sale','loss'].includes(kind)||!Number.isSafeInteger(quantity)||quantity<0||quantity>1000000||!Number.isSafeInteger(unitPriceCentimes)||unitPriceCentimes<0||unitPriceCentimes>1000000000||!day(occurredOn)||typeof note!=='string'||note.length>500)throw new UserError('Vérifiez le produit, la quantité, la date et le montant.');

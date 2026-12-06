@@ -21,13 +21,17 @@ test('weighted cost, partial sales and last-unit rounding preserve all centimes'
 });
 
 test('PostgreSQL ledger API: auth, migration, purchases, sale, losses, reversal, expenses and retry safety',async()=>{
- const pg=new PGlite();await pg.exec(`CREATE TABLE product(id TEXT PRIMARY KEY,name TEXT,sku TEXT,image_key TEXT,status TEXT DEFAULT 'published',stock_quantity INT DEFAULT 0,stock_active INT DEFAULT 0,price_centimes INT);INSERT INTO product(id,name,sku,stock_quantity) VALUES ('p','Machine test','TEST',10),('q','Second produit','TEST2',0)`);
+ const pg=new PGlite();await pg.exec(`CREATE TABLE product(id TEXT PRIMARY KEY,name TEXT,sku TEXT,image_key TEXT,status TEXT DEFAULT 'published',stock_quantity INT DEFAULT 0,stock_active INT DEFAULT 0,price_centimes INT,slug TEXT UNIQUE,brand_id TEXT,category_id TEXT,description TEXT DEFAULT '');CREATE TABLE category(id TEXT PRIMARY KEY);CREATE TABLE brand(id TEXT PRIMARY KEY);INSERT INTO category VALUES('cat');INSERT INTO brand VALUES('brand');INSERT INTO product(id,name,sku,stock_quantity) VALUES ('p','Machine test','TEST',10),('q','Second produit','TEST2',0)`);
  const migration=await readFile(new URL('../../database/009_inventory_finance.sql',import.meta.url),'utf8');await pg.exec(migration);await pg.exec(migration);
  // This adapter executes the actual Prisma parameterized SQL against PostgreSQL WASM.
  const adapter=(connection:any):any=>({
   $queryRaw:async(strings:TemplateStringsArray,...values:unknown[])=>{const sql=Prisma.sql(strings,...values as any[]);const result=await connection.query(sql.text,sql.values);return result.rows.map((row:any)=>{for(const field of result.fields)if(field.dataTypeID===20&&row[field.name]!==null)row[field.name]=BigInt(row[field.name]);return row})},
   $executeRaw:async(strings:TemplateStringsArray,...values:unknown[])=>{const sql=Prisma.sql(strings,...values as any[]);return (await connection.query(sql.text,sql.values)).affectedRows},
-  product:{update:async({where,data}:any)=>{await connection.query('UPDATE product SET stock_quantity=$1,stock_active=$2 WHERE id=$3',[data.stockQuantity,data.stockActive,where.id]);return {id:where.id}}},
+  product:{
+   update:async({where,data}:any)=>{await connection.query('UPDATE product SET stock_quantity=$1,stock_active=$2,price_centimes=COALESCE($3,price_centimes) WHERE id=$4',[data.stockQuantity,data.stockActive,data.priceCentimes??null,where.id]);return {id:where.id}},
+   findUnique:async({where}:any)=>{const key=where.sku!==undefined?'sku':where.slug!==undefined?'slug':'id';return (await connection.query('SELECT * FROM product WHERE '+key+'=$1',[where[key]])).rows[0]??null},
+   create:async({data}:any)=>{await connection.query('INSERT INTO product(id,name,sku,slug,brand_id,category_id,description,image_key,status,price_centimes,stock_quantity,stock_active) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)',[data.id,data.name,data.sku,data.slug,data.brandId,data.categoryId,data.description,data.imageKey,data.status,data.priceCentimes,data.stockQuantity,data.stockActive]);return data},
+  },
  });
  const db=adapter(pg);db.$transaction=(fn:any)=>pg.transaction(tx=>fn(adapter(tx)));
  const app=express();app.use(express.json());registerInventory(app,db as PrismaClient,(req,res,next)=>{if(req.header('authorization')!=='Bearer test'){res.status(401).end();return}res.locals.adminId='tester';next()});
@@ -58,6 +62,19 @@ test('PostgreSQL ledger API: auth, migration, purchases, sale, losses, reversal,
   const initialQ={...movement('opening',10,100),productId:'q'};assert.equal((await request('/movements',initialQ)).status,201);
   const attempts=await Promise.all([request('/movements',{...movement('sale',7,200),productId:'q'}),request('/movements',{...movement('sale',7,200),productId:'q'})]);
   assert.deepEqual(attempts.map(r=>r.status).sort(),[201,400]);assert.equal((await request('')).data.products.find((p:any)=>p.id==='q').stock_quantity,3);
+  const receive={id:randomUUID(),productId:'q',quantity:2,purchaseUnitCentimes:300,websitePriceCentimes:900,occurredOn:'2026-12-06',note:'Nouvelle réception'};
+  assert.equal((await request('/receive',receive)).status,201);assert.equal((await request('/receive',receive)).status,201);
+  let received=(await request('')).data.products.find((p:any)=>p.id==='q');assert.equal(received.stock_quantity,5);assert.equal(received.price_centimes,900);assert.equal(received.value_centimes,900);
+  assert.equal((await request('/receive',{...receive,id:randomUUID(),quantity:1000000,websitePriceCentimes:999})).status,400);
+  received=(await request('')).data.products.find((p:any)=>p.id==='q');assert.equal(received.stock_quantity,5);assert.equal(received.price_centimes,900);
+  const fresh={id:randomUUID(),newProduct:{name:'Cafetière neuve',categoryId:'cat',brandId:'brand'},quantity:5,purchaseUnitCentimes:10100,websitePriceCentimes:15000,occurredOn:'2026-12-06'};
+  const created=await request('/receive',fresh);assert.equal(created.status,201);assert.equal((await request('/receive',fresh)).status,201);
+  const newRow=(await request('')).data.products.find((p:any)=>p.id===created.data.productId);assert.equal(newRow.stock_quantity,5);assert.equal(newRow.value_centimes,50500);assert.equal(newRow.status,'draft');assert.equal(newRow.price_centimes,15000);
+  await pg.exec("INSERT INTO product(id,name,sku,stock_quantity) VALUES('u','Stock existant non valorisé','U',4)");
+  const oldStock={id:randomUUID(),productId:'u',quantity:2,purchaseUnitCentimes:100,websitePriceCentimes:200,occurredOn:'2026-12-06'};
+  assert.equal((await request('/receive',oldStock)).status,400);
+  assert.equal((await request('/receive',{...oldStock,openingUnitCentimes:50})).status,201);
+  const u=(await request('')).data.products.find((p:any)=>p.id==='u');assert.equal(u.stock_quantity,6);assert.equal(u.value_centimes,400);assert.equal(u.received,2);
   const journal=(await request('/movements')).data;assert.ok(journal.rows.some((m:any)=>m.kind==='reversal'));assert.ok(journal.rows.some((m:any)=>m.reversed));
   assert.equal((await request('?from=2026-02-31&to=2026-12-06')).status,400);
  }finally{console.error=oldError;server.close();await pg.close()}
