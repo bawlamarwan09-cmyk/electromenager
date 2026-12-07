@@ -127,7 +127,7 @@ export default function KitchenHero({children}:{children:ReactNode}) {
       })}
       </div>)}
     </div>
-    <MobileHeroGallery onChoose={(next,button)=>{trigger.current=button;setFamily(next);setIndex(0)}}/>
+    <MobileHeroGallery onChoose={(next,button,slug)=>{trigger.current=button;setFamily(next);const list=groups.find(group=>group.family===next)?.models??products.filter(p=>p.family===next);setIndex(Math.max(0,list.findIndex(p=>p.slug===slug)))}}/>
     {children}
     <span className="room-hint"><Hand size={16}/> Touchez un appareil pour découvrir nos modèles</span>
     <details ref={devicePicker} className="kitchen-device-picker">

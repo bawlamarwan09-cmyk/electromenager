@@ -1,3 +1,4 @@
+import HeroPromoBanner from '@/components/HeroPromoBanner';
 import {staticMeta} from '@/lib/seo';
 import Link from 'next/link';
 import { Store, Building2, BedDouble, ChevronRight, ChevronDown } from 'lucide-react';
@@ -24,6 +25,7 @@ export default function Home(){return <>
     <Link href="/produits/">Explorer le catalogue</Link>
   </div>
 </KitchenHero>
+<HeroPromoBanner desktop/>
 <div id="home-content" className="home-content">
 <div className="intro-line container"><p>Le bon équipement, <strong>au juste prix.</strong></p><span>Vente en gros & au détail</span></div>
 
