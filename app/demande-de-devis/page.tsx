@@ -1,7 +1,7 @@
 import {staticMeta} from '@/lib/seo';
 import ContactForm from '@/components/ContactForm';
 
-export const metadata=staticMeta('/demande-de-devis/');
+export const metadata={...staticMeta('/demande-de-devis/'),robots:{index:false,follow:true}};
 
 type PageProps={searchParams:Promise<{[key:string]:string|string[]|undefined}>};
 
