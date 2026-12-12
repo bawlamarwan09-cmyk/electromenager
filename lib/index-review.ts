@@ -3,6 +3,7 @@ import type {Product} from './catalogue-utils';
 // Decisions grounded in original catalogue photographs and the live catalogue, 2026-12-02.
 type Decision={brand:string;family:string;ref?:string;kind:'selection'|'series';note:string};
 export const indexReview:Record<string,Decision>={
+ "blenders-photo-101": {brand:"venezia",family:"broyeurs-alimentaires",ref:"HC-100",kind:"selection",note:"Moulin à épices Venezia HC-100 identifié sur l’emballage fourni. Capacité, puissance et prix à confirmer avant commande."},
   "machines-a-laver-photo-017": {
     "brand": "goldenstar",
     "family": "machines-a-laver",
@@ -141,6 +142,7 @@ export const indexReview:Record<string,Decision>={
   }
 };
 export const reviewedBrandAdvice:Record<string,string>={
+ "e-genial/bouilloires":"La bouilloire E.GENIAL DE-200 du catalogue possède une capacité annoncée de 2 L et une puissance indiquée de 1 500 à 1 750 W. Comparez sa capacité à la quantité d’eau dont vous avez besoin, vérifiez les dimensions de 20,5 × 16,5 × 23,1 cm et respectez le niveau maximal de remplissage. Son emballage indique un arrêt automatique et une protection contre la surchauffe. Le prix, la disponibilité et la garantie sont confirmés avant commande.",
   "bonomi/appareils-a-panini": "Pour un presse-panini Bonomi, vérifiez la surface des plaques, leur revêtement et la puissance indiquée. Demandez les dimensions utiles et les modalités de nettoyage avant de choisir.",
   "bonomi/robots-patissiers": "Pour un robot pâtissier Bonomi, comparez la capacité du bol avec vos quantités habituelles de pâte. Vérifiez les accessoires, la durée de fonctionnement autorisée et la garantie.",
   "general-tecnomatic/robots-patissiers": "Pour un robot pâtissier General Tecnomatic, la capacité du bol et les accessoires sont essentiels. Demandez les quantités maximales de pâte, les vitesses disponibles et les conditions de garantie.",

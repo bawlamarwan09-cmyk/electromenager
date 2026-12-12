@@ -19,6 +19,6 @@ export function publicCatalogue<T extends {families:{slug:string}[];products:{fa
   return {
     ...data,
     families:data.families.filter(family=>family.slug!=='bouilloires'||data.products.some(product=>product.family===family.slug)),
-    products:data.products.map(product=>{const entry=tvProductSeo(product)||catalogueProductSeo(product);return {...product,slug:publicProductSlug(product.slug),...(entry?{name:entry.name}:{})}}),
+    products:data.products.map(product=>{const entry=tvProductSeo(product)||catalogueProductSeo(product);return {...product,slug:publicProductSlug(product.slug),...(entry?{name:entry.name}:{}),...(legacyProductSlug(product.slug)==='plaques-de-cuisson-photo-120'&&entry?{description:'Plaque de cuisson à gaz Venezia RCEI-46013S-INOX : le visuel fourni identifie une surface inox, quatre brûleurs et des commandes frontales. Vérifiez les dimensions de découpe, le type de gaz et les raccordements avant commande.',specs:{...(product as unknown as Product).specs,'Référence constructeur':'RCEI-46013S-INOX','Foyers visibles':'4 brûleurs','Finition visible':'Inox'}}:{})}}),
   };
 }

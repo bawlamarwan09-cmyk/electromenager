@@ -52,6 +52,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
       <Link href={`/${p.family}/`}>{family?.name||p.category}</Link><span>/</span><span aria-current="page">{p.name}</span>
     </nav>
 
+    {legacyProductSlug(p.slug)==='presse-agrumes-photo-155'&&<section className="pdp-section"><h2>Le KOLN SM-CJ2 : trois cônes interchangeables</h2><p>Le visuel fourni identifie le presse-agrumes KOLN SM-CJ2 avec trois cônes interchangeables. Vérifiez le cône adapté à vos agrumes et consultez la notice pour le montage et le nettoyage. La capacité, la puissance et les modalités de garantie ne sont pas confirmées sur cette fiche.</p><p><Link href="/presse-agrumes/">Comparer les presse-agrumes KOLN et les autres références</Link>. Pour préparer des mélanges de fruits dans un bol, découvrez aussi les <Link href="/blenders/">blenders</Link>.</p></section>}
     <div className="pdp-top">
       <div className="pdp-gallery-column"><ProductGallery key={p.slug} productSlug={p.slug} image={p.image} images={p.images} name={p.name}/></div>
       <div className="pdp-summary">

@@ -1,7 +1,8 @@
 import {reviewedIndex,reviewedBrandAdvice} from './index-review';
 import {auditProductNotes} from './audit-product-notes';
 import review from '@/database/imports/seo-catalogue-review.json';
-import canonicalMap from './product-canonicals.json';
+import {canonicalProductPath} from './product-path';
+export {canonicalProductPath} from './product-path';
 import type {Metadata} from 'next';
 import {legacyProductSlug,publicProductSlug} from './tv-slugs';
 import {tvProductSeo,catalogueProductSeo,type Product} from './catalogue-utils';
@@ -20,14 +21,7 @@ export function pageMeta(path:string,title:string,description:string,allow=true,
 }
 export const reference=(p:Product)=>p.specs['Référence constructeur']||p.specs['Référence visible']||p.specs['Références visibles'];
 export const inventory=(p:Product)=>'AV-'+(legacyProductSlug(p.slug).match(/photo-(\d+)$/)?.[1]||legacyProductSlug(p.slug).slice(-16));
-export const canonicalProductPath=(path:string)=>{
- const slug=path.match(/^\/produits\/([^/]+)\/$/)?.[1];
- if(!slug)return path;
- const original='/produits/'+legacyProductSlug(slug)+'/';
- const target=(canonicalMap as Record<string,string>)[original]||original;
- const targetSlug=target.match(/^\/produits\/([^/]+)\/$/)?.[1];
- return targetSlug?'/produits/'+publicProductSlug(targetSlug)+'/':target;
-};
+
 const incomplete=new Set([...review.multi_model_pages,...review.partial_reference_pages,...review.unknown_model_pages].map(p=>p.url));
 export const productEligible=(p:Product)=>!p.isDemo&&p.brand!=='marque-a-confirmer'&&(Boolean(reviewedIndex(p))||((!auditProductNotes[legacyProductSlug(p.slug)]||Boolean(p.specs['Référence constructeur']))&&!incomplete.has('/produits/'+legacyProductSlug(p.slug)+'/')));
 export function brandFamilyEligible(brand:string,family:string,items:Product[]){

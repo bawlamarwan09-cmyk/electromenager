@@ -8,7 +8,7 @@ import {notFound} from 'next/navigation';
 import editorial from '@/database/imports/advice-guides-2026-12-02.json';
 import '@/components/advice-guides.css';
 export function generateStaticParams(){return articles.map(a=>({slug:a.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const a=articles.find(a=>a.slug===slug);return a?pageMeta('/conseils/'+slug+'/',a.title,a.intro.length>155?a.intro.slice(0,152)+'…':a.intro):{}}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const a=articles.find(a=>a.slug===slug);return a?pageMeta('/conseils/'+slug+'/',slug==='dimensions-four-encastrable'?'Four encastrable : taille standard et dimensions':a.title,a.intro.length>155?a.intro.slice(0,152)+'…':a.intro):{}}
 const segments:Record<string,string>={'Revendeurs':'revendeurs','Immobilier':'promoteurs-immobiliers','Hôtellerie':'hotels-riads'};
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=articles.find(a=>a.slug===slug);if(!a)notFound();
