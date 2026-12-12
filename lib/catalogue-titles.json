@@ -640,9 +640,12 @@
   },
   "plaques-de-cuisson-photo-120": {
     "previous": "Plaque de cuisson Venezia",
-    "name": "Plaque de cuisson Venezia",
-    "title": "Plaque de cuisson Venezia – Maroc",
-    "family": "plaques-de-cuisson"
+    "name": "Plaque gaz Venezia inox 4 feux – RCEI-46013S-INOX",
+    "title": "Plaque gaz Venezia 4 feux RCEI-46013S-INOX – Maroc",
+    "family": "plaques-de-cuisson",
+    "aliases": [
+      "Plaque de cuisson Venezia"
+    ]
   },
   "plaques-de-cuisson-photo-079": {
     "previous": "Plaque de cuisson Venezia",
