@@ -1,0 +1,790 @@
+[
+  {
+    "old": "/produits/televiseurs-photo-104/",
+    "new": "/produits/smart-tv-elexia-55-pouces-google-tv/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-194/",
+    "new": "/produits/smart-tv-elexia-32-pouces-32eahd-a24/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-108/",
+    "new": "/produits/tv-hisense-32-pouces-a4/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-205/",
+    "new": "/produits/smart-tv-koln-32-pouces-kh32sm/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-202/",
+    "new": "/produits/smart-tv-koln-43-pouces-kh43sm/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-103/",
+    "new": "/produits/tv-lg-43-pouces-43lm63/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-195/",
+    "new": "/produits/tv-lg-43-pouces-43lm63-2/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-197/",
+    "new": "/produits/tv-lg-55-pouces-ua73/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-196/",
+    "new": "/produits/smart-tv-recson-50-pouces-0515206/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-203/",
+    "new": "/produits/smart-tv-recson-43-pouces-qled-0515209/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-106/",
+    "new": "/produits/tv-star-vision-43-pouces-515043-2/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-109/",
+    "new": "/produits/tv-star-vision-43-pouces-515043-3/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-199/",
+    "new": "/produits/smart-tv-star-vision-43-pouces-515043/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-105/",
+    "new": "/produits/smart-tv-star-vision-32-pouces-515032/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-204/",
+    "new": "/produits/smart-tv-techvision-32-pouces-qled/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-198/",
+    "new": "/produits/smart-tv-techvision-65-pouces-4k/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-193/",
+    "new": "/produits/smart-tv-venezia-32-pouces-google-tv/"
+  },
+  {
+    "old": "/produits/televiseurs-photo-201/",
+    "new": "/produits/tv-venezia/"
+  },
+  {
+    "old": "/produits/general-tecnomatic-led32hd2/",
+    "new": "/produits/tv-general-tecnomatic-32-pouces-led32hd2/"
+  },
+  {
+    "old": "/produits/general-tecnomatic-led43fhd2s/",
+    "new": "/produits/smart-tv-general-tecnomatic-43-pouces-led43fhd2s/"
+  },
+  {
+    "old": "/produits/starvision-0515018-1s/",
+    "new": "/produits/smart-tv-star-vision-32-pouces-0515018-1s/"
+  },
+  {
+    "old": "/produits/starvision-0515040-40-pouces/",
+    "new": "/produits/smart-tv-star-vision-40-pouces-0515040/"
+  },
+  {
+    "old": "/produits/appareils-a-panini-photo-102/",
+    "new": "/produits/presse-panini-bonomi-2000-w/"
+  },
+  {
+    "old": "/produits/aspirateurs-photo-091/",
+    "new": "/produits/aspirateur-sans-sac-kenz-go-9345-3-en-1/"
+  },
+  {
+    "old": "/produits/aspirateurs-photo-092/",
+    "new": "/produits/aspirateur-industriel-venezia-tb20l-eau-et-poussieres-20-l/"
+  },
+  {
+    "old": "/produits/aspirateurs-photo-187/",
+    "new": "/produits/aspirateur-industriel-venezia-eau-et-poussieres-30-l/"
+  },
+  {
+    "old": "/produits/aspirateurs-photo-188/",
+    "new": "/produits/aspirateur-filaire-best-mark-asp120/"
+  },
+  {
+    "old": "/produits/aspirateurs-photo-189/",
+    "new": "/produits/aspirateur-industriel-venezia-sl631-20-l/"
+  },
+  {
+    "old": "/produits/barbecues-electriques-photo-149/",
+    "new": "/produits/barbecue-electrique-venezia-ld-603/"
+  },
+  {
+    "old": "/produits/barbecues-electriques-photo-150/",
+    "new": "/produits/barbecue-electrique-venezia-ld-602/"
+  },
+  {
+    "old": "/produits/barbecues-electriques-photo-151/",
+    "new": "/produits/barbecue-electrique-venezia-ld-610/"
+  },
+  {
+    "old": "/produits/blenders-photo-071/",
+    "new": "/produits/blender-e-genial-z920-1-5-l-500-w/"
+  },
+  {
+    "old": "/produits/blenders-photo-072/",
+    "new": "/produits/presse-agrumes-tatch-200-w/"
+  },
+  {
+    "old": "/produits/blenders-photo-073/",
+    "new": "/produits/blender-alaska-new-a-268-1-5-l/"
+  },
+  {
+    "old": "/produits/blenders-photo-101/",
+    "new": "/produits/moulin-a-epices-venezia-hc-100/"
+  },
+  {
+    "old": "/produits/blenders-photo-190/",
+    "new": "/produits/broyeur-alimentaire-koln-350k/"
+  },
+  {
+    "old": "/produits/broyeurs-alimentaires-photo-153/",
+    "new": "/produits/broyeurs-alimentaires-koln-serie-grt-k/"
+  },
+  {
+    "old": "/produits/broyeurs-alimentaires-photo-154/",
+    "new": "/produits/broyeurs-alimentaires-koln-serie-grt-a/"
+  },
+  {
+    "old": "/produits/chauffages-photo-064/",
+    "new": "/produits/chauffage-quartz-venezia-qh-2000b-2000-w/"
+  },
+  {
+    "old": "/produits/chauffages-photo-065/",
+    "new": "/produits/chauffage-quartz-venezia/"
+  },
+  {
+    "old": "/produits/chauffages-photo-066/",
+    "new": "/produits/chauffage-quartz-venezia-qh-80c-800-w/"
+  },
+  {
+    "old": "/produits/chauffages-photo-132/",
+    "new": "/produits/chauffage-tour-venezia-ptc-1950/"
+  },
+  {
+    "old": "/produits/chauffages-photo-138/",
+    "new": "/produits/chauffage-tour-venezia-ptc-1920-r-telecommande/"
+  },
+  {
+    "old": "/produits/chauffages-photo-139/",
+    "new": "/produits/chauffage-tour-venezia-ptc-1950-r-telecommande/"
+  },
+  {
+    "old": "/produits/chauffages-photo-147/",
+    "new": "/produits/chauffage-electrique-portable-kglg-rouge-et-noir/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-029/",
+    "new": "/produits/chauffe-eau-a-gaz-junkers-bosch-6-l/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-035/",
+    "new": "/produits/chauffe-eau-electrique-junkers-bosch-tronic-30-l/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-042/",
+    "new": "/produits/chauffe-eau-electrique-junkers-bosch-tronic-50-l/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-045/",
+    "new": "/produits/chauffe-eau-electrique-roch-rwh-50l-h-50-l/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-046/",
+    "new": "/produits/chauffe-eau-ariston-andris-r-30-pl-30-l/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-127/",
+    "new": "/produits/chauffe-eau-electriques-digitaux-venezia/"
+  },
+  {
+    "old": "/produits/chauffe-eau-photo-130/",
+    "new": "/produits/chauffe-eau-electriques-venezia-avec-thermometre/"
+  },
+  {
+    "old": "/produits/climatiseurs-photo-165/",
+    "new": "/produits/climatiseur-venezia-serie-climiv/"
+  },
+  {
+    "old": "/produits/climatiseurs-photo-166/",
+    "new": "/produits/climatiseur-venezia-inverter-serie-climiv-inw-bl/"
+  },
+  {
+    "old": "/produits/climatiseurs-photo-168/",
+    "new": "/produits/climatiseur-venezia-inverter-serie-climiv-chsai-xa/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-089/",
+    "new": "/produits/rechaud-a-gaz-venezia-4-feux-avec-couvercle-inox/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-110/",
+    "new": "/produits/cuisiniere-venezia-inox-4-feux-avec-four/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-112/",
+    "new": "/produits/cuisiniere-general-tecnomatic-noire-4-feux/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-113/",
+    "new": "/produits/cuisiniere-general-tecnomatic-noire-4-feux-2/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-116/",
+    "new": "/produits/plaque-gaz-venezia-inox-5-feux/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-117/",
+    "new": "/produits/plaque-de-cuisson-gaz-venezia/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-119/",
+    "new": "/produits/cuisiniere-general-tecnomatic-large-inox-et-noire/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-144/",
+    "new": "/produits/rechaud-a-gaz-maclay-4-feux-55-cm/"
+  },
+  {
+    "old": "/produits/cuisinieres-photo-148/",
+    "new": "/produits/cuisiniere-maclay-5-feux-80-cm/"
+  },
+  {
+    "old": "/produits/distributeurs-eau-photo-191/",
+    "new": "/produits/distributeur-eau-venezia-fj-wd-202rf-refrigerateur/"
+  },
+  {
+    "old": "/produits/e-genial-de-200/",
+    "new": "/produits/bouilloire-electrique-e-genial-de-200-2-l-inox/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-038/",
+    "new": "/produits/four-electrique-elexia-elx-to-3246-45-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-039/",
+    "new": "/produits/four-electrique-posable-venezia-f035-35-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-041/",
+    "new": "/produits/four-electrique-elexia-elx-to-3270-70-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-043/",
+    "new": "/produits/four-posable-techvision-tv45-f01-45-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-044/",
+    "new": "/produits/four-posable-techvision-tv65-f01/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-057/",
+    "new": "/produits/four-electrique-posable-venezia-f035-35-l-2/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-058/",
+    "new": "/produits/four-posable-venezia/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-059/",
+    "new": "/produits/four-posable-itimat-double-glass-turbo-fan/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-060/",
+    "new": "/produits/four-electrique-posable-venezia-f065-65-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-061/",
+    "new": "/produits/four-posable-techvision/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-062/",
+    "new": "/produits/four-posable-elexia/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-063/",
+    "new": "/produits/four-electrique-posable-venezia-f027-27-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-161/",
+    "new": "/produits/four-posable-venezia-35-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-162/",
+    "new": "/produits/four-posable-venezia-65-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-163/",
+    "new": "/produits/four-posable-venezia-45-l/"
+  },
+  {
+    "old": "/produits/fours-posables-photo-164/",
+    "new": "/produits/four-posable-venezia-27-l/"
+  },
+  {
+    "old": "/produits/general-tecnomatic-5-feux/",
+    "new": "/produits/plaque-de-cuisson-gaz-general-tecnomatic-5-feux/"
+  },
+  {
+    "old": "/produits/hachoirs-photo-056/",
+    "new": "/produits/hachoir-koln/"
+  },
+  {
+    "old": "/produits/hachoirs-photo-094/",
+    "new": "/produits/autocuiseur-koln-4-l/"
+  },
+  {
+    "old": "/produits/hottes-photo-074/",
+    "new": "/produits/hotte-venezia-dk6-60-cm/"
+  },
+  {
+    "old": "/produits/koln-rf4/",
+    "new": "/produits/rechaud-a-gaz-koln-triomphe-rf4-3-feux/"
+  },
+  {
+    "old": "/produits/koln-t-607-c/",
+    "new": "/produits/fer-a-repasser-koln-t-607-c-reservoir-180-ml/"
+  },
+  {
+    "old": "/produits/lave-vaisselle-photo-001/",
+    "new": "/produits/lave-vaisselle-lg-finition-inox/"
+  },
+  {
+    "old": "/produits/lave-vaisselle-photo-002/",
+    "new": "/produits/lave-vaisselle-roch-gris-fonce/"
+  },
+  {
+    "old": "/produits/lave-vaisselle-photo-003/",
+    "new": "/produits/lave-vaisselle-venezia-gris-avec-selecteur-rotatif/"
+  },
+  {
+    "old": "/produits/machines-a-cafe-photo-067/",
+    "new": "/produits/machine-a-cafe-expresso-koln-mk-718-20-bars/"
+  },
+  {
+    "old": "/produits/machines-a-cafe-photo-068/",
+    "new": "/produits/machine-a-cafe-expresso-koln-mk-868-20-bars/"
+  },
+  {
+    "old": "/produits/machines-a-cafe-photo-069/",
+    "new": "/produits/machine-a-cafe-koln-expresso-20-bars-broyeur-mk-520-md/"
+  },
+  {
+    "old": "/produits/machines-a-cafe-photo-070/",
+    "new": "/produits/machine-a-cafe-koln-expresso-20-bars-mk-819/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-004/",
+    "new": "/produits/lave-linge-siera-mtl100e04/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-005/",
+    "new": "/produits/lave-linge-fresh-wm-9000tl/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-007/",
+    "new": "/produits/lave-linge-general-tecnomatic-xqb100/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-008/",
+    "new": "/produits/lave-linge-wa-9k04pl-p/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-009/",
+    "new": "/produits/lave-linge-fitco-fawt-850xm/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-010/",
+    "new": "/produits/lave-linge-goldenstar/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-011/",
+    "new": "/produits/lave-linge-fresh-wm-6800tl/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-012/",
+    "new": "/produits/lave-linge-general-tecnomatic-xqb80/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-013/",
+    "new": "/produits/lave-linge-siera/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-014/",
+    "new": "/produits/lave-linge-national-falcons/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-015/",
+    "new": "/produits/lave-linge-goldenstar-xpb150-2090/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-016/",
+    "new": "/produits/lave-linge-goldenstar-xpb105-0690/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-017/",
+    "new": "/produits/lave-linge-goldenstar-xpb150-2170/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-018/",
+    "new": "/produits/lave-linge-general-tecnomatic-xpb-9000sta/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-020/",
+    "new": "/produits/lave-linge-goldenstar-xpb105-0690-2/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-021/",
+    "new": "/produits/lave-linge-kglg-xpb145-kq145/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-022/",
+    "new": "/produits/lave-linge-kglg-xpb120-kq120/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-131/",
+    "new": "/produits/lave-linge-venezia-tb1100/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-133/",
+    "new": "/produits/lave-linge-venezia-tb1500/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-134/",
+    "new": "/produits/lave-linge-venezia-tb1300/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-141/",
+    "new": "/produits/lave-linge-maclay-semi-automatique-12-5-kg/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-142/",
+    "new": "/produits/lave-linge-maclay-semi-automatique-8-5-kg/"
+  },
+  {
+    "old": "/produits/machines-a-laver-photo-143/",
+    "new": "/produits/lave-linge-maclay-semi-automatique-14-5-kg/"
+  },
+  {
+    "old": "/produits/machines-a-pates-photo-111/",
+    "new": "/produits/machine-a-pates-manuelle-koln/"
+  },
+  {
+    "old": "/produits/mixeurs-plongeants-photo-047/",
+    "new": "/produits/systeme-filtration-eau-purea-sous-evier/"
+  },
+  {
+    "old": "/produits/mixeurs-plongeants-photo-048/",
+    "new": "/produits/chauffe-eau-electrique-roch/"
+  },
+  {
+    "old": "/produits/mixeurs-plongeants-photo-099/",
+    "new": "/produits/systeme-filtration-eau-purea/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-025/",
+    "new": "/produits/rechaud-a-gaz-itimat-3-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-030/",
+    "new": "/produits/plaques-de-cuisson-venezia-axm60ix-hal-46013/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-075/",
+    "new": "/produits/plaque-de-cuisson-venezia/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-076/",
+    "new": "/produits/plaque-de-cuisson-venezia-ph-5850s-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-077/",
+    "new": "/produits/plaque-de-cuisson-kenz-lg-917/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-078/",
+    "new": "/produits/plaque-de-cuisson-active-chef-h4-70bd3-2t/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-079/",
+    "new": "/produits/plaque-de-cuisson-venezia-hal-46013s-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-080/",
+    "new": "/produits/plaque-de-cuisson-maclay-e-64001-4-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-081/",
+    "new": "/produits/plaque-de-cuisson-active-chef-h4-60es3/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-082/",
+    "new": "/produits/plaque-de-cuisson-venezia-bh-9500s-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-083/",
+    "new": "/produits/plaque-de-cuisson-active-chef-h4-60r/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-084/",
+    "new": "/produits/plaque-de-cuisson-active-chef-h5-70d2/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-085/",
+    "new": "/produits/plaque-de-cuisson-active-chef-h4-60b1/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-086/",
+    "new": "/produits/plaque-de-cuisson-active-chef-h4-60b1-2/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-087/",
+    "new": "/produits/plaque-de-cuisson-gaz-active-chef-inox/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-088/",
+    "new": "/produits/plaques-de-cuisson-active-chef-serie-h5/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-114/",
+    "new": "/produits/plaque-de-cuisson-venezia-rcpi-br-7800s-inox-75-cm-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-115/",
+    "new": "/produits/plaque-de-cuisson-venezia-rcpi-bh-9500s-inox-90-cm-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-118/",
+    "new": "/produits/plaque-gaz-venezia-ph-7500g-70-cm/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-120/",
+    "new": "/produits/plaque-de-cuisson-venezia-2/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-121/",
+    "new": "/produits/plaque-de-cuisson-venezia-rcei-ph-7100ci-inox-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-122/",
+    "new": "/produits/plaque-de-cuisson-venezia-ph-90gc-msg-90-cm-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-123/",
+    "new": "/produits/plaque-de-cuisson-venezia-rcev-46014-gbb-60-cm-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-124/",
+    "new": "/produits/plaque-de-cuisson-venezia-ph-90gcws-msg-90-cm-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-125/",
+    "new": "/produits/plaque-gaz-vitree-venezia-rcev-57003g-70-cm/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-128/",
+    "new": "/produits/plaque-gaz-venezia-inox-5-feux-2/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-129/",
+    "new": "/produits/plaque-de-cuisson-venezia-rcpi-bh-7800-inox-70-cm-5-feux/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-136/",
+    "new": "/produits/plaque-de-cuisson-maclay-5-feux-inox/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-137/",
+    "new": "/produits/plaque-de-cuisson-maclay-5-feux-inox-2/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-140/",
+    "new": "/produits/plaque-de-cuisson-maclay-5-feux-inox-3/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-145/",
+    "new": "/produits/plaque-de-cuisson-maclay-4-feux-inox/"
+  },
+  {
+    "old": "/produits/plaques-de-cuisson-photo-146/",
+    "new": "/produits/plaque-de-cuisson-maclay-5-feux-inox-4/"
+  },
+  {
+    "old": "/produits/presse-agrumes-photo-155/",
+    "new": "/produits/presse-agrumes-koln-sm-cj2/"
+  },
+  {
+    "old": "/produits/presse-agrumes-photo-156/",
+    "new": "/produits/presse-agrumes-koln-d-8021b/"
+  },
+  {
+    "old": "/produits/presse-agrumes-photo-157/",
+    "new": "/produits/presse-agrumes-koln-d-8017b/"
+  },
+  {
+    "old": "/produits/presse-agrumes-photo-158/",
+    "new": "/produits/presse-agrumes-koln-d-8016b/"
+  },
+  {
+    "old": "/produits/presse-agrumes-photo-159/",
+    "new": "/produits/presse-agrumes-koln-d-8005b/"
+  },
+  {
+    "old": "/produits/presse-agrumes-photo-160/",
+    "new": "/produits/presse-agrumes-koln-d-8006b/"
+  },
+  {
+    "old": "/produits/rechauds-electriques-photo-093/",
+    "new": "/produits/rechaud-electrique-anton-lf-d2-1000-w/"
+  },
+  {
+    "old": "/produits/rechauds-electriques-photo-126/",
+    "new": "/produits/rechauds-electriques-doubles-koln/"
+  },
+  {
+    "old": "/produits/rechauds-electriques-photo-135/",
+    "new": "/produits/rechauds-electriques-simples-koln/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-176/",
+    "new": "/produits/rechaud-a-gaz-koln-rcpm-1k-003sc-p-3-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-177/",
+    "new": "/produits/rechaud-a-gaz-koln/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-178/",
+    "new": "/produits/rechaud-a-gaz-koln-rcp-i-r-3-jk-03hd-sc-3-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-179/",
+    "new": "/produits/rechaud-a-gaz-venezia-rcpi-o-300-bb-3-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-180/",
+    "new": "/produits/rechaud-a-gaz-venezia-rcpi-o-300-bs-3-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-181/",
+    "new": "/produits/rechaud-a-gaz-venezia-rcpi-o-300-ks-3-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-182/",
+    "new": "/produits/rechaud-a-gaz-koln-ik-e4p-s-4-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-183/",
+    "new": "/produits/rechaud-gaz-itimat-rcpi-i16b-itmat-inox-3-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-184/",
+    "new": "/produits/rechaud-gaz-venezia-rcpi-0-200-bs-2-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-185/",
+    "new": "/produits/rechaud-gaz-venezia-rcpi-0-200-bb-2-feux/"
+  },
+  {
+    "old": "/produits/rechauds-gaz-photo-186/",
+    "new": "/produits/rechaud-gaz-venezia-rcpi-0-200-ks-2-feux/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-006/",
+    "new": "/produits/refrigerateur-techvision-2-portes-142-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-019/",
+    "new": "/produits/refrigerateur-siera-dp27-nv-pi-2-portes/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-027/",
+    "new": "/produits/refrigerateur-siera-dp26-nv-pi-2-portes/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-028/",
+    "new": "/produits/refrigerateur-siera-2-portes-288-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-032/",
+    "new": "/produits/refrigerateur-siera-2-portes-270-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-033/",
+    "new": "/produits/refrigerateur-siera-2-portes-396-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-034/",
+    "new": "/produits/refrigerateur-siera-2-portes-342-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-036/",
+    "new": "/produits/refrigerateur-siera-2-portes-324-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-037/",
+    "new": "/produits/refrigerateur-siera-2-portes-376-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-040/",
+    "new": "/produits/refrigerateur-roch-2-portes-266-kwh-an/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-049/",
+    "new": "/produits/refrigerateur-goldenstar-2-portes/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-167/",
+    "new": "/produits/mini-refrigerateurs-venezia-2-portes-serie-bcd/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-169/",
+    "new": "/produits/refrigerateur-venezia-4-portes-no-frost-m580fd/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-170/",
+    "new": "/produits/refrigerateurs-venezia-2-portes-no-frost-serie-ds/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-171/",
+    "new": "/produits/refrigerateur-venezia-m390-390-l-defrost/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-172/",
+    "new": "/produits/refrigerateur-venezia-m520n-520-l-no-frost/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-173/",
+    "new": "/produits/refrigerateur-venezia-m480n-480-l-no-frost/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-174/",
+    "new": "/produits/refrigerateur-venezia-m250-250-l-defrost/"
+  },
+  {
+    "old": "/produits/refrigerateurs-photo-175/",
+    "new": "/produits/refrigerateur-venezia-m420n-420-l-no-frost/"
+  },
+  {
+    "old": "/produits/robots-patissiers-photo-023/",
+    "new": "/produits/robot-patissier-regal-bt1448-9-l/"
+  },
+  {
+    "old": "/produits/robots-patissiers-photo-024/",
+    "new": "/produits/petrin-digital-bonomi-8-l/"
+  },
+  {
+    "old": "/produits/robots-patissiers-photo-026/",
+    "new": "/produits/robot-patissier-general-tecnomatic-7-5-l/"
+  },
+  {
+    "old": "/produits/robots-patissiers-photo-031/",
+    "new": "/produits/robot-patissier-venezia-sm-1511n-12-l/"
+  }
+]
